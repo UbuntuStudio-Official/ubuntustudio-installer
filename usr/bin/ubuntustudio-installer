@@ -1,0 +1,49 @@
+#!/usr/bin/perl -w
+# A script for taking package names on the command line, checking if they
+# are available, and displaying a list from which the user can select which
+# package(s) to install.
+#
+# this installer is intended to be used from an xdg desktop file so that
+# the packages on the command line can match the menu where the 
+# desktop file is displayed.
+
+# lets set some variables here so they are easy to find:
+
+# Start of our command to run package selection window
+$zen = 'zenity --title="Ubuntu Studio - software installer" --width=650 --height=400 --list --text="Select the metas to install" --separator=" " --print-column=2 --checklist --column="select" --column="package"  --column="description" ';
+# how many arguments?
+$numpkgs = @ARGV;
+
+# get a string with list of packages
+for ($count = 0; $count < $numpkgs; $count++) {
+  # check if exists while getting description
+  $cachecmd = "apt-cache search -n $ARGV[$count] |";
+  open(FHCACHE, $cachecmd);
+  while (<FHCACHE>) {
+    @ln = split;
+    $p = shift @ln;
+     if ($p eq $ARGV[$count]) {
+      #get rid of -
+      shift @ln;
+      #make description back into string
+      $d = join(" ",@ln);
+      #add a line onto zenity command line
+      $zen = "$zen false $p \"$d\"";
+      }
+    }
+   close (FHCACHE);
+  }
+
+#show the selection dialog and collect users selected packages
+$SIG{PIPE} = "IGNORE";
+open(FHSEL, "$zen|") || die "can't fork: $!";
+  $selpkgs = <FHSEL>;
+  close(FHSEL) || die "Transaction Canceled (status=$?)";
+
+#run the install as system with progress bar in terminal and exit
+if ($selpkgs) {
+  system("pkexec debconf-apt-progress -- apt-get install -y $selpkgs");
+  exec( "zenity --info --text=\"Installation complete.\"");
+}else{
+  exec( "zenity --warning --text=\"no package chosen\"");
+  }
