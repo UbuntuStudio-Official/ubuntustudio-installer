@@ -4,8 +4,7 @@ Priority: optional
 Maintainer: Ubuntu Studio Developers <ubuntu-studio-devel@lists.ubuntu.com>
 Build-Depends: debhelper (>= 5)
 Standards-Version: 3.9.4
-Vcs-Bzr:
-http://bazaar.launchpad.net/~ubuntustudio-dev/ubuntustudio/ubuntustudio-installer
+Vcs-Bzr: http://bazaar.launchpad.net/~ubuntustudio-dev/ubuntustudio/ubuntustudio-installer
 
 Package: ubuntustudio-installer
 Architecture: all
