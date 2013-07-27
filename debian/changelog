@@ -1,5 +1,6 @@
-ubuntustudio-installer (0.01) UNRELEASED; urgency=low
+ubuntustudio-installer (0.00) UNRELEASED; urgency=low
 
   * Initial release. 
+  * Added debian/rules file
 
- -- Len Ovens <len@ovenwerks.net>  Fri, 26 Jul 2013 20:00:00 -0700
+ -- Len Ovens <len@ovenwerks.net>  Fri, 26 Jul 2013 21:00:00 -0700
