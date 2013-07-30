@@ -6,5 +6,5 @@ Exec=ubuntustudio-installer ubuntustudio-audio ubuntustudio-menu linux-lowlatenc
 Terminal=true
 Type=Application
 StartupNotify=true
-Icon=ubuntustudio-logo
+Icon=ubuntustudio-installer
 Categories=System;
