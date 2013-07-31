@@ -8,3 +8,4 @@ Type=Application
 StartupNotify=true
 Icon=ubuntustudio-installer
 Categories=System;
+Keywords=Install;Apps;
