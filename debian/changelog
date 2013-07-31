@@ -6,5 +6,6 @@ ubuntustudio-installer (0.01) UNRELEASED; urgency=low
   * Fixed control file format error
   * Added an icon for ubuntustudio-installer.
   * Fixed copyright to add Ralf as icon creator.
+  * Fixed spelling error in copyright file.
 
  -- Len Ovens <len@ovenwerks.net>  Fri, 26 Jul 2013 21:20:00 -0700
