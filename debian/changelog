@@ -9,5 +9,6 @@ ubuntustudio-installer (0.01) UNRELEASED; urgency=low
   * Fixed spelling error in copyright file.
   * Added Keywords line to desktop file.
   * Added man page.
+  * fix wording in copyright file
 
  -- Len Ovens <len@ovenwerks.net>  Fri, 26 Jul 2013 21:20:00 -0700
