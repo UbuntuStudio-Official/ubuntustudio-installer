@@ -10,6 +10,6 @@ ubuntustudio-installer (0.01) UNRELEASED; urgency=low
   * Added Keywords line to desktop file.
   * Added man page.
   * fix wording in copyright file
-  * Redid man page a gzip src
+  * Redid man page as gzip src
 
  -- Len Ovens <len@ovenwerks.net>  Fri, 26 Jul 2013 21:20:00 -0700
