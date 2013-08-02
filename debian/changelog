@@ -11,5 +11,6 @@ ubuntustudio-installer (0.01) UNRELEASED; urgency=low
   * Added man page.
   * fix wording in copyright file
   * Redid man page as gzip src
+  * added newline to desktop file
 
  -- Len Ovens <len@ovenwerks.net>  Fri, 26 Jul 2013 21:20:00 -0700
