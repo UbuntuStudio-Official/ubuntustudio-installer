@@ -9,7 +9,6 @@ Vcs-Bzr: http://bazaar.launchpad.net/~ubuntustudio-dev/ubuntustudio/ubuntustudio
 Package: ubuntustudio-installer
 Architecture: all
 Depends: zenity, perl, debconf, policykit-1, ${misc:Depends}
-Conflicts:
 Description: Software installer for Ubuntu Studio
  Takes a list of packages on the command line and allows the user choose
  which package to install. The desktop file should determine the list
