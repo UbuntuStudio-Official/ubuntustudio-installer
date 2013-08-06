@@ -14,5 +14,6 @@ ubuntustudio-installer (0.01) UNRELEASED; urgency=low
   * added newline to desktop file
   * Removed unused conflicts line from control
   * Changed debhelper version to what is currently available
+  * updated compat to 9
 
  -- Len Ovens <len@ovenwerks.net>  Fri, 26 Jul 2013 21:20:00 -0700
