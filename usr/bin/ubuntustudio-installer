@@ -13,6 +13,8 @@
 $zen = 'zenity --title="Ubuntu Studio - software installer" --width=650 --height=400 --list --text="Select the metas to install" --separator=" " --print-column=2 --checklist --column="select" --column="package"  --column="description" ';
 # how many arguments?
 $numpkgs = @ARGV;
+# count var for packages actually found
+$pksfnd = 0;
 
 # print usage if no arguements
 if ($numpkgs == 0) {
@@ -31,6 +33,7 @@ for ($count = 0; $count < $numpkgs; $count++) {
      if ($p eq $ARGV[$count]) {
       #get rid of -
       shift @ln;
+      ++$pksfnd;
       #make description back into string
       $d = join(" ",@ln);
       #add a line onto zenity command line
@@ -40,7 +43,13 @@ for ($count = 0; $count < $numpkgs; $count++) {
    close (FHCACHE);
   }
 
-#show the selection dialog and collect users selected packages
+# if none of the listed packages exist get out
+if ($pksfnd == 0) {
+  print STDERR "None of the packages appear to be the repos you are connected to\n";
+    exec( "zenity --warning --text=\"packages not in repositories.\"");
+      }  
+      
+# show the selection dialog and collect users selected packages
 $SIG{PIPE} = "IGNORE";
 open(FHSEL, "$zen|") || die "can't fork: $!";
   $selpkgs = <FHSEL>;

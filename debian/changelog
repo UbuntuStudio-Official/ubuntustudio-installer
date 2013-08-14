@@ -17,5 +17,6 @@ ubuntustudio-installer (0.01) UNRELEASED; urgency=low
   * updated compat to 9
   * Made copyright file machine readable
   * Added Usage for no arguments on command line.
+  * Add error dialog for words on command line being non-packages
 
  -- Len Ovens <len@ovenwerks.net>  Fri, 26 Jul 2013 21:20:00 -0700
