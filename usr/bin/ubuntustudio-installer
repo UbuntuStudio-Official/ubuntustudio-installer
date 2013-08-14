@@ -14,6 +14,12 @@ $zen = 'zenity --title="Ubuntu Studio - software installer" --width=650 --height
 # how many arguments?
 $numpkgs = @ARGV;
 
+# print usage if no arguements
+if ($numpkgs == 0) {
+  print STDERR "USAGE:\n        ubuntustudio-installer <packagename> [<packagename>] ... \n";
+    exit 1;
+      }
+
 # get a string with list of packages
 for ($count = 0; $count < $numpkgs; $count++) {
   # check if exists while getting description
