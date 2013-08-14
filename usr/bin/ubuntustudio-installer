@@ -57,8 +57,72 @@ open(FHSEL, "$zen|") || die "can't fork: $!";
 
 #run the install as system with progress bar in terminal and exit
 if ($selpkgs) {
-  system("pkexec debconf-apt-progress -- apt-get install -y $selpkgs");
-  exec( "zenity --info --text=\"Installation complete.\"");
+# initialize current percent to 0
+  $pctcur = 0;
+# run apt-get install -y open stdout as file handle
+  $aptcmd = "pkexec apt-get install -y $selpkgs |";
+  open(FHAPTG, $aptcmd) || die "Unable to run apt-get";
+  
+# run zenity --progress pipe we print to it's stdin
+# zenity progree starts at 0%, initial text = "Installing"
+  $zenprogcmd = " |zenity --progress --width=650 --no-cancel  --title=\"UbuntuStudio Installer\" --text=\"Installing\" --percentage=0";
+  open(FHZENPROG, $zenprogcmd) || die "Failed to start zenity.";
+# turn off buffering for FHZENPROG
+  select (FHZENPROG);
+  $| = 1;
+  select (STDOUT);
+# run loop for each line from aptget
+  while (<FHAPTG>) {
+    @ln = split;
+    @ln = (@ln, ".");
+                
+#   start if else stuff
+                
+#   look for no. upgraded, no. newly installed
+    if ($ln[1] eq "upgraded,") {
+      $pkttl = $ln[0] + $ln[2];
+#     step value is how many percent to add for each step
+      if ($pkttl == 0) {
+        $stepval = 0;
+        }else{
+        $stepval = 100 / ( $pkttl * 3  + 1);
+        }
+      print FHZENPROG "# $pkttl Packages to install. \n";
+      sleep (1);
+
+#     For each get:
+      }elsif ($ln[0] =~ /^Get/) {
+        $pctcur = $pctcur + $stepval;
+        print FHZENPROG "$pctcur\n";
+        print FHZENPROG "# Downloading $ln[3] \n";
+
+#     For each Unpacking line:
+      }elsif ($ln[0] =~ /^Unpackin/) {
+        $pctcur = $pctcur + $stepval;
+        print FHZENPROG "$pctcur\n";
+        if ($ln[1] eq "replacement") {
+          print FHZENPROG "# $ln[0] $ln[1] $ln[2] \n";
+          }else{
+          print FHZENPROG "# $ln[0] $ln[1] \n";
+          }
+
+#     For each Setting up line:
+      }elsif ($ln[0] =~ /^Setting/) {
+        $pctcur = $pctcur + $stepval;
+        print FHZENPROG "$pctcur\n";
+        print FHZENPROG "# @ln \n";
+        }
+
+    }
+
+# apt-get has finished when we get here so close it's file handle
+  close (FHAPTG);
+
+  print FHZENPROG "# Installation complete. \n";
+  print FHZENPROG "100\n";
+# close file handle so that OK is the only live button.
+  close (FHZENPROG);
+
 }else{
   exec( "zenity --warning --text=\"no package chosen\"");
   }
