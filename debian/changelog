@@ -20,5 +20,6 @@ ubuntustudio-installer (0.01) UNRELEASED; urgency=low
   * Add error dialog for words on command line being non-packages
   * Change progress bar from terminal to gui
   * Change desktop file to set terminal false
+  * releasing fixes (LP: #1209414)
 
  -- Len Ovens <len@ovenwerks.net>  Fri, 26 Jul 2013 21:20:00 -0700
