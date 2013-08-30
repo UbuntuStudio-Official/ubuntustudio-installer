@@ -15,6 +15,8 @@ $zen = 'zenity --title="Ubuntu Studio - software installer" --width=650 --height
 $numpkgs = @ARGV;
 # count var for packages actually found
 $pksfnd = 0;
+# already installed
+$ain = "";
 
 # print usage if no arguements
 if ($numpkgs == 0) {
@@ -24,23 +26,28 @@ if ($numpkgs == 0) {
 
 # get a string with list of packages
 for ($count = 0; $count < $numpkgs; $count++) {
-  # check if exists while getting description
-  $cachecmd = "apt-cache search -n $ARGV[$count] |";
-  open(FHCACHE, $cachecmd);
-  while (<FHCACHE>) {
-    @ln = split;
-    $p = shift @ln;
-     if ($p eq $ARGV[$count]) {
-      #get rid of -
-      shift @ln;
-      ++$pksfnd;
-      #make description back into string
-      $d = join(" ",@ln);
-      #add a line onto zenity command line
-      $zen = "$zen false $p \"$d\"";
+  # Check if already installed
+  if (`dpkg-query -W $ARGV[$count] 2> /dev/null` eq "") {
+    # check if exists while getting description
+    $cachecmd = "apt-cache search -n $ARGV[$count] |";
+    open(FHCACHE, $cachecmd);
+    while (<FHCACHE>) {
+      @ln = split;
+      $p = shift @ln;
+       if ($p eq $ARGV[$count]) {
+        #get rid of -
+        shift @ln;
+        ++$pksfnd;
+        #make description back into string
+        $d = join(" ",@ln);
+        #add a line onto zenity command line
+        $zen = "$zen false $p \"$d\"";
+        }
       }
-    }
-   close (FHCACHE);
+     close (FHCACHE);
+    }else{
+     $ain = "$ain $ARGV[$count]";
+    }          
   }
 
 # if none of the listed packages exist get out
