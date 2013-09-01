@@ -24,10 +24,23 @@ if ($numpkgs == 0) {
     exit 1;
       }
 
+# run zenity --progress pipe we print to it's stdin
+# zenity progree starts at 0%, initial text = "Scanning ..."
+$zenprogcmd = " |zenity --progress --width=650 --no-cancel --auto-close --title=\"UbuntuStudio Installer - Scanning\" --text=\"Scanning...\" --percentage=0";
+open(FHZENPROG, $zenprogcmd) || die "Failed to start zenity.";
+# turn off buffering for FHZENPROG
+select (FHZENPROG);
+$| = 1;
+select (STDOUT);
+$stepval = 100 / $numpkgs;
+# initialize current percent to 0
+  $pctcur = 0;
+
 # get a string with list of packages
 for ($count = 0; $count < $numpkgs; $count++) {
   # Check if already installed
   if (`dpkg-query -W $ARGV[$count] 2> /dev/null` eq "") {
+    $found = "";
     # check if exists while getting description
     $cachecmd = "apt-cache search -n $ARGV[$count] |";
     open(FHCACHE, $cachecmd);
@@ -42,24 +55,42 @@ for ($count = 0; $count < $numpkgs; $count++) {
         $d = join(" ",@ln);
         #add a line onto zenity command line
         $zen = "$zen false $p \"$d\"";
+        $pctcur = ( $count + 1 ) * $stepval;
+        print FHZENPROG "$pctcur\n";
+        print FHZENPROG "# Found $ARGV[$count] \n";
+        $found = "yes";
         }
+
       }
      close (FHCACHE);
+     if ( $found eq "" ) {
+        $pctcur = ( $count + 1 ) * $stepval;
+        print FHZENPROG "$pctcur\n";
+        print FHZENPROG "# $ARGV[$count] not in known repositories \n";
+        }
     }else{
      $ain = "$ain $ARGV[$count]";
+     $pctcur = ( $count + 1 ) * $stepval;
+     print FHZENPROG "$pctcur\n";
+     print FHZENPROG "# $ARGV[$count] is already Installed \n";
     }          
   }
+
+# close file handle for progress
+print FHZENPROG "100";
+close (FHZENPROG);
+
 
 # if none of the listed packages exist get out
 if ($pksfnd == 0) {
   if ($ain eq "") {
-  print STDERR "None of the packages appear to be the repos you are connected to\n";
+    print STDERR "None of the packages appear to be the repos you are connected to\n";
     exec( "zenity --warning --text=\"packages not in repositories.\"");
   } else {
     print STDERR "Packages already installed: $ain.\n";
     exec( "zenity --warning --text=\"packages already installed: $ain.\"");
-  }         
-}        
+  }
+}      
 # show the selection dialog and collect users selected packages
 $SIG{PIPE} = "IGNORE";
 open(FHSEL, "$zen|") || die "can't fork: $!";
