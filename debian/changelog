@@ -1,6 +1,7 @@
 ubuntustudio-installer (0.02) UNRELEASED; urgency=low
 
   * Don't display packages that are installed already.
+  * Warn user if all packages are already installed and exit.
 
  -- Len Ovens <len@ovenwerks.net>  Fri, 30 Aug 2013 08:56:36 -0700
 

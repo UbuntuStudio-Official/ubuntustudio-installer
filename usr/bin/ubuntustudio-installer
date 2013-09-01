@@ -52,10 +52,14 @@ for ($count = 0; $count < $numpkgs; $count++) {
 
 # if none of the listed packages exist get out
 if ($pksfnd == 0) {
+  if ($ain eq "") {
   print STDERR "None of the packages appear to be the repos you are connected to\n";
     exec( "zenity --warning --text=\"packages not in repositories.\"");
-      }  
-      
+  } else {
+    print STDERR "Packages already installed: $ain.\n";
+    exec( "zenity --warning --text=\"packages already installed: $ain.\"");
+  }         
+}        
 # show the selection dialog and collect users selected packages
 $SIG{PIPE} = "IGNORE";
 open(FHSEL, "$zen|") || die "can't fork: $!";
