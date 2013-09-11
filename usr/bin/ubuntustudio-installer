@@ -10,7 +10,7 @@
 # lets set some variables here so they are easy to find:
 
 # Start of our command to run package selection window
-$zen = 'zenity --title="Ubuntu Studio - software installer" --width=650 --height=400 --list --text="Select the metas to install" --separator=" " --print-column=2 --checklist --column="select" --column="package"  --column="description" ';
+$zen = 'zenity --title="Ubuntu Studio - software installer" --width=650 --height=400 --list --text="Select the packages to install" --separator=" " --print-column=2 --checklist --column="select" --column="package"  --column="description" ';
 # how many arguments?
 $numpkgs = @ARGV;
 # count var for packages actually found
