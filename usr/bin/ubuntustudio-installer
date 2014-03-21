@@ -1,170 +1,253 @@
-#!/usr/bin/perl -w
-# A script for taking package names on the command line, checking if they
-# are available, and displaying a list from which the user can select which
-# package(s) to install.
+#!/usr/bin/wish
+
+#  Command line installer - This script takes the arguments on the command
+# line and after checking to see if they are installable packages, offers
+# the user a list of these packages with a short description with a check
+# box for each. When the install button is selected, any packages checked
+# will be installed if there is no error. A progress bar is displayed and
+# text gives information as to which package, operation, etc. is being
+# preformed.
 #
-# this installer is intended to be used from an xdg desktop file so that
-# the packages on the command line can match the menu where the 
-# desktop file is displayed.
-
-# lets set some variables here so they are easy to find:
-
-# Start of our command to run package selection window
-$zen = 'zenity --title="Ubuntu Studio - software installer" --width=650 --height=400 --list --text="Select the packages to install" --separator=" " --print-column=2 --checklist --column="select" --column="package"  --column="description" ';
-# how many arguments?
-$numpkgs = @ARGV;
-# count var for packages actually found
-$pksfnd = 0;
-# already installed
-$ain = "";
-
-# print usage if no arguements
-if ($numpkgs == 0) {
-  print STDERR "USAGE:\n        ubuntustudio-installer <packagename> [<packagename>] ... \n";
-    exit 1;
-      }
-
-# run zenity --progress pipe we print to it's stdin
-# zenity progree starts at 0%, initial text = "Scanning ..."
-$zenprogcmd = " |zenity --progress --width=650 --no-cancel --auto-close --title=\"UbuntuStudio Installer - Scanning\" --text=\"Scanning...\" --percentage=0";
-open(FHZENPROG, $zenprogcmd) || die "Failed to start zenity.";
-# turn off buffering for FHZENPROG
-select (FHZENPROG);
-$| = 1;
-select (STDOUT);
-$stepval = 100 / $numpkgs;
-# initialize current percent to 0
-  $pctcur = 0;
-
-# get a string with list of packages
-for ($count = 0; $count < $numpkgs; $count++) {
-  # Check if already installed
-  if (`dpkg-query -W $ARGV[$count] 2> /dev/null` eq "") {
-    $found = "";
-    # check if exists while getting description
-    $cachecmd = "apt-cache search -n $ARGV[$count] |";
-    open(FHCACHE, $cachecmd);
-    while (<FHCACHE>) {
-      @ln = split;
-      $p = shift @ln;
-       if ($p eq $ARGV[$count]) {
-        #get rid of -
-        shift @ln;
-        ++$pksfnd;
-        #make description back into string
-        $d = join(" ",@ln);
-        #add a line onto zenity command line
-        $zen = "$zen false $p \"$d\"";
-        $pctcur = ( $count + 1 ) * $stepval;
-        print FHZENPROG "$pctcur\n";
-        print FHZENPROG "# Found $ARGV[$count] \n";
-        $found = "yes";
-        }
-
-      }
-     close (FHCACHE);
-     if ( $found eq "" ) {
-        $pctcur = ( $count + 1 ) * $stepval;
-        print FHZENPROG "$pctcur\n";
-        print FHZENPROG "# $ARGV[$count] not in known repositories \n";
-        }
-    }else{
-     $ain = "$ain $ARGV[$count]";
-     $pctcur = ( $count + 1 ) * $stepval;
-     print FHZENPROG "$pctcur\n";
-     print FHZENPROG "# $ARGV[$count] is already Installed \n";
-    }          
-  }
-
-# close file handle for progress
-print FHZENPROG "100";
-close (FHZENPROG);
 
 
-# if none of the listed packages exist get out
-if ($pksfnd == 0) {
-  if ($ain eq "") {
-    print STDERR "None of the packages appear to be the repos you are connected to\n";
-    exec( "zenity --warning --text=\"packages not in repositories.\"");
-  } else {
-    print STDERR "Packages already installed: $ain.\n";
-    exec( "zenity --warning --text=\"packages already installed: $ain.\"");
-  }
-}      
-# show the selection dialog and collect users selected packages
-$SIG{PIPE} = "IGNORE";
-open(FHSEL, "$zen|") || die "can't fork: $!";
-  $selpkgs = <FHSEL>;
-  close(FHSEL) || die "Transaction Canceled (status=$?)";
+proc makelist {args number } {
+	#lets fill our listboxs
+	for {set i 0} {$i < $number} {incr i} {
+		set inst ""
+		set package [lindex $args $i]
+		#check if already installed
+		catch {
+		set inst [exec dpkg-query -W $package 2> /dev/null]
+			}
+		if { $inst == "" } {
+			# this package is not installed check available
+			set cachecmd "apt-cache search -n $package"
+			set fhcache [open |$cachecmd "r"]
+			while { [gets $fhcache cline] >= 0 } {
+				set pknm [lindex $cline 0]
+				if { $pknm == $package } {
+					.list insert end $package
+					set pkdesc [lrange $cline 2 end]
+					.desc insert end $pkdesc
+					}	
+				}
+			close $fhcache
+			}
+		}
+	# We should check for an empty list and error out depending
+	# on already installed or not available
+	if { [.list size] == 0 } {
+		tk_messageBox -parent . -title Error -type ok \
+			-icon error -message \
+			"No packages on command line are installable."
+		exit
+		}
+	# we don't want people selecting from description so disable it
+	# after we fill it.
+	.desc configure -state disabled
+	}
 
-#run the install as system with progress bar in terminal and exit
-if ($selpkgs) {
-# initialize current percent to 0
-  $pctcur = 0;
-# run apt-get install -y open stdout as file handle
-  $aptcmd = "pkexec apt-get install -y $selpkgs |";
-  open(FHAPTG, $aptcmd) || die "Unable to run apt-get";
-  
-# run zenity --progress pipe we print to it's stdin
-# zenity progree starts at 0%, initial text = "Installing"
-  $zenprogcmd = " |zenity --progress --width=650 --no-cancel  --title=\"UbuntuStudio Installer\" --text=\"Installing\" --percentage=0";
-  open(FHZENPROG, $zenprogcmd) || die "Failed to start zenity.";
-# turn off buffering for FHZENPROG
-  select (FHZENPROG);
-  $| = 1;
-  select (STDOUT);
-# run loop for each line from aptget
-  while (<FHAPTG>) {
-    @ln = split;
-    @ln = (@ln, ".");
-                
-#   start if else stuff
-                
-#   look for no. upgraded, no. newly installed
-    if ($ln[1] eq "upgraded,") {
-      $pkttl = $ln[0] + $ln[2];
-#     step value is how many percent to add for each step
-      if ($pkttl == 0) {
-        $stepval = 0;
-        }else{
-        $stepval = 100 / ( $pkttl * 3  + 1);
-        }
-      print FHZENPROG "# $pkttl Packages to install. \n";
-      sleep (1);
+proc pctdwn { pct } {
+	set pix [expr $pct * 3]
+	set white [expr 600 - $pix]
+	.lower.bar configure -width $pix
+	.lower.bg configure -width $white
+	}
 
-#     For each get:
-      }elsif ($ln[0] =~ /^Get/) {
-        $pctcur = $pctcur + $stepval;
-        print FHZENPROG "$pctcur\n";
-        print FHZENPROG "# Downloading $ln[3] \n";
+proc pctunpk { pct nofl } {
+	set pix [expr 300 + (200 / $nofl * $pct)]
+	set white [expr 600 - $pix]
+	.lower.bg configure -width $white
+	.lower.bar configure -width $pix
+	}
 
-#     For each Unpacking line:
-      }elsif ($ln[0] =~ /^Unpackin/) {
-        $pctcur = $pctcur + $stepval;
-        print FHZENPROG "$pctcur\n";
-        if ($ln[1] eq "replacement") {
-          print FHZENPROG "# $ln[0] $ln[1] $ln[2] \n";
-          }else{
-          print FHZENPROG "# $ln[0] $ln[1] \n";
-          }
+proc pctset { pct nofl } {
+	set pix [expr 500 + (100 / ($nofl +1) * $pct)]
+	set white [expr 600 - $pix]
+	.lower.bg configure -width $white
+	.lower.bar configure -width $pix
+	}
 
-#     For each Setting up line:
-      }elsif ($ln[0] =~ /^Setting/) {
-        $pctcur = $pctcur + $stepval;
-        print FHZENPROG "$pctcur\n";
-        print FHZENPROG "# @ln \n";
-        }
+proc install { } {
+	# don't let the user select anything more, change title line
+	.list configure -state disabled
+	.install configure -state disabled
+	.top configure -text "Installing Selected Packages"
 
-    }
+	# get list of packages (before destroying .list)
+	set pkgs ""
+	set sel [.list curselection]
+	set num [llength $sel]
+	for {set i 0} {$i < $num} {incr i} {
+		set snum [lindex $sel $i]
+		lappend pkgs [.list get $snum]
+		}
 
-# apt-get has finished when we get here so close it's file handle
-  close (FHAPTG);
+	#get rid of list box and replace with label for info
+	destroy .list
+	destroy .desc
+	destroy .scroll
+	label .info -text "Authenticating" -height 2
+	grid config .info -column 1 -columnspan 3 -row 1
 
-  print FHZENPROG "# Installation complete. \n";
-  print FHZENPROG "100\n";
-# close file handle so that OK is the only live button.
-  close (FHZENPROG);
+	# once install starts the user should not be allowed to exit
+	.exit configure -state disabled
+	wm protocol . WM_DELETE_WINDOW nostop	
 
-}else{
-  exec( "zenity --warning --text=\"no package chosen\"");
-  }
+	#init progress bar
+	frame .lower.bar -height 20 -width 0 -bg blue
+	frame .lower.bg -height 20 -width 600 -bg white
+	pack .lower.bar .lower.bg -side left
+	#make sure ui shows our changes
+	update
+
+# time to run apt-get (use cat apt.log for testing)
+#	set instcmd "cat apt.log"
+#	lassign [chan pipe] pr pw
+	set instcmd "pkexec apt-get install -yq=0 $pkgs |& cat"
+	set getcnt 0
+	set unpk 0
+	set stup 0
+	set authok 0
+
+	set fhinst [open |$instcmd "r"]
+	fconfigure $fhinst -buffering line -blocking 0
+	while { ![eof $fhinst] } {
+		gets $fhinst insline
+		#only set these once instead of each if
+		set 1st [lindex $insline 0]
+		set 2nd [lindex $insline 1]
+		if { $1st == "Reading" } {
+			.info configure -text $insline
+			#this line means we got to apt-get ok
+			set authok 1
+		} elseif { $1st == "(Reading" } {
+			.info configure -text $insline
+		} elseif { $1st == "Building" } {
+			.info configure -text $insline
+		} elseif { $1st == "Processing" } {
+			.info configure -text $insline
+		} elseif { $2nd == "upgraded," } {
+			set 3rd [lindex $insline 2]
+			set getcnt [expr $1st + $3rd]
+		} elseif { [string index $1st 1] == "%" } {
+			pctdwn [string index $1st 0]
+			.info configure -text $insline
+		} elseif { [string index $1st 2] == "%" } {
+			pctdwn [string range $1st 0 1]
+			.info configure -text $insline
+		} elseif { [string index $1st 3] == "%" } {
+			pctdwn [string range $1st 0 2]
+			.info configure -text $insline
+		} elseif { $1st == "Unpacking" } {
+			.info configure -text $insline
+			incr unpk
+			pctunpk $unpk $getcnt
+		} elseif { $1st == "Setting" } {
+			.info configure -text $insline
+                        incr stup
+                        pctset $stup $getcnt
+		} elseif { $1st == "Failed" } {
+			.info configure -text $insline
+			after 500
+		} elseif { $1st == "E:"} {
+			tk_messageBox -parent . -title Error -type ok \
+				-icon error -message $insline
+			exit
+			}
+	
+		# update gui so progress bar and info show
+		update
+		}
+	close $fhinst
+
+	#check if we are finished because authorization failed/cancelled
+	if { $authok == 0 } {
+		tk_messageBox -parent . -title Error -type ok \
+			-icon error -message \
+			"Authorization failed, no packages installed."
+		exit
+		}
+
+
+	# set bar to 100% and say done
+	.lower.bg configure -width 0
+	.lower.bar configure -width 600
+	.info configure -text "Install finished"
+
+	# All done allow exiting
+	.exit configure -state normal
+	wm protocol . WM_DELETE_WINDOW exit
+	
+	}
+
+proc nostop { } {
+	set result [tk_messageBox -parent . \
+		-title "Error Install Won't Exit" \
+		-type ok -icon warning \
+		-message "once install has started GUI can't exit"]
+
+	}
+
+proc selectdet { } {
+	# install buttom should only be active if sw is selected	
+	set sel [.list curselection]
+	if { [llength $sel] > 0 } {
+		.install configure -state normal
+		} else {
+		.install configure -state disabled
+		}
+	}
+
+#
+# Init stuff
+proc init { args } {
+	if {$args < 1} {
+	 puts stderr "\nUsage: cm-installer package \[package\] ...\n\n"
+	 tk_messageBox -parent . -title Error -type ok \
+		-icon error -message \
+		"No packages on command line, see man page."
+	 exit
+	 }
+	}
+
+
+#---------------------------------------------------
+#
+#	Things below here are the GUI (running loop)
+#
+#---------------------------------------------------
+
+wm title . "Installer"
+
+init $argc
+
+label .top -text "Select packages to install" -height 2
+grid config .top -column 0 -columnspan 5 -row 0
+
+listbox .list -yscrollcommand ".scroll set" -height 15 \
+	-selectmode multiple
+listbox .desc -height 15 -disabledforeground black \
+	-yscrollcommand ".scroll set" -width 80
+scrollbar .scroll -command ".list yview"
+makelist $argv $argc
+
+bind .list <Button> { after 1 selectdet }
+grid config .list -column 1 -row 1
+grid config .desc -column 2 -columnspan 2 -row 1
+grid config .scroll -column 4 -row 1 -sticky ns
+
+frame .lower 
+grid config .lower -column 1 -columnspan 3 -row 2 -pady 4
+
+frame .bleft -width 10
+frame .bright -width 10
+button .install -state "disabled" -text "Install selected packages" \
+	-command install
+button .exit -text "Exit" -command exit
+grid config .exit -column 2 -row 3
+grid config .install -column 3 -row 3
+grid config .bleft -column 0 -row 3
+grid config .bright -column 4 -row 3
+
+

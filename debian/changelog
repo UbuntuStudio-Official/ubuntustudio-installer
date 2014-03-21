@@ -1,10 +1,11 @@
 ubuntustudio-installer (0.02) UNRELEASED; urgency=low
 
-  * Don't display packages that are installed already.
-  * Warn user if all packages are already installed and exit.
-  * Add progress bar while scanning for packages so user can see
-    activity.
-  * Changed text in selection window from metas to packages
+  * Rewrote in tcl/tk
+     - Don't display packages that are installed already.
+     - Warn user if all packages are already installed and exit.
+     - Takes care of install errors.
+     - removed useless entries in this file.
+     - changed control file to reflect new depends
 
  -- Len Ovens <len@ovenwerks.net>  Fri, 30 Aug 2013 08:56:36 -0700
 
