@@ -1,11 +1,18 @@
 ubuntustudio-installer (0.02) UNRELEASED; urgency=low
 
+  [ Len Ovens ]
   * Rewrote in tcl/tk
      - Don't display packages that are installed already.
      - Warn user if all packages are already installed and exit.
      - Takes care of install errors.
      - removed useless entries in this file.
      - changed control file to reflect new depends
+
+  [ Erich Eickmeyer ]
+  * Added more packages to command
+  * Now capable of adding Studio to other Ubuntu flavors
+    in conjunction with new packages in ubuntustudio-default-settings
+  * Changed empty list error to be more friendly
 
  -- Len Ovens <len@ovenwerks.net>  Fri, 30 Aug 2013 08:56:36 -0700
 

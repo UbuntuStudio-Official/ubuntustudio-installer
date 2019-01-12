@@ -39,7 +39,7 @@ proc makelist {args number } {
 	if { [.list size] == 0 } {
 		tk_messageBox -parent . -title Error -type ok \
 			-icon error -message \
-			"No packages on command line are installable."
+			"No packages on command line are installable. You have a complete Ubuntu Studio setup!"
 		exit
 		}
 	# we don't want people selecting from description so disable it
