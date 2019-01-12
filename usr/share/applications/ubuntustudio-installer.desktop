@@ -2,7 +2,7 @@
 Name=Ubuntu Studio Meta Installer
 GenericName=Software Installer
 Comment=Used to install Ubuntu Studio Software Metas
-Exec=ubuntustudio-installer ubuntustudio-audio ubuntustudio-menu linux-lowlatency ubuntustudio-graphics ubuntustudio-photography ubuntustudio-publishing ubuntustudio-video ubuntustudio-lowlatency-settings ubuntustudio-swapiness-settings ubuntustudio-timer-perms ubuntustudio-controls
+Exec=ubuntustudio-audio ubuntustudio-menu linux-lowlatency ubuntustudio-graphics ubuntustudio-photography ubuntustudio-publishing ubuntustudio-video ubuntustudio-lowlatency-settings ubuntustudio-swapiness-settings ubuntustudio-timer-perms ubuntustudio-controls ubuntustudio-wallpapers grub2-themes-ubuntustudio plymouth-theme-ubuntustudio
 Terminal=false
 Type=Application
 StartupNotify=true

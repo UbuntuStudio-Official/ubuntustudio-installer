@@ -104,7 +104,7 @@ proc install { } {
 # time to run apt-get (use cat apt.log for testing)
 #	set instcmd "cat apt.log"
 #	lassign [chan pipe] pr pw
-	set instcmd "pkexec apt-get install -yq=0 $pkgs |& cat"
+	set instcmd "DEBIAN_FRONTEND=noninteracitve; pkexec apt-get install -yq=0 $pkgs |& cat"
 	set getcnt 0
 	set unpk 0
 	set stup 0
