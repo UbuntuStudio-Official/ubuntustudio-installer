@@ -14,6 +14,9 @@ ubuntustudio-installer (0.02) UNRELEASED; urgency=low
     in conjunction with new packages in ubuntustudio-default-settings
   * Changed empty list error to be more friendly
 
+  [ Len Ovens ]
+  * make package list window wide enough the package names can be read
+
  -- Len Ovens <len@ovenwerks.net>  Fri, 30 Aug 2013 08:56:36 -0700
 
 ubuntustudio-installer (0.01) saucy; urgency=low
