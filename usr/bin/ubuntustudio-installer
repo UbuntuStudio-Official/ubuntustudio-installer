@@ -19,8 +19,8 @@ set default_packages "ubuntustudio-audio
 	ubuntustudio-lowlatency-settings
 	ubuntustudio-performance-tweaks
 	ubuntustudio-wallpapers
-	grub2-themes-ubuntustudio
-	plymouth-theme-ubuntustudio"
+	ubuntustudio-branding-common
+	ubuntustudio-gnome-branding"
 
 # this number should be the number of packages listed above
 set default_number 12
