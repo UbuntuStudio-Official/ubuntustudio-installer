@@ -16,6 +16,7 @@ ubuntustudio-installer (0.02) UNRELEASED; urgency=low
 
   [ Len Ovens ]
   * make package list window wide enough the package names can be read
+  * Put default package list in script instead of command line
 
  -- Len Ovens <len@ovenwerks.net>  Fri, 30 Aug 2013 08:56:36 -0700
 

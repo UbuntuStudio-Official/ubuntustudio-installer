@@ -9,6 +9,21 @@
 # preformed.
 #
 
+set default_packages "ubuntustudio-audio
+	ubuntustudio-menu
+	linux-lowlatency
+	ubuntustudio-graphics
+	ubuntustudio-photography
+	ubuntustudio-publishing
+	ubuntustudio-video
+	ubuntustudio-lowlatency-settings
+	ubuntustudio-performance-tweaks
+	ubuntustudio-wallpapers
+	grub2-themes-ubuntustudio
+	plymouth-theme-ubuntustudio"
+
+# this number should be the number of packages listed above
+set default_number 12
 
 proc makelist {args number } {
 	#lets fill our listboxs
@@ -219,9 +234,10 @@ proc init { args } {
 #
 #---------------------------------------------------
 
-wm title . "Installer"
+wm title . "Ubuntu Studio Installer"
 
-init $argc
+# don't check for arguments, none means use default
+#init $argc
 
 label .top -text "Select packages to install" -height 2
 grid config .top -column 0 -columnspan 5 -row 0
@@ -231,7 +247,11 @@ listbox .list -yscrollcommand ".scroll set" -height 15 \
 listbox .desc -height 15 -disabledforeground black \
 	-yscrollcommand ".scroll set" -width 80
 scrollbar .scroll -command ".list yview"
-makelist $argv $argc
+if {!$argc} {
+	makelist $default_packages $default_number
+} else  {
+	makelist $argv $argc
+}
 
 bind .list <Button> { after 1 selectdet }
 grid config .list -column 1 -row 1
