@@ -190,6 +190,7 @@ proc install { } {
 	.lower.bg configure -width 0
 	.lower.bar configure -width 600
 	.info configure -text "Install finished"
+	rt_warn
 
 	# All done allow exiting
 	.exit configure -state normal
@@ -215,16 +216,16 @@ proc selectdet { } {
 		}
 	}
 
-#
-# Init stuff
-proc init { args } {
-	if {$args < 1} {
-	 puts stderr "\nUsage: cm-installer package \[package\] ...\n\n"
-	 tk_messageBox -parent . -title Error -type ok \
+
+proc rt_warn { } {
+
+	puts stderr "\nIn order for this user to have RT access for audio applications\n
+	A log out and login needs to be performed.\n\n"
+	tk_messageBox -parent . -title Warning -type ok \
 		-icon error -message \
-		"No packages on command line, see man page."
-	 exit
-	 }
+		"In order for this user to have RT access for audio applications\n
+		A log out and login needs to be performed"
+	exit
 	}
 
 
@@ -235,9 +236,6 @@ proc init { args } {
 #---------------------------------------------------
 
 wm title . "Ubuntu Studio Installer"
-
-# don't check for arguments, none means use default
-#init $argc
 
 label .top -text "Select packages to install" -height 2
 grid config .top -column 0 -columnspan 5 -row 0
