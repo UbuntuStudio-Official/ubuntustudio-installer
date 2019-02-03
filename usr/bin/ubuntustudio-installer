@@ -119,7 +119,6 @@ proc install { } {
 # time to run apt-get (use cat apt.log for testing)
 #	set instcmd "cat apt.log"
 #	lassign [chan pipe] pr pw
-    set instcmd "DEBIAN_FRONTEND=noninteractive"
 	set instcmd "pkexec apt-get install -yq=0 $pkgs |& cat"
 	set getcnt 0
 	set unpk 0
@@ -189,7 +188,9 @@ proc install { } {
 	# set bar to 100% and say done
 	.lower.bg configure -width 0
 	.lower.bar configure -width 600
-	.info configure -text "Install finished"
+	.info configure -text "Install finished, setting audio RT access"
+	set instcmd "pkexec /usr/sbin/ubuntustudio-system fix"
+	.info configure -text "Finished"
 	rt_warn
 
 	# All done allow exiting

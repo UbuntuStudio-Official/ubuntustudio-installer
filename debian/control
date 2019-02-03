@@ -8,7 +8,8 @@ Vcs-Bzr: http://bazaar.launchpad.net/~ubuntustudio-dev/ubuntustudio/ubuntustudio
 
 Package: ubuntustudio-installer
 Architecture: all
-Depends: tcl, tk, debconf, policykit-1, ubuntustudio-controls, ${misc:Depends}
+Depends: tcl, tk, debconf, policykit-1, ubuntustudio-controls, ubuntustudio-icon-theme,
+ ${misc:Depends}
 Description: Software installer for Ubuntu Studio
  Takes a list of packages on the command line and allows the user choose
  which package to install. The desktop file should determine the list
