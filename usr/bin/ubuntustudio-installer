@@ -32,7 +32,7 @@ proc makelist {args number } {
 		set package [lindex $args $i]
 		#check if already installed
 		catch {
-		set inst [exec dpkg-query -W $package 2> /dev/null]
+		set inst [exec dpkg-query -s $package 2> /dev/null]
 			}
 		if { $inst == "" } {
 			# this package is not installed check available
