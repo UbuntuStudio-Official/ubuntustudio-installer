@@ -8,7 +8,7 @@
 # text gives information as to which package, operation, etc. is being
 # preformed.
 #
-
+set cllist ""
 set default_packages "ubuntustudio-audio
 	ubuntustudio-menu
 	linux-lowlatency
@@ -19,13 +19,18 @@ set default_packages "ubuntustudio-audio
 	ubuntustudio-lowlatency-settings
 	ubuntustudio-performance-tweaks
 	ubuntustudio-wallpapers
+	carla
 	ubuntustudio-branding-common
 	ubuntustudio-gnome-branding"
 
 # this number should be the number of packages listed above
-set default_number 12
+set clnum 0
+set default_number 13
 
 proc makelist {args number } {
+	.list delete 0 end
+	.desc configure -state normal
+	.desc delete 0 end
 	#lets fill our listboxs
 	for {set i 0} {$i < $number} {incr i} {
 		set inst ""
@@ -52,15 +57,12 @@ proc makelist {args number } {
 	# We should check for an empty list and error out depending
 	# on already installed or not available
 	if { [.list size] == 0 } {
-		tk_messageBox -parent . -title Error -type ok \
-			-icon error -message \
-			"No packages on command line are installable. You have a complete Ubuntu Studio setup!"
-		exit
+		.desc insert end "All Ubuntu Studio packages are all ready installed"
 		}
 	# we don't want people selecting from description so disable it
 	# after we fill it.
 	.desc configure -state disabled
-	}
+}
 
 proc pctdwn { pct } {
 	set pix [expr $pct * 3]
@@ -217,6 +219,66 @@ proc selectdet { } {
 		}
 	}
 
+proc do_ppa {} {
+	global cllist
+	global clnum
+	# stuff here
+	.top configure -text "Please wait - updating system"
+	.exit configure -state disabled
+	.install configure -state disabled
+	.noppa configure -state disabled
+	.ppa configure -state disabled
+	set result [tk_messageBox -parent . \
+		-title "System Software Change" \
+		-type okcancel -icon warning \
+		-message "This is a PPA for backports of tools included in Ubuntu Studio.
+		This PPA does not have official Ubuntu support.
+		(message box will close when ppa is added)"]
+
+	if { $result == "cancel" } {
+		.ppa configure -state normal
+		.noppa configure -state normal
+		selectdet
+		.exit configure -state normal
+		.top configure -text "Select packages to install"
+		return
+	} else {
+	if {[catch {exec -ignorestderr pkexec /usr/bin/ubuntustudio-installer-ppa} results options]} {
+		set details [dict get $options -errorcode]
+		if {[lindex $details 0] eq "CHILDSTATUS"} {
+			set status [lindex $details 2]
+		}
+	}
+	}
+	makelist $cllist $clnum
+	.ppa configure -state normal
+	.noppa configure -state normal
+	selectdet
+	.exit configure -state normal
+	.top configure -text "Select packages to install"
+
+}
+
+proc undo_ppa {} {
+	global cllist
+	global clnum
+	.top configure -text "Please wait - updating system"
+	.exit configure -state disabled
+	.install configure -state disabled
+	.noppa configure -state disabled
+	.ppa configure -state disabled
+	update
+	exec pkexec /usr/bin/ubuntustudio-installer-ppa remove
+	update
+	makelist $cllist $clnum
+	makelist $cllist $clnum
+	.ppa configure -state normal
+	.noppa configure -state normal
+	selectdet
+	.exit configure -state normal
+	.top configure -text "Select packages to install"
+	update
+}
 
 proc rt_warn { } {
 
@@ -237,8 +299,7 @@ proc rt_warn { } {
 		-icon error -message \
 		"In order for this user to have RT access for audio applications\n
 		A log out and login needs to be performed"
-	exit
-	}
+}
 
 
 #---------------------------------------------------
@@ -250,7 +311,7 @@ proc rt_warn { } {
 wm title . "Ubuntu Studio Installer"
 
 label .top -text "Select packages to install" -height 2
-grid config .top -column 0 -columnspan 5 -row 0
+grid config .top -column 0 -columnspan 6 -row 0
 
 listbox .list -yscrollcommand ".scroll set" -height 15 \
 	-selectmode multiple -width 30
@@ -258,27 +319,35 @@ listbox .desc -height 15 -disabledforeground black \
 	-yscrollcommand ".scroll set" -width 80
 scrollbar .scroll -command ".list yview"
 if {!$argc} {
+	set cllist $default_packages
+	set clnum $default_number
 	makelist $default_packages $default_number
 } else  {
+	set cllist $argv
+	set clnum $argc
 	makelist $argv $argc
 }
 
 bind .list <Button> { after 1 selectdet }
 grid config .list -column 1 -row 1
-grid config .desc -column 2 -columnspan 2 -row 1
-grid config .scroll -column 4 -row 1 -sticky ns
+grid config .desc -column 2 -columnspan 3 -row 1
+grid config .scroll -column 5 -row 1 -sticky ns
 
 frame .lower 
-grid config .lower -column 1 -columnspan 3 -row 2 -pady 4
+grid config .lower -column 1 -columnspan 4 -row 2 -pady 4
 
 frame .bleft -width 10
 frame .bright -width 10
 button .install -state "disabled" -text "Install selected packages" \
 	-command install
 button .exit -text "Exit" -command exit
-grid config .exit -column 2 -row 3
-grid config .install -column 3 -row 3
+button .ppa -text "Add Backports PPA" -command do_ppa
+button .noppa -text "Remove Backports PPA" -command undo_ppa
+grid config .exit -column 1 -row 3
+grid config .ppa -column 2 -row 3
+grid config .noppa -column 3 -row 3
+grid config .install -column 4 -row 3
 grid config .bleft -column 0 -row 3
-grid config .bright -column 4 -row 3
+grid config .bright -column 5 -row 3
 
 

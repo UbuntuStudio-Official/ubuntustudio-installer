@@ -20,6 +20,7 @@ ubuntustudio-installer (0.02) UNRELEASED; urgency=low
   * Add logout and in warning for RT privileges
   * Change query so that removed packages show
   * Only warn if user not in audio group, fix RT setting
+  * Add buttons to add remove backports PPA
 
  -- Len Ovens <len@ovenwerks.net>  Fri, 30 Aug 2013 08:56:36 -0700
 
