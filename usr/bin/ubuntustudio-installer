@@ -189,7 +189,7 @@ proc install { } {
 	.lower.bg configure -width 0
 	.lower.bar configure -width 600
 	.info configure -text "Install finished, setting audio RT access"
-	set instcmd "pkexec /usr/sbin/ubuntustudio-system fix"
+	exec pkexec /usr/sbin/ubuntustudio-system fix
 	.info configure -text "Finished"
 	rt_warn
 
@@ -219,6 +219,17 @@ proc selectdet { } {
 
 
 proc rt_warn { } {
+
+	set gpcmd "groups"
+	set fhgrp [open |$gpcmd "r"]
+	while { [gets $fhgrp cline] >= 0 } {
+		foreach x $cline {	;
+			if { $x == "audio" } {
+				return
+			}
+		}
+	}
+	close $fhgrp
 
 	puts stderr "\nIn order for this user to have RT access for audio applications\n
 	A log out and login needs to be performed.\n\n"
