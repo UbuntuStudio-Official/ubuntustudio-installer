@@ -314,7 +314,8 @@ label .top -text "Select packages to install" -height 2
 grid config .top -column 0 -columnspan 6 -row 0
 
 listbox .list -yscrollcommand ".scroll set" -height 15 \
-	-selectmode multiple -width 30
+	-selectmode multiple -selectbackground LightGrey \
+	-background White -width 30
 listbox .desc -height 15 -disabledforeground black \
 	-yscrollcommand ".scroll set" -width 80
 scrollbar .scroll -command ".list yview"
