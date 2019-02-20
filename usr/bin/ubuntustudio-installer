@@ -104,8 +104,8 @@ proc install { } {
 	destroy .list
 	destroy .desc
 	destroy .scroll
-	label .info -text "Authenticating" -height 2
-	grid config .info -column 1 -columnspan 3 -row 1
+	label .info -text "Authenticating" -height 2 -width 120
+	grid config .info -column 1 -columnspan 4 -row 1
 
 	# once install starts the user should not be allowed to exit
 	.exit configure -state disabled

@@ -22,6 +22,7 @@ ubuntustudio-installer (0.02) UNRELEASED; urgency=low
   * Only warn if user not in audio group, fix RT setting
   * Add buttons to add remove backports PPA
   * Fix Selected list background so selected stand out
+  * Fix logging so window doesn't change size (LP: #1816673)
 
  -- Len Ovens <len@ovenwerks.net>  Fri, 30 Aug 2013 08:56:36 -0700
 
