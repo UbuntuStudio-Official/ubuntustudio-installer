@@ -28,7 +28,7 @@ ubuntustudio-installer (0.02) UNRELEASED; urgency=low
 
 ubuntustudio-installer (0.01) saucy; urgency=low
 
-  * Initial release. 
+  * Initial release.
   * Added debian/rules file
   * Added debian/source/format file
   * Fixed control file format error
