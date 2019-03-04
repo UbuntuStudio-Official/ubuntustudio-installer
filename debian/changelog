@@ -1,20 +1,13 @@
 ubuntustudio-installer (0.02) UNRELEASED; urgency=low
 
   [ Len Ovens ]
+  * Fix logging so window doesn't change size (LP: #1816673)
   * Rewrote in tcl/tk
      - Don't display packages that are installed already.
      - Warn user if all packages are already installed and exit.
      - Takes care of install errors.
      - removed useless entries in this file.
      - changed control file to reflect new depends
-
-  [ Erich Eickmeyer ]
-  * Added more packages to command
-  * Now capable of adding Studio to other Ubuntu flavors
-    in conjunction with new packages in ubuntustudio-default-settings
-  * Changed empty list error to be more friendly
-
-  [ Len Ovens ]
   * make package list window wide enough the package names can be read
   * Put default package list in script instead of command line
   * Add logout and in warning for RT privileges
@@ -22,7 +15,12 @@ ubuntustudio-installer (0.02) UNRELEASED; urgency=low
   * Only warn if user not in audio group, fix RT setting
   * Add buttons to add remove backports PPA
   * Fix Selected list background so selected stand out
-  * Fix logging so window doesn't change size (LP: #1816673)
+
+  [ Erich Eickmeyer ]
+  * Added more packages to command
+  * Now capable of adding Studio to other Ubuntu flavors
+    in conjunction with new packages in ubuntustudio-default-settings
+  * Changed empty list error to be more friendly
 
  -- Len Ovens <len@ovenwerks.net>  Fri, 30 Aug 2013 08:56:36 -0700
 
