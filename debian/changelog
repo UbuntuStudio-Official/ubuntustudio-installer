@@ -1,4 +1,4 @@
-ubuntustudio-installer (0.02) UNRELEASED; urgency=low
+ubuntustudio-installer (0.02) disco; urgency=low
 
   [ Len Ovens ]
   * Fix logging so window doesn't change size (LP: #1816673)
@@ -22,7 +22,14 @@ ubuntustudio-installer (0.02) UNRELEASED; urgency=low
     in conjunction with new packages in ubuntustudio-default-settings
   * Changed empty list error to be more friendly
 
- -- Len Ovens <len@ovenwerks.net>  Fri, 30 Aug 2013 08:56:36 -0700
+  [ Ross Gammon ]
+  * Use secure URL for copyright file format entry
+  * Update copyright year
+  * Update Vcs URL to latest location
+  * Bump debhelper version to match compat level
+  * Tidy changelog entries
+
+ -- Ross Gammon <rossgammon@debian.org>  Mon, 04 Mar 2019 19:20:43 +0100
 
 ubuntustudio-installer (0.01) saucy; urgency=low
 
