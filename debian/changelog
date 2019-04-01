@@ -1,3 +1,10 @@
+ubuntustudio-installer (0.03) UNRELEASED; urgency=medium
+
+  [ Erich Eickmeyer ]
+  * Reduce compat for backwards compatibility
+
+ -- Erich Eickmeyer <erich@erich-Inspiron-5576>  Mon, 01 Apr 2019 10:25:13 -0700
+
 ubuntustudio-installer (0.02) disco; urgency=low
 
   [ Len Ovens ]
