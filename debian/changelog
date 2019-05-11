@@ -1,9 +1,10 @@
-ubuntustudio-installer (0.03) UNRELEASED; urgency=medium
+ubuntustudio-installer (0.03) eoan; urgency=medium
 
   [ Erich Eickmeyer ]
-  * Reduce compat for backwards compatibility
+  * Reduce compat and debhelper for backwards compatibility
+  * Remove ubuntustudio-gnome-branding as installer option
 
- -- Erich Eickmeyer <erich@erich-Inspiron-5576>  Mon, 01 Apr 2019 10:25:13 -0700
+ -- Erich Eickmeyer <erich@ericheickmeyer.com>  Sat, 11 May 2019 10:19:03 -0700
 
 ubuntustudio-installer (0.02) disco; urgency=low
 
