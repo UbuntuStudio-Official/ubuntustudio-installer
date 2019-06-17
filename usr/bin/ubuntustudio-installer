@@ -24,7 +24,7 @@ set default_packages "ubuntustudio-audio
 
 # this number should be the number of packages listed above
 set clnum 0
-set default_number 13
+set default_number 12
 
 proc makelist {args number } {
 	.list delete 0 end
