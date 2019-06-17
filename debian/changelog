@@ -1,3 +1,9 @@
+ubuntustudio-installer (0.04) eoan; urgency=medium
+
+  * Fix default application count
+
+ -- Erich Eickmeyer <erich@ericheickmeyer.com>  Sun, 16 Jun 2019 19:03:53 -0700
+
 ubuntustudio-installer (0.03) eoan; urgency=medium
 
   [ Erich Eickmeyer ]
