@@ -1,6 +1,8 @@
 ubuntustudio-installer (0.04) UNRELEASED; urgency=medium
 
   * Allow return to package list screen
+  * Fix glob with no file present error
+  * PPA buttons should be disabled while installing
 
  -- Len Ovens <len@music>  Fri, 19 Jul 2019 07:42:32 -0700
 

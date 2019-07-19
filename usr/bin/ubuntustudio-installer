@@ -91,6 +91,8 @@ proc install { } {
 	# don't let the user select anything more, change title line
 	.list configure -state disabled
 	.install configure -state disabled
+	.noppa configure -state disabled
+	.ppa configure -state disabled
 	.top configure -text "Installing Selected Packages"
 
 	# get list of packages (before destroying .list)
@@ -196,8 +198,7 @@ proc install { } {
 	.lower.bar configure -width 0
 	.exit configure -state normal
 	.top configure -text "Select packages to install"
-	.ppa configure -state normal
-	.noppa configure -state normal
+	ppa_check
 	selectdet
 
 	# All done allow exiting
@@ -285,14 +286,16 @@ proc undo_ppa {} {
 proc ppa_check { } {
 	.ppa configure -state normal
 	.noppa configure -state disabled
-	if { [glob "/etc/apt/sources.list.d/ubuntustudio-ppa-ubuntu-backports-bionic.*"]!="" } {
-		set a [open "/etc/apt/sources.list.d/ubuntustudio-ppa-ubuntu-backports-bionic.list" r]              
+	set code [exec lsb_release -cs]
+	if { [glob -nocomplain "/etc/apt/sources.list.d/ubuntustudio-ppa-ubuntu-backports-${code}.*"]!="" } {
+		set a [open "/etc/apt/sources.list.d/ubuntustudio-ppa-ubuntu-backports-${code}.list" r]              
 		while {[gets $a line]>=0} {
 			if {[string first "deb h" $line]==0} {
 				.ppa configure -state disabled
 				.noppa configure -state normal
 			}
 		}
+		close $a
 	}
 	update
 }
