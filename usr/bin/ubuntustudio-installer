@@ -60,6 +60,7 @@ proc makelist {args number } {
 		}
 	# we don't want people selecting from description so disable it
 	# after we fill it.
+	.list selection clear 0 end
 	.desc configure -state disabled
 }
 
@@ -85,6 +86,8 @@ proc pctset { pct nofl } {
 	}
 
 proc install { } {
+	global cllist
+	global clnum
 	# don't let the user select anything more, change title line
 	.list configure -state disabled
 	.install configure -state disabled
@@ -100,22 +103,13 @@ proc install { } {
 		}
 
 	#get rid of list box and replace with label for info
-	destroy .list
-	destroy .desc
-	destroy .scroll
-	label .info -text "Authenticating" -height 2 -width 120
-	grid config .info -column 1 -columnspan 4 -row 1
+	grid remove .list .desc .scroll
+	grid config .lower -column 1 -columnspan 4 -row 3 -pady 4
+	grid config .info -column 1 -columnspan 4 -row 2
 
 	# once install starts the user should not be allowed to exit
 	.exit configure -state disabled
 	wm protocol . WM_DELETE_WINDOW nostop	
-
-	#init progress bar
-	frame .lower.bar -height 20 -width 0 -bg blue
-	frame .lower.bg -height 20 -width 600 -bg white
-	pack .lower.bar .lower.bg -side left
-	#make sure ui shows our changes
-	update
 
 # time to run apt-get (use cat apt.log for testing)
 #	set instcmd "cat apt.log"
@@ -194,6 +188,18 @@ proc install { } {
 	.info configure -text "Finished"
 	rt_warn
 
+	.list configure -state normal
+	makelist $cllist $clnum
+	grid .list .desc .scroll
+	grid remove .lower .info
+	.lower.bg configure -width 600
+	.lower.bar configure -width 0
+	.exit configure -state normal
+	.top configure -text "Select packages to install"
+	.ppa configure -state normal
+	.noppa configure -state normal
+	selectdet
+
 	# All done allow exiting
 	.exit configure -state normal
 	wm protocol . WM_DELETE_WINDOW exit
@@ -250,7 +256,6 @@ proc do_ppa {} {
 	}
 	}
 	makelist $cllist $clnum
-	.ppa configure -state normal
 	.noppa configure -state normal
 	selectdet
 	.exit configure -state normal
@@ -270,12 +275,25 @@ proc undo_ppa {} {
 	exec pkexec /usr/bin/ubuntustudio-installer-ppa remove
 	update
 	makelist $cllist $clnum
-	makelist $cllist $clnum
 	.ppa configure -state normal
-	.noppa configure -state normal
 	selectdet
 	.exit configure -state normal
 	.top configure -text "Select packages to install"
+	update
+}
+
+proc ppa_check { } {
+	.ppa configure -state normal
+	.noppa configure -state disabled
+	if { [glob "/etc/apt/sources.list.d/ubuntustudio-ppa-ubuntu-backports-bionic.*"]!="" } {
+		set a [open "/etc/apt/sources.list.d/ubuntustudio-ppa-ubuntu-backports-bionic.list" r]              
+		while {[gets $a line]>=0} {
+			if {[string first "deb h" $line]==0} {
+				.ppa configure -state disabled
+				.noppa configure -state normal
+			}
+		}
+	}
 	update
 }
 
@@ -309,9 +327,11 @@ proc rt_warn { } {
 
 wm title . "Ubuntu Studio Installer"
 
+#row 0 - top label
 label .top -text "Select packages to install" -height 2
 grid config .top -column 0 -columnspan 6 -row 0
 
+#row 1 - Package list
 listbox .list -yscrollcommand ".scroll set" -height 15 \
 	-selectmode multiple -selectbackground LightGrey \
 	-background White -width 30
@@ -333,21 +353,26 @@ grid config .list -column 1 -row 1
 grid config .desc -column 2 -columnspan 3 -row 1
 grid config .scroll -column 5 -row 1 -sticky ns
 
+# row 2 & 3 - get install widgets ready but don't show
+label .info -text "Authenticating" -height 2 -width 120
 frame .lower 
-grid config .lower -column 1 -columnspan 4 -row 2 -pady 4
+frame .lower.bar -height 20 -width 0 -bg blue
+frame .lower.bg -height 20 -width 600 -bg white
+pack .lower.bar .lower.bg -side left
 
+# row 4 - buttons
 frame .bleft -width 10
 frame .bright -width 10
 button .install -state "disabled" -text "Install selected packages" \
 	-command install
 button .exit -text "Exit" -command exit
-button .ppa -text "Add Backports PPA" -command do_ppa
-button .noppa -text "Remove Backports PPA" -command undo_ppa
-grid config .exit -column 1 -row 3
-grid config .ppa -column 2 -row 3
-grid config .noppa -column 3 -row 3
-grid config .install -column 4 -row 3
-grid config .bleft -column 0 -row 3
-grid config .bright -column 5 -row 3
-
+button .ppa -text "Enable Backports PPA" -command do_ppa
+button .noppa -text "Disable Backports PPA" -command undo_ppa
+grid config .exit -column 1 -row 4
+grid config .ppa -column 2 -row 4
+grid config .noppa -column 3 -row 4
+grid config .install -column 4 -row 4
+grid config .bleft -column 0 -row 4
+grid config .bright -column 5 -row 4
+ppa_check
 

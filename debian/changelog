@@ -1,3 +1,9 @@
+ubuntustudio-installer (0.04) UNRELEASED; urgency=medium
+
+  * Allow return to package list screen
+
+ -- Len Ovens <len@music>  Fri, 19 Jul 2019 07:42:32 -0700
+
 ubuntustudio-installer (0.04) eoan; urgency=medium
 
   * Fix default application count
