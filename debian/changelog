@@ -1,10 +1,11 @@
-ubuntustudio-installer (0.04) UNRELEASED; urgency=medium
+ubuntustudio-installer (0.05) eoan; urgency=medium
 
-  * Allow return to package list screen
+  [ Len Ovens ]
+  * Allow return to package list screen (LP: #1825141)
   * Fix glob with no file present error
   * PPA buttons should be disabled while installing
 
- -- Len Ovens <len@music>  Fri, 19 Jul 2019 07:42:32 -0700
+ -- Erich Eickmeyer <erich@ericheickmeyer.com>  Fri, 19 Jul 2019 16:58:25 -0700
 
 ubuntustudio-installer (0.04) eoan; urgency=medium
 
