@@ -65,6 +65,8 @@ proc makelist {args number } {
 }
 
 proc pctdwn { pct } {
+	# percent download pct is raw percent
+	# progress bar is 600 wide, download is half of that
 	set pix [expr $pct * 3]
 	set white [expr 600 - $pix]
 	.lower.bar configure -width $pix
@@ -72,14 +74,28 @@ proc pctdwn { pct } {
 	}
 
 proc pctunpk { pct nofl } {
-	set pix [expr 300 + (200 / $nofl * $pct)]
+	# pct is number of the package being unpacked
+	# nofl is number of packages
+	# this starts at half way and goes till 5/6ths
+	if { $nofl > 0 } {
+		set pix [expr 300 + (200 * $pct / $nofl)]
+	} else {
+		set pix 0
+	}
 	set white [expr 600 - $pix]
 	.lower.bg configure -width $white
 	.lower.bar configure -width $pix
 	}
 
 proc pctset { pct nofl } {
-	set pix [expr 500 + (100 / ($nofl +1) * $pct)]
+	# pct is number of the package being setup
+	# nofl number of packages
+	# this starts at 5/6ths and goes till full
+	if { $nofl > 0 } {
+		set pix [expr 500 + (100 * $pct / $nofl)]
+	} else {
+		set pix 0
+	}
 	set white [expr 600 - $pix]
 	.lower.bg configure -width $white
 	.lower.bar configure -width $pix
@@ -140,6 +156,7 @@ proc install { } {
 		} elseif { $1st == "Processing" } {
 			.info configure -text $insline
 		} elseif { $2nd == "upgraded," } {
+			# upgraded + installed = total packages to install
 			set 3rd [lindex $insline 2]
 			set getcnt [expr $1st + $3rd]
 		} elseif { [string index $1st 1] == "%" } {
