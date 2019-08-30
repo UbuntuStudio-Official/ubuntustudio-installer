@@ -1,8 +1,9 @@
-ubuntustudio-installer (0.05) UNRELEASED; urgency=medium
+ubuntustudio-installer (0.06) eoan; urgency=medium
 
-  * Fix progress bar math (LP: #1839182)
+  [ Len Ovens ]
+  * Fix progress bar math (LP: #1839182) 
 
- -- Len Ovens <len@ubuntustudio.org>  Thu, 29 Aug 2019 14:38:28 -0700
+ -- Erich Eickmeyer <erich@ericheickmeyer.com>  Thu, 29 Aug 2019 19:27:10 -0700
 
 ubuntustudio-installer (0.05) eoan; urgency=medium
 
