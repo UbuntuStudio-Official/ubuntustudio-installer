@@ -144,43 +144,44 @@ proc install { } {
 		gets $fhinst insline
 		set shortline [string range $insline 0 40]
 		#only set these once instead of each if
-		set 1st [lindex $shortline 0]
-		set 2nd [lindex $shortline 1]
-		set 3rd [lindex $shortline 2]
-		if { $1st == "Reading" } {
+		if { [string first "Reading" $insline] == 0} {
 			.info configure -text $insline
 			#this line means we got to apt-get ok
 			set authok 1
-		} elseif { $1st == "(Reading" } {
+		} elseif { [string first "(Reading" $insline] == 0 } {
 			.info configure -text $insline
-		} elseif { $1st == "Building" } {
+		} elseif { [string first "Building" $insline] == 0 } {
 			.info configure -text $insline
-		} elseif { $1st == "Processing" } {
+		} elseif { [string first "Processing" $insline] == 0 } {
 			.info configure -text $insline
-		} elseif { $2nd == "upgraded," } {
-			# upgraded + installed = total packages to install
-			set getcnt [expr $1st + $3rd]
-		} elseif { [string index $1st 1] == "%" } {
-			pctdwn [string index $1st 0]
+		} elseif { [string first "upgraded," $insline] > -1 } {
+			if { [string first "upgraded," $insline] < 14 } {
+				set 1st [lindex $shortline 0]
+				set 3rd [lindex $shortline 2]
+				# upgraded + installed = total packages to install
+				set getcnt [expr $1st + $3rd]
+			}
+		} elseif { [string index $insline 1] == "%" } {
+			pctdwn [string index $insline 0]
 			.info configure -text $insline
-		} elseif { [string index $1st 2] == "%" } {
-			pctdwn [string range $1st 0 1]
+		} elseif { [string index $insline 2] == "%" } {
+			pctdwn [string range $insline 0 1]
 			.info configure -text $insline
-		} elseif { [string index $1st 3] == "%" } {
-			pctdwn [string range $1st 0 2]
+		} elseif { [string index $insline 3] == "%" } {
+			pctdwn [string range $insline 0 2]
 			.info configure -text $insline
-		} elseif { $1st == "Unpacking" } {
+		} elseif { [string first "Unpacking" $insline] == 0 } {
 			.info configure -text $insline
 			incr unpk
 			pctunpk $unpk $getcnt
-		} elseif { $1st == "Setting" } {
+		} elseif { [string first "Setting" $insline] == 0 } {
 			.info configure -text $insline
-                        incr stup
-                        pctset $stup $getcnt
-		} elseif { $1st == "Failed" } {
+			incr stup
+			pctset $stup $getcnt
+		} elseif { [string first "Failed" $insline] > -1 } {
 			.info configure -text $insline
 			after 500
-		} elseif { $1st == "E:"} {
+		} elseif { [string first "E:" $insline] == 0 } {
 			tk_messageBox -parent . -title Error -type ok \
 				-icon error -message $insline
 			exit
