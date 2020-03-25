@@ -1,9 +1,10 @@
-ubuntustudio-installer (0.07) UNRELEASED; urgency=medium
+ubuntustudio-installer (0.07) focal; urgency=medium
 
+  [ Len Ovens ]
   * output line from apt gives error when read (LP: #1868855)
   * random string can not be used directly as a list
 
- -- Len Ovens <len@ubuntustudio.org>  Tue, 24 Mar 2020 18:52:42 -0700
+ -- Erich Eickmeyer <erich@ericheickmeyer.com>  Wed, 25 Mar 2020 16:56:24 -0700
 
 ubuntustudio-installer (0.06) eoan; urgency=medium
 
