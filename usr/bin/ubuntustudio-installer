@@ -142,9 +142,11 @@ proc install { } {
 	fconfigure $fhinst -buffering line -blocking 0
 	while { ![eof $fhinst] } {
 		gets $fhinst insline
+		set shortline [string range $insline 0 40]
 		#only set these once instead of each if
-		set 1st [lindex $insline 0]
-		set 2nd [lindex $insline 1]
+		set 1st [lindex $shortline 0]
+		set 2nd [lindex $shortline 1]
+		set 3rd [lindex $shortline 2]
 		if { $1st == "Reading" } {
 			.info configure -text $insline
 			#this line means we got to apt-get ok
@@ -157,7 +159,6 @@ proc install { } {
 			.info configure -text $insline
 		} elseif { $2nd == "upgraded," } {
 			# upgraded + installed = total packages to install
-			set 3rd [lindex $insline 2]
 			set getcnt [expr $1st + $3rd]
 		} elseif { [string index $1st 1] == "%" } {
 			pctdwn [string index $1st 0]
