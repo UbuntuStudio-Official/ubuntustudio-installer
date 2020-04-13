@@ -56,7 +56,7 @@ proc makelist {args number } {
 	# We should check for an empty list and error out depending
 	# on already installed or not available
 	if { [.list size] == 0 } {
-		.desc insert end "All Ubuntu Studio packages are all ready installed"
+		.desc insert end "All Ubuntu Studio packages are already installed"
 		}
 	# we don't want people selecting from description so disable it
 	# after we fill it.
