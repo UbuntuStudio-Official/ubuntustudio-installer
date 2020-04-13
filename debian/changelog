@@ -1,3 +1,9 @@
+ubuntustudio-installer (0.08) focal; urgency=medium
+
+  * Fixed typographical error (all ready -> already)
+
+ -- Erich Eickmeyer <erich@ericheickmeyer.com>  Mon, 13 Apr 2020 08:20:25 -0700
+
 ubuntustudio-installer (0.07) focal; urgency=medium
 
   [ Len Ovens ]
