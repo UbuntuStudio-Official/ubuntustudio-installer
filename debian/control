@@ -9,7 +9,7 @@ Vcs-Browser: https://git.launchpad.net/ubuntustudio-installer
 
 Package: ubuntustudio-installer
 Architecture: all
-Depends: tcl, tk, debconf, policykit-1, ubuntustudio-controls,
+Depends: tcl, tk, debconf, policykit-1, studio-controls,
  software-properties-common, ${misc:Depends}
 Description: Software installer for Ubuntu Studio
  Takes a list of packages on the command line and allows the user choose

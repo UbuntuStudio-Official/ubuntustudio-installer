@@ -205,7 +205,7 @@ proc install { } {
 	.lower.bg configure -width 0
 	.lower.bar configure -width 600
 	.info configure -text "Install finished, setting audio RT access"
-	exec pkexec /usr/sbin/ubuntustudio-system fix
+	exec pkexec /usr/sbin/studio-system fix
 	.info configure -text "Finished"
 	rt_warn
 
