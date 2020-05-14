@@ -1,4 +1,4 @@
-ubuntustudio-installer (0.09) UNRELEASED; urgency=medium
+ubuntustudio-installer (0.09) groovy; urgency=medium
 
   * Changed dependency from ubuntustudio-controls to studio-controls
 
