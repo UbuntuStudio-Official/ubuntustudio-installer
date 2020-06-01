@@ -11,8 +11,8 @@ Package: ubuntustudio-installer
 Architecture: all
 Depends: tcl, tk, debconf, policykit-1, studio-controls,
  software-properties-common, ${misc:Depends}
-Description: Software installer for Ubuntu Studio
- Takes a list of packages on the command line and allows the user choose
- which package to install. The desktop file should determine the list
- of packages. More than one desktop file can allow each menu category to
- have extra software installable.
+Description: Software Installer for Ubuntu Studio
+ Installs Ubuntu Studio's backend configuration on Ubuntu and
+ official Ubuntu flavours and gives metapackage selection GUI
+ for users to creativity applications for their purposes or
+ further configure their installation.
