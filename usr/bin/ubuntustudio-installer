@@ -9,22 +9,21 @@
 # preformed.
 #
 set cllist ""
-set default_packages "ubuntustudio-audio
-	ubuntustudio-menu
-	linux-lowlatency
+set default_packages "linux-lowlatency
+	ubuntustudio-lowlatency-settings
+	ubuntustudio-performance-tweaks
+	ubuntustudio-audio
 	ubuntustudio-graphics
 	ubuntustudio-photography
 	ubuntustudio-publishing
 	ubuntustudio-video
-	ubuntustudio-lowlatency-settings
-	ubuntustudio-performance-tweaks
 	ubuntustudio-wallpapers
-	carla
-	ubuntustudio-branding-common"
+	ubuntustudio-menu
+	carla"
 
 # this number should be the number of packages listed above
 set clnum 0
-set default_number 12
+set default_number 11
 
 proc makelist {args number } {
 	.list delete 0 end
