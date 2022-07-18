@@ -1,0 +1,37 @@
+#!/bin/bash
+
+_autoRemovePkgFn () {
+  _meta=${1}
+  _pkg=$(apt-cache depends "${_meta}" | grep "Depends:" | cut -d ":" -f 2)
+  for _mark in ${_pkg}; do
+    apt-mark auto "${_mark}" || true
+  done
+
+  _pkg=$(apt-cache depends "${_meta}" | grep "Recommends:" | cut -d ":" -f 2)
+  for _mark in ${_pkg}; do
+    apt-mark auto "${_mark}" || true
+  done
+
+  apt-get autoremove "${_meta}" -y
+}
+
+if [ "${1}" != "" ]; then
+  _autoRemovePkgFn "${1}";
+fi
+
+while true; do
+  _pkgarry="ubuntustudio-audio ubuntustudio-audio-core ubuntustudio-audio-plugins ubuntustudio-fonts ubuntustudio-graphics ubuntustudio-photography ubuntustudio-publishing ubuntustudio-video"
+  _chkarry=""
+  for _pkgname in ${_pkgarry}; do
+    _chkarry+="$(dpkg --get-selections | grep "${_pkgname}" | cut -f 1 ) "
+  done
+  # shellcheck disable=SC2086
+  _meta=$(kdialog --title "Ubuntu Studio Feature Uninstaller"\
+    --icon /usr/share/icons/ubuntustudio/places/24/distributor-logo.png\
+    --combobox "Select a feature to uninstall\n\n(You will be returned to this dialog)"\
+    ${_chkarry})
+
+  if [ "${_meta}" = "" ]; then exit 0; fi
+
+  pkexec /usr/bin/ubuntustudio-feat-uninstaller "${_meta}" | zenity --progress --auto-close --no-cancel --pulsate;
+done

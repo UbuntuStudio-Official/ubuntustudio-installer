@@ -2,7 +2,8 @@ Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Contact: Len Ovens <len@ubuntustudio.org>
 
 Files: *
-Copyright: 2013-2019 Len Ovens
+Copyright: 2013-2019 Len Ovens <len@ubuntustudio.org>
+           2018-2022 Erich Eickmeyer <eeickmeyer@ubuntu.com>
 License: GPL-2+
 
 Files: usr/share/icons/*
