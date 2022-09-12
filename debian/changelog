@@ -1,3 +1,13 @@
+ubuntustudio-installer (0.12) kinetic; urgency=medium
+
+  * Bugfix: Ubuntu Studio Feature Uninstaller
+    - No longer has duplicate entries
+  * Icon for ubuntustudio-feat-uninstaller
+  * New icon for ubuntustudio-installer
+  * Update d/copyright for new icons
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Sun, 11 Sep 2022 18:14:43 -0700
+
 ubuntustudio-installer (0.11) kinetic; urgency=medium
 
   * Added Ubuntu Studio Feature Uninstaller

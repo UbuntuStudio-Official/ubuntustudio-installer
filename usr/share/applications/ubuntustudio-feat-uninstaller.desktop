@@ -6,6 +6,6 @@ Exec=ubuntustudio-feat-uninstaller
 Terminal=false
 Type=Application
 StartupNotify=true
-Icon=ubuntustudio-logo
+Icon=ubuntustudio-feat-uninstaller
 Categories=System;
 Keywords=Uninstall;Apps;
