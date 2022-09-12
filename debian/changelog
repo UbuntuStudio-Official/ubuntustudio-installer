@@ -1,3 +1,9 @@
+ubuntustudio-installer (0.13) kinetic; urgency=medium
+
+  * Actually fix duplicate entries bug
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Sun, 11 Sep 2022 18:59:06 -0700
+
 ubuntustudio-installer (0.12) kinetic; urgency=medium
 
   * Bugfix: Ubuntu Studio Feature Uninstaller
