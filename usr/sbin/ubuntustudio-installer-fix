@@ -1,0 +1,10 @@
+#!/bin/bash
+
+if [ -f /etc/security/limits.d/audio.conf.disabled ]; then
+	mv /etc/security/limits.d/audio.conf.disabled /etc/security/limits.d/audio.conf
+elif ! [ -f /etc/security/limits.d/audio.conf ]; then
+	cp /usr/share/ubuntustudio-installer/audio.conf /etc/security/limits.d/audio.conf
+fi
+if [ ${PKEXEC_UID} -gt 999 ]; then
+	/usr/sbin/usermod `id -nu ${PKEXEC_UID}` -aG audio
+fi

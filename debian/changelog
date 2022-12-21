@@ -1,3 +1,12 @@
+ubuntustudio-installer (0.14) lunar; urgency=medium
+
+  * Remove dependency on studio-controls
+    - Now includes script from studio-controls previously used
+  * Installs studio-controls optionally
+    - For pipewire usesrs as studio-controls conflicts with pipewire
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Wed, 21 Dec 2022 08:21:31 -0800
+
 ubuntustudio-installer (0.13) kinetic; urgency=medium
 
   * Actually fix duplicate entries bug
