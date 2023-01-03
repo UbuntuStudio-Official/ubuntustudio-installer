@@ -12,6 +12,7 @@ set cllist ""
 set default_packages "linux-lowlatency
 	ubuntustudio-lowlatency-settings
 	ubuntustudio-performance-tweaks
+	ubuntustudio-pipewire-config
 	ubuntustudio-audio
 	ubuntustudio-graphics
 	ubuntustudio-photography
@@ -23,7 +24,7 @@ set default_packages "linux-lowlatency
 
 # this number should be the number of packages listed above
 set clnum 0
-set default_number 11
+set default_number 12
 
 proc makelist {args number } {
 	.list delete 0 end
