@@ -1,4 +1,4 @@
-ubuntustudio-installer (0.16) UNRELEASED; urgency=medium
+ubuntustudio-installer (0.16) lunar; urgency=medium
 
   * Add jackd2 to recommends
     - Prevents installation issues if installed later on
