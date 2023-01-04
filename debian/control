@@ -11,6 +11,7 @@ Package: ubuntustudio-installer
 Architecture: all
 Depends: tcl, tk, debconf, policykit-1, software-properties-common, 
  ${misc:Depends}, kdialog, zenity
+Recommends: jackd2
 Description: Software Installer for Ubuntu Studio
  Installs Ubuntu Studio's backend configuration on Ubuntu and
  official Ubuntu flavours and gives metapackage selection GUI

@@ -1,3 +1,10 @@
+ubuntustudio-installer (0.16) UNRELEASED; urgency=medium
+
+  * Add jackd2 to recommends
+    - Prevents installation issues if installed later on
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Tue, 03 Jan 2023 17:28:11 -0800
+
 ubuntustudio-installer (0.15) lunar; urgency=medium
 
   * Add ubuntustudio-pipewire-config to selections
