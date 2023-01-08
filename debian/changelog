@@ -1,3 +1,9 @@
+ubuntustudio-installer (1.0) UNRELEASED; urgency=medium
+
+  * Complete rewrite based on new edubuntu-installer
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Sat, 07 Jan 2023 21:27:27 -0800
+
 ubuntustudio-installer (0.16) lunar; urgency=medium
 
   * Add jackd2 to recommends
