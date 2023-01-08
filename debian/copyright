@@ -3,13 +3,13 @@ Upstream-Contact: Len Ovens <len@ubuntustudio.org>
 
 Files: *
 Copyright: 2013-2019 Len Ovens <len@ubuntustudio.org>
-           2018-2022 Erich Eickmeyer <eeickmeyer@ubuntu.com>
-License: GPL-2+
+           2018-2023 Erich Eickmeyer <eeickmeyer@ubuntu.com>
+License: GPL-3+
 
-License: GPL-2+
+License: GPL-3+
    This package is free software; you can redistribute it and/or modify 
    it under the terms of the GNU General Public License as published by 
-   the Free Software Foundation; either version 2, or (at your option) 
+   the Free Software Foundation; either version 3, or (at your option) 
    any later version.
    .
    This package is distributed in the hope that it will be useful, 
