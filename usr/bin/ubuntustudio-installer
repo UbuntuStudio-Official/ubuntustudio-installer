@@ -52,42 +52,49 @@ for pkg in ${pkgListArry[@]}; do
 #  pkgTable+=("${pkg}")
   pkgTable+=("${pkgInst}")
   pkgTable+=("${pkg}")
-  pkgDesc=$(apt-cache search "${pkg}" | sed -e "s/${pkg} - //g")
+  pkgDesc=$(apt-cache search "${pkg}" | head -n 1 | sed -e "s/${pkg} - //g")
   pkgTable+=("${pkgDesc}")
 done
 
-codename=$(lsb_release -c | cut -d ':' -f 2 | sed -e 's/       //g')
+codename=$(lsb_release -c | cut -d ':' -f 2 | sed -e 's/       //g' | sed -e 's/\t//g')
 
 # Special Handlers - Must be prefixed with "SH-"
 # Format: "/path/to/file/on/system"
 #         "SH-{handler-name}"
 #         "{Handler Description}"
 
-declare -a spclHndlArry=(
+declare -a PPAHndlArry=(
 [0]="/etc/apt/sources.list.d/ubuntustudio-ppa-ubuntu-backports-${codename}.list"
-[1]="SH-ubuntustudio-backports-ppa"
+[1]="PPA-ubuntustudio-backports"
 [2]="Selected updated software for Ubuntu Studio installations"
 [3]="/etc/apt/sources.list.d/kubuntu-ppa-ubuntu-backports-${codename}.list"
-[4]="SH-kubuntu-backports-ppa"
+[4]="PPA-kubuntu-backports"
 [5]="Updated versions of KDE Plasma"
 )
 
 i=0
-while [ $i -le ${#spclHndlArry[@]} ]; do
-  if [ -e "${spclHndlArry[i]}" ]; then
+while [ $i -lt ${#PPAHndlArry[@]} ]; do
+  if [ -e "${PPAHndlArry[i]}" ]; then
     pkgTable+=("TRUE")
   else
     pkgTable+=("FALSE")
   fi
   ((i++))
-  pkgTable+=("${spclHndlArry[i]}")
+  if [ -n "${PPAHndlArry[i]}" ]; then
+    pkgTable+=("${PPAHndlArry[i]}")
+  fi
   ((i++))
-  pkgTable+=("${spclHndlArry[i]}")
+  if [ -n "${PPAHndlArry[i]}" ]; then
+    pkgTable+=("${PPAHndlArry[i]}")
+  fi
   ((i++))
 done
 
 selectedPkg=$(zenity --width=600 --height=400 \
   --title="Ubuntu Studio Installer" \
+  --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+  --width=800 \
+  --height=600 \
   --list \
   --multiple \
   --checklist \
@@ -108,23 +115,23 @@ fi
 # shellcheck disable=SC2206
 selectedArry=($selectedPkg)
 
-spHdExAr=(
-[0]="SH-ubuntustudio-backports-ppa"
-[1]="pkexec add-apt-repository ppa:ubuntustudio-ppa/backports"
-[2]="SH-kubuntu-backports-ppa"
-[3]="pkexec add-apt-repositry ppa:kubuntu-ppa/backports"
+ppaExAr=(
+[0]="PPA-ubuntustudio-backports"
+[1]="ppa:ubuntustudio-ppa/backports"
+[2]="PPA-kubuntu-backports"
+[3]="ppa:kubuntu-ppa/backports"
 )
 
-# Act on special handlers
+# Act on PPA handlers
 # shellcheck disable=SC2068
 for sel in ${selectedArry[@]}; do
-  maybesh=$(echo ${sel} | cut -d '-' -f 1)
-  if [ "${maybesh}" = "SH" ]; then
+  maybeppa=$(echo ${sel} | cut -d '-' -f 1)
+  if [ "${maybeppa}" = "PPA" ]; then
     i=0
-    while [ $i -le ${#spHdExAr[@]} ]; do
-      if [ "${sel}" = "${spHdExAr[i]}" ]; then
+    while [ $i -lt ${#ppaExAr[@]} ]; do
+      if [ "${sel}" = "${ppaExAr[i]}" ]; then
         c=$((i+1))
-        "${spHdExAr[c]}"
+        pkexec add-apt-repository -y ${ppaExAr[c]}
         ((i++))
       fi
     ((i++))
@@ -132,13 +139,41 @@ for sel in ${selectedArry[@]}; do
   fi
 done
 
-# Remove Special Handlers from Selected Array
+# If previously selected PPA was unselected, purge it and remove its .list file
+i=0
+while [ $i -lt ${#PPAHndlArry[@]} ]; do
+  ((i++))
+  maybeppa=$(echo ${PPAHndlArry[i]} | cut -d '-' -f 1)
+  if [ "${maybeppa}" = "PPA" ]; then
+    b=$((i-1))
+    if [ -e "${PPAHndlArry[b]}" ]; then
+      for sel in ${selectedArry[@]}; do
+        if ! [ "${sel}" = "${PPAHndlArry[i]}" ]; then
+          j=0
+          while [ $j -lt ${#ppaExAr[@]} ]; do
+            isppa=$(echo ${ppaExAr[j]} | cut -d '-' -f 1)
+            if [ "${isppa}" = "PPA" ]; then
+              p=$((j+1))
+              pkexec ppa-purge "${ppaExAr[p]}"
+              if [ -e "${PPAHndlArry[b]}" ]; then
+                pkexec rm "${PPAHndlArry[b]}"
+              fi
+            fi
+          ((j++))
+          done
+        fi
+      done
+    fi
+  fi
+done
+
+# Remove PPAs from Selected Array
 # shellcheck disable=SC2206
 selArry=(${selectedArry[@]})
 # shellcheck disable=SC2068
 for sel in ${selArry[@]}; do
   maybesh=$(echo ${sel} | cut -d '-' -f 1)
-  if [ "${maybesh}" = "SH" ]; then
+  if [ "${maybeppa}" = "PPA" ]; then
     for i in "${!selectedArry[@]}"; do
       # shellcheck disable=SC2053
       if [[ ${selectedArry[i]} = $sel ]]; then
@@ -192,6 +227,7 @@ EOF
 )
   zenity \
   --title "Ubuntu Studio Installer" \
+  --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
   --width "600" \
   --height "400" \
   --question \
@@ -205,7 +241,7 @@ if [ -n "${unSelPkginst[0]}" ]; then
   _uninstDepRec=$(apt-cache depends "${unSelPkginst[@]}" | grep "Depends:" | cut -d ":" -f 2)
   _uninstDepRec+=$(apt-cache depends "${unSelPkginst[@]}" | grep "Recommends:" | cut -d ":" -f 2)
   if removeConfirmFn; then
-    pkexec ubuntustudio-installer "${unSelPkginst[@]}" | zenity --progress --auto-close --no-cancel --pulsate;
+    pkexec ./ubuntustudio-installer "${unSelPkginst[@]}" | zenity --progress --auto-close --no-cancel --pulsate;
   fi
 fi
 
