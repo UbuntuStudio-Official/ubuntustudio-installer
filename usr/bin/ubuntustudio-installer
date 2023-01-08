@@ -147,6 +147,7 @@ while [ $i -lt ${#PPAHndlArry[@]} ]; do
   if [ "${maybeppa}" = "PPA" ]; then
     b=$((i-1))
     if [ -e "${PPAHndlArry[b]}" ]; then
+      # shellcheck disable=SC2068
       for sel in ${selectedArry[@]}; do
         if ! [ "${sel}" = "${PPAHndlArry[i]}" ]; then
           j=0
@@ -172,7 +173,7 @@ done
 selArry=(${selectedArry[@]})
 # shellcheck disable=SC2068
 for sel in ${selArry[@]}; do
-  maybesh=$(echo ${sel} | cut -d '-' -f 1)
+  maybeppa=$(echo ${sel} | cut -d '-' -f 1)
   if [ "${maybeppa}" = "PPA" ]; then
     for i in "${!selectedArry[@]}"; do
       # shellcheck disable=SC2053
@@ -248,6 +249,18 @@ fi
 if [ -n "${selPkgNotinst[0]}" ]; then
   if [ -x /usr/bin/qapt-batch ]; then
     qapt-batch --install --qwindowtitle "Ubuntu Studio Installer" "${selPkgNotinst[@]}"
+    # shellcheck disable=SC2068
+    for pkg in ${selPkgNotinst[@]}; do
+      if [ "${pkg}" = "ubuntustudio-audio" ]; then
+        pkexec /usr/sbin/ubuntustudio-installer-fix
+          zenity \
+            --title "Ubuntu Studio Installer" \
+            --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+            --width "200" \
+            --warning \
+            --text "Please log-out and log-in for proper audio configuration to take effect."
+      fi
+    done
   fi
 fi
 
