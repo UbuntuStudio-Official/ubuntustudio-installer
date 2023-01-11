@@ -98,7 +98,7 @@ done
 codename=$(lsb_release -c | cut -d ':' -f 2 | sed -e 's/       //g' | sed -e 's/\t//g')
 
 # PPA Special Handlers - Repeats per PPA
-# Format: "/path/to/file/on/system"
+# Format: "/path/to/repository/file/on/system"
 #         "PPA-{handler-name}" <- MUST BE PREFIXED WITH PPA
 #         "{Handler Description}"
 
