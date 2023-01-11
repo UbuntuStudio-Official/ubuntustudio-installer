@@ -1,4 +1,4 @@
-#!/bin/bash
+!/bin/bash
 
 recursiveEx="./ubuntustudio-installer"
 
@@ -185,6 +185,26 @@ for pkg in ${selectedArry[@]}; do
   fi
 done
 
+# Index only the PPAs that aren't installed
+instPPAArry=()
+  i=0
+  while [ $i -lt ${#PPAHndlArry[@]} ]; do
+    ((i++))
+    maybeppa=$(echo "${PPAHndlArry[i]}" | cut -d '-' -f 1)
+    if [ "${maybeppa}" = "PPA" ]; then
+      b=$((i-1))
+      # shellcheck disable=SC2068
+      if ! [ -e "${PPAHndlArry[b]}" ]; then
+        for ppa in ${selPPAArry[@]}; do
+          if [ "${ppa}" = "${PPAHndlArry[i]}" ]; then        
+          # shellcheck disable=SC2206
+            instPPAArry+=($ppa)
+          fi
+        done
+      fi
+    fi
+  done
+
 # Index the PPAs that were previously installed but unselected
 # shellcheck disable=SC2206
 unselPPAArry=(${ppaArry[@]})
@@ -201,20 +221,22 @@ done
 # Determine PPAs to remove if any
 rmPPAArry=()
 # shellcheck disable=SC2068
-for ppa in ${unselPPAArry[@]}; do
-  i=0
-  while [ $i -lt ${#PPAHndlArry[@]} ]; do
-  ((i++))
-    # shellcheck disable=SC2086
-    maybeppa=$(echo ${PPAHndlArry[i]} | cut -d '-' -f 1)
-    if [ "${maybeppa}" = "PPA" ]; then
-      b=$((i-1))
-      if [ -e "${PPAHndlArry[b]}" ]; then
-        # shellcheck disable=SC2206
-        rmPPAArry+=($ppa)
-      fi
+i=0
+while [ $i -lt ${#PPAHndlArry[@]} ]; do
+((i++))
+  # shellcheck disable=SC2086
+  maybeppa=$(echo ${PPAHndlArry[i]} | cut -d '-' -f 1)
+  if [ "${maybeppa}" = "PPA" ]; then
+    b=$((i-1))
+    if [ -e "${PPAHndlArry[b]}" ]; then
+      for ppa in ${unselPPAArry[@]}; do
+        if [ "${ppa}" = "${PPAHndlArry[i]}" ]; then 
+          # shellcheck disable=SC2206
+          rmPPAArry+=($ppa)
+        fi
+      done
     fi
-  done
+  fi
 done
 
 
@@ -325,7 +347,7 @@ EOF
 
 
 # Act on PPA handlers
-if ! [ -z "${selPPAArry[0]}" ]; then
+if ! [ -z "${instPPAArry[0]}" ]; then
   if ppaInstConfFn; then
     ppaInstFn
   fi
