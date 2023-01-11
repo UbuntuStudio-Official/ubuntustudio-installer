@@ -1,5 +1,7 @@
 #!/bin/bash
 
+recursiveEx="./ubuntustudio-installer"
+
 _autoRemovePkgFn () {
   # shellcheck disable=SC2124
   _meta=$@
@@ -16,10 +18,25 @@ _autoRemovePkgFn () {
   apt-get autoremove "${_meta}" -y
 }
 
+rmPPAFn () {
+  ppaToRm=$2
+  ppaRepFile=$3
+  ppa-purge "${ppaToRm}"
+  if [ -e "${ppaRepFile}" ]; then
+    rm "${ppaRepFile}"
+  fi
+}
+
 # shellcheck disable=SC2124
 args=$@
 if [ "${args}" != "" ]; then
-  _autoRemovePkgFn "${args}";
+  if [ "$1" = "ppapurge" ]; then
+    rmPPAFn ${args}
+    exit 0
+  else
+    _autoRemovePkgFn "${args}";
+    exit 0
+  fi
 fi
 
 while true; do
@@ -122,11 +139,58 @@ ppaExAr=(
 [3]="ppa:kubuntu-ppa/backports"
 )
 
-# Act on PPA handlers
-# shellcheck disable=SC2068
-for sel in ${selectedArry[@]}; do
-  maybeppa=$(echo ${sel} | cut -d '-' -f 1)
+# Get all PPA names
+ppaArry=()
+for ppa in ${ppaExAr[@]}; do
+  maybeppa=$(echo ${ppa} | cut -d '-' -f 1)
   if [ "${maybeppa}" = "PPA" ]; then
+    ppaArry+=("${ppa}")
+  fi
+done
+
+# Index only the PPAs in selectedArry
+selPPAArry=()
+# shellcheck disable=SC2068
+for pkg in ${selectedArry[@]}; do
+  maybeppa=$(echo ${pkg} | cut -d '-' -f 1)
+  if [ "${maybeppa}"  = "PPA" ]; then
+    selPPAArry+=("${pkg}")
+  fi
+done
+
+# Index the PPAs that were previously installed but unselected
+# shellcheck disable=SC2206
+unselPPAArry=(${ppaArry[@]})
+# shellcheck disable=SC2068
+for sel in ${selPPAArry[@]}; do
+  for i in "${!unselPPAArry[@]}"; do
+    # shellcheck disable=SC2053
+    if [[ ${unselPPAArry[i]} = $sel ]]; then
+      unset 'unselPPAArry[i]'
+    fi
+  done
+done
+
+# Determine PPAs to remove if any
+rmPPAArry=()
+for ppa in ${unselPPAArry[@]}; do
+  i=0
+  while [ $i -lt ${#PPAHndlArry[@]} ]; do
+  ((i++))
+    maybeppa=$(echo ${PPAHndlArry[i]} | cut -d '-' -f 1)
+    if [ "${maybeppa}" = [PPA] ]; then
+      b=$((i-1))
+      if [ -e "${PPAHndlArry[b]}" ]; then
+        rmPPAArry+=($ppa)
+      fi
+    fi
+  done
+done
+
+
+ppaInstFn () {
+# shellcheck disable=SC2068
+  for sel in ${selPPAArry[@]}; do
     i=0
     while [ $i -lt ${#ppaExAr[@]} ]; do
       if [ "${sel}" = "${ppaExAr[i]}" ]; then
@@ -136,37 +200,113 @@ for sel in ${selectedArry[@]}; do
       fi
     ((i++))
     done
-  fi
-done
+  done
+}
 
-# If previously selected PPA was unselected, purge it and remove its .list file
-i=0
-while [ $i -lt ${#PPAHndlArry[@]} ]; do
-  ((i++))
-  maybeppa=$(echo ${PPAHndlArry[i]} | cut -d '-' -f 1)
-  if [ "${maybeppa}" = "PPA" ]; then
-    b=$((i-1))
-    if [ -e "${PPAHndlArry[b]}" ]; then
+ppaRmFn () {
+  i=0
+  while [ $i -lt ${#PPAHndlArry[@]} ]; do
+    ((i++))
+    maybeppa=$(echo ${PPAHndlArry[i]} | cut -d '-' -f 1)
+    if [ "${maybeppa}" = "PPA" ]; then
+      b=$((i-1))
       # shellcheck disable=SC2068
-      for sel in ${selectedArry[@]}; do
-        if ! [ "${sel}" = "${PPAHndlArry[i]}" ]; then
+      for uns in ${unselPPAArry[@]}; do
+        if [ -e "${PPAHndlArry[b]}" ]; then
           j=0
           while [ $j -lt ${#ppaExAr[@]} ]; do
             isppa=$(echo ${ppaExAr[j]} | cut -d '-' -f 1)
             if [ "${isppa}" = "PPA" ]; then
-              p=$((j+1))
-              pkexec ppa-purge "${ppaExAr[p]}"
-              if [ -e "${PPAHndlArry[b]}" ]; then
-                pkexec rm "${PPAHndlArry[b]}"
+              if [ "${uns}" = "${ppaExAr[j]}" ]; then
+                p=$((j+1))
+                pkexec "${recursiveEx}" ppapurge "${ppaExAr[p]}" "${PPAHndlArry[b]}" | \
+                  zenity --progress --auto-close --no-cancel --pulsate;
               fi
             fi
-          ((j++))
+            ((j++))
           done
         fi
       done
     fi
+  done
+}
+
+ppaInstConfFn () {
+  ppaStrArry=()
+  for ppa in ${selPPAArry[0]}; do
+    ppaname=$(echo "${ppa}" | cut -c 5-)
+    ppaStrArry+=($ppaname)
+  done
+  ppaWarnStr=$(cat <<EOF
+The following Personal Package Archive(s) (PPA) will be added to your system:
+
+${ppaStrArry[@]}
+
+PPAs are considered external repositories to the Ubuntu system and packages
+inside may not receive the same level of support, quality, or security.
+Support, security, and quality of packages in PPAs are the responsibility
+of the PPA owners.
+
+If you trust the owners of this/these PPA(s), feel free to continue.
+EOF
+)
+  zenity \
+  --title "Ubuntu Studio Installer" \
+  --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+  --width "600" \
+  --height "400" \
+  --question \
+  --text "${ppaWarnStr}" \
+  --ok-label "Continue" \
+  --cancel-label "Skip/Go Back"
+}
+
+ppaRmConfFn () {
+  ppaStrArry=()
+  for ppa in ${unselPPAArry[0]}; do
+    ppaname=$(echo "${ppa}" | cut -c 5-)
+    ppaStrArry+=($ppaname)
+  done
+  ppaRmWarnStr=$(cat <<EOF
+The following Personal Package Archive(s) (PPA) will be be purged from your system:
+
+${ppaStrArry[@]}
+
+Some packages may be downgraded while others may be removed in order to satisfy
+the dependencies of the system prior to the addition of the PPA(s). This will
+return your system to a state closer to the Ubuntu repositories without
+additions.
+
+You will be asked for your password more than once, and this process could take several minutes.
+
+Do you wish to continue?
+EOF
+)
+  zenity \
+  --title "Ubuntu Studio Installer" \
+  --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+  --width "600" \
+  --height "400" \
+  --question \
+  --text "${ppaRmWarnStr}" \
+  --ok-label "Continue" \
+  --cancel-label "Skip/Go Back"
+}
+
+
+# Act on PPA handlers
+if ! [ -z "${selPPAArry[0]}" ]; then
+  if ppaInstConfFn; then
+    ppaInstFn
   fi
-done
+fi
+
+# If previously selected PPA was unselected, purge it and remove its .list file
+if ! [ -z "${rmPPAArry[0]}" ]; then
+  if ppaRmConfFn; then
+    ppaRmFn
+  fi
+fi
 
 # Remove PPAs from Selected Array
 # shellcheck disable=SC2206
@@ -218,7 +358,7 @@ removeConfirmFn () {
   warnStr=$(cat <<EOF
 The following packages may be removed by this action:
 
-${_uninstDepRec}
+${uninstDepRecInl}
 
 If you do not wish to have any one of these individual packages removed,
 simply reinstall them. No settings are being removed by uninstallation.
@@ -234,19 +374,21 @@ EOF
   --question \
   --text "${warnStr}" \
   --ok-label "Continue" \
-  --cancel-label "Go Back"
+  --cancel-label "Skip/Go Back"
 }
 
 
 if [ -n "${unSelPkginst[0]}" ]; then
   _uninstDepRec=$(apt-cache depends "${unSelPkginst[@]}" | grep "Depends:" | cut -d ":" -f 2)
   _uninstDepRec+=$(apt-cache depends "${unSelPkginst[@]}" | grep "Recommends:" | cut -d ":" -f 2)
+  uninstDepRecInl=$(echo ${_uninstDepRec[@]} | fmt -w 80)
   if removeConfirmFn; then
-    pkexec ./ubuntustudio-installer "${unSelPkginst[@]}" | zenity --progress --auto-close --no-cancel --pulsate;
+    pkexec "${recursiveEx}" "${unSelPkginst[@]}" | \
+      zenity --progress --auto-close --no-cancel --pulsate
   fi
 fi
 
-if [ -n "${selPkgNotinst[0]}" ]; then
+instSelPkgFn () {
   if [ -x /usr/bin/qapt-batch ]; then
     qapt-batch --install --qwindowtitle "Ubuntu Studio Installer" "${selPkgNotinst[@]}"
     # shellcheck disable=SC2068
@@ -261,6 +403,33 @@ if [ -n "${selPkgNotinst[0]}" ]; then
             --text "Please log-out and log-in for proper audio configuration to take effect."
       fi
     done
+  fi
+}
+
+instSelPkgConfFn () {
+    warnStr=$(cat <<EOF
+The following packages will be installed by this action:
+
+${selPkgNotinst}
+
+You may be asked for your password more than once.
+Do you wish to continue?
+EOF
+)
+  zenity \
+  --title "Ubuntu Studio Installer" \
+  --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+  --width "600" \
+  --height "400" \
+  --question \
+  --text "${warnStr}" \
+  --ok-label "Continue" \
+  --cancel-label "Skip/Go Back"
+}
+
+if [ -n "${selPkgNotinst[0]}" ]; then
+  if instSelPkgConfFn; then
+    instSelPkgFn
   fi
 fi
 
