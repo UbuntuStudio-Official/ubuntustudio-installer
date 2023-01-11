@@ -39,9 +39,12 @@ if [ "${args}" != "" ]; then
   fi
 fi
 
-while true; do
-# List or packages to potentially install
+# Before we begin, let's make sure the cache is updated
+qapt-batch update
 
+while true; do
+
+# List or packages to potentially install
 declare -a pkgListArry=(
 [0]="linux-lowlatency"
 [1]="ubuntustudio-lowlatency-settings"
@@ -83,10 +86,10 @@ codename=$(lsb_release -c | cut -d ':' -f 2 | sed -e 's/       //g' | sed -e 's/
 declare -a PPAHndlArry=(
 [0]="/etc/apt/sources.list.d/ubuntustudio-ppa-ubuntu-backports-${codename}.list"
 [1]="PPA-ubuntustudio-backports"
-[2]="Selected updated software for Ubuntu Studio installations"
+[2]="Fast updates of Ubuntu Studio's included software"
 [3]="/etc/apt/sources.list.d/kubuntu-ppa-ubuntu-backports-${codename}.list"
 [4]="PPA-kubuntu-backports"
-[5]="Updated versions of KDE Plasma"
+[5]="Updated versions of KDE Plasma and other KDE software"
 )
 
 # PPA Repository Definitions - Repeats per PPA
