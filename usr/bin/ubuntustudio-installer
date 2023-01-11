@@ -40,7 +40,7 @@ if [ "${args}" != "" ]; then
 fi
 
 # Before we begin, let's make sure the cache is updated
-qapt-batch update
+qapt-batch --update
 
 while true; do
 
