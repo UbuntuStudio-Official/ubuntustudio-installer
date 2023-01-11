@@ -75,9 +75,9 @@ done
 
 codename=$(lsb_release -c | cut -d ':' -f 2 | sed -e 's/       //g' | sed -e 's/\t//g')
 
-# Special Handlers - Must be prefixed with "SH-"
+# PPA Special Handlers - Repeats per PPA
 # Format: "/path/to/file/on/system"
-#         "SH-{handler-name}"
+#         "PPA-{handler-name}" <- MUST BE PREFIXED WITH PPA
 #         "{Handler Description}"
 
 declare -a PPAHndlArry=(
@@ -87,6 +87,17 @@ declare -a PPAHndlArry=(
 [3]="/etc/apt/sources.list.d/kubuntu-ppa-ubuntu-backports-${codename}.list"
 [4]="PPA-kubuntu-backports"
 [5]="Updated versions of KDE Plasma"
+)
+
+# PPA Repository Definitions - Repeats per PPA
+# Format: "PPA-{handler-name}" <- MUST MATCH ABOVE HANDLER NAME
+#         "ppa:{launchpad-user-or-team-name}/{ppa-name}"
+
+ppaExAr=(
+[0]="PPA-ubuntustudio-backports"
+[1]="ppa:ubuntustudio-ppa/backports"
+[2]="PPA-kubuntu-backports"
+[3]="ppa:kubuntu-ppa/backports"
 )
 
 i=0
@@ -107,7 +118,7 @@ while [ $i -lt ${#PPAHndlArry[@]} ]; do
   ((i++))
 done
 
-selectedPkg=$(zenity --width=600 --height=400 \
+selectedPkg=$(zenity \
   --title="Ubuntu Studio Installer" \
   --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
   --width=800 \
@@ -131,13 +142,6 @@ fi
 
 # shellcheck disable=SC2206
 selectedArry=($selectedPkg)
-
-ppaExAr=(
-[0]="PPA-ubuntustudio-backports"
-[1]="ppa:ubuntustudio-ppa/backports"
-[2]="PPA-kubuntu-backports"
-[3]="ppa:kubuntu-ppa/backports"
-)
 
 # Get all PPA names
 ppaArry=()
