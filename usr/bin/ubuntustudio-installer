@@ -148,8 +148,9 @@ selectedArry=($selectedPkg)
 
 # Get all PPA names
 ppaArry=()
+# shellcheck disable=SC2068
 for ppa in ${ppaExAr[@]}; do
-  maybeppa=$(echo ${ppa} | cut -d '-' -f 1)
+  maybeppa=$(echo "${ppa}" | cut -d '-' -f 1)
   if [ "${maybeppa}" = "PPA" ]; then
     ppaArry+=("${ppa}")
   fi
@@ -159,7 +160,7 @@ done
 selPPAArry=()
 # shellcheck disable=SC2068
 for pkg in ${selectedArry[@]}; do
-  maybeppa=$(echo ${pkg} | cut -d '-' -f 1)
+  maybeppa=$(echo "${pkg}" | cut -d '-' -f 1)
   if [ "${maybeppa}"  = "PPA" ]; then
     selPPAArry+=("${pkg}")
   fi
@@ -180,14 +181,17 @@ done
 
 # Determine PPAs to remove if any
 rmPPAArry=()
+# shellcheck disable=SC2068
 for ppa in ${unselPPAArry[@]}; do
   i=0
   while [ $i -lt ${#PPAHndlArry[@]} ]; do
   ((i++))
+    # shellcheck disable=SC2086
     maybeppa=$(echo ${PPAHndlArry[i]} | cut -d '-' -f 1)
-    if [ "${maybeppa}" = [PPA] ]; then
+    if [ "${maybeppa}" = "PPA" ]; then
       b=$((i-1))
       if [ -e "${PPAHndlArry[b]}" ]; then
+        # shellcheck disable=SC2206
         rmPPAArry+=($ppa)
       fi
     fi
@@ -202,7 +206,7 @@ ppaInstFn () {
     while [ $i -lt ${#ppaExAr[@]} ]; do
       if [ "${sel}" = "${ppaExAr[i]}" ]; then
         c=$((i+1))
-        pkexec add-apt-repository -y ${ppaExAr[c]}
+        pkexec add-apt-repository -y "${ppaExAr[c]}"
         ((i++))
       fi
     ((i++))
@@ -214,7 +218,7 @@ ppaRmFn () {
   i=0
   while [ $i -lt ${#PPAHndlArry[@]} ]; do
     ((i++))
-    maybeppa=$(echo ${PPAHndlArry[i]} | cut -d '-' -f 1)
+    maybeppa=$(echo "${PPAHndlArry[i]}" | cut -d '-' -f 1)
     if [ "${maybeppa}" = "PPA" ]; then
       b=$((i-1))
       # shellcheck disable=SC2068
@@ -222,7 +226,7 @@ ppaRmFn () {
         if [ -e "${PPAHndlArry[b]}" ]; then
           j=0
           while [ $j -lt ${#ppaExAr[@]} ]; do
-            isppa=$(echo ${ppaExAr[j]} | cut -d '-' -f 1)
+            isppa=$(echo "${ppaExAr[j]}" | cut -d '-' -f 1)
             if [ "${isppa}" = "PPA" ]; then
               if [ "${uns}" = "${ppaExAr[j]}" ]; then
                 p=$((j+1))
@@ -242,7 +246,7 @@ ppaInstConfFn () {
   ppaStrArry=()
   for ppa in ${selPPAArry[0]}; do
     ppaname=$(echo "${ppa}" | cut -c 5-)
-    ppaStrArry+=($ppaname)
+    ppaStrArry+=("${ppaname}")
   done
   ppaWarnStr=$(cat <<EOF
 The following Personal Package Archive(s) (PPA) will be added to your system:
@@ -272,7 +276,7 @@ ppaRmConfFn () {
   ppaStrArry=()
   for ppa in ${unselPPAArry[0]}; do
     ppaname=$(echo "${ppa}" | cut -c 5-)
-    ppaStrArry+=($ppaname)
+    ppaStrArry+=("${ppaname}")
   done
   ppaRmWarnStr=$(cat <<EOF
 The following Personal Package Archive(s) (PPA) will be be purged from your system:
@@ -388,6 +392,7 @@ EOF
 if [ -n "${unSelPkginst[0]}" ]; then
   _uninstDepRec=$(apt-cache depends "${unSelPkginst[@]}" | grep "Depends:" | cut -d ":" -f 2)
   _uninstDepRec+=$(apt-cache depends "${unSelPkginst[@]}" | grep "Recommends:" | cut -d ":" -f 2)
+  # shellcheck disable=SC2068
   uninstDepRecInl=$(echo ${_uninstDepRec[@]} | fmt -w 80)
   if removeConfirmFn; then
     pkexec "${recursiveEx}" "${unSelPkginst[@]}" | \
@@ -414,6 +419,7 @@ instSelPkgFn () {
 }
 
 instSelPkgConfFn () {
+    # shellcheck disable=SC2128
     warnStr=$(cat <<EOF
 The following packages will be installed by this action:
 
