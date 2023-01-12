@@ -1,6 +1,8 @@
-ubuntustudio-installer (1.0) UNRELEASED; urgency=medium
+ubuntustudio-installer (1.0) lunar; urgency=medium
 
   * Complete rewrite using zenity interface and qapt-batch backend
+  * Feature uninstaller now built-in
+  * Update of depends, much simpler
 
  -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Sat, 07 Jan 2023 21:27:27 -0800
 
