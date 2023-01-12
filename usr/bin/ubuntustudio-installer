@@ -229,6 +229,7 @@ while [ $i -lt ${#PPAHndlArry[@]} ]; do
   if [ "${maybeppa}" = "PPA" ]; then
     b=$((i-1))
     if [ -e "${PPAHndlArry[b]}" ]; then
+      # shellcheck disable=SC2068
       for ppa in ${unselPPAArry[@]}; do
         if [ "${ppa}" = "${PPAHndlArry[i]}" ]; then 
           # shellcheck disable=SC2206
@@ -285,6 +286,7 @@ ppaRmFn () {
 
 ppaInstConfFn () {
   ppaStrArry=()
+  # shellcheck disable=SC2068
   for ppa in ${instPPAArry[@]}; do
     ppaname=$(echo "${ppa}" | cut -c 5-)
     ppaStrArry+=("${ppaname}")
@@ -315,6 +317,7 @@ EOF
 
 ppaRmConfFn () {
   ppaStrArry=()
+  # shellcheck disable=SC2068
   for ppa in ${rmPPAArry[@]}; do
     ppaname=$(echo "${ppa}" | cut -c 5-)
     ppaStrArry+=("${ppaname}")
@@ -410,7 +413,7 @@ removeConfirmFn () {
   warnStr=$(cat <<EOF
 The following packages may be removed by this action:
 
-${uninstDepRecInl}
+${uninstDepRecInl[@]}
 
 If you do not wish to have any one of these individual packages removed,
 simply reinstall them. No settings are being removed by uninstallation.
@@ -464,7 +467,7 @@ instSelPkgConfFn () {
     warnStr=$(cat <<EOF
 The following packages will be installed by this action:
 
-${selPkgNotinst}
+${selPkgNotinst[@]}
 
 You may be asked for your password more than once.
 Do you wish to continue?
