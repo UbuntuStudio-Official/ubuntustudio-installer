@@ -285,7 +285,7 @@ ppaRmFn () {
 
 ppaInstConfFn () {
   ppaStrArry=()
-  for ppa in ${selPPAArry[0]}; do
+  for ppa in ${instPPAArry[@]}; do
     ppaname=$(echo "${ppa}" | cut -c 5-)
     ppaStrArry+=("${ppaname}")
   done
@@ -315,7 +315,7 @@ EOF
 
 ppaRmConfFn () {
   ppaStrArry=()
-  for ppa in ${unselPPAArry[0]}; do
+  for ppa in ${rmPPAArry[@]}; do
     ppaname=$(echo "${ppa}" | cut -c 5-)
     ppaStrArry+=("${ppaname}")
   done
