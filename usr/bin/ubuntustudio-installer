@@ -1,6 +1,6 @@
 #!/bin/bash
 
-recursiveEx="./ubuntustudio-installer"
+recursiveEx="ubuntustudio-installer" # Used for debugging
 
 _autoRemovePkgFn () {
   # shellcheck disable=SC2124
