@@ -388,6 +388,52 @@ for pkg in ${selectedArry[@]}; do
   fi
 done
 
+instSelPkgFn () {
+  if [ -x /usr/bin/qapt-batch ]; then
+    qapt-batch --install --qwindowtitle "Ubuntu Studio Installer" "${selPkgNotinst[@]}"
+    # shellcheck disable=SC2068
+    for pkg in ${selPkgNotinst[@]}; do
+      if [ "${pkg}" = "ubuntustudio-audio" ]; then
+        pkexec /usr/sbin/ubuntustudio-installer-fix
+          zenity \
+            --title "Ubuntu Studio Installer" \
+            --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+            --width "200" \
+            --warning \
+            --text "Please log-out and log-in for proper audio configuration to take effect."
+      fi
+    done
+  fi
+}
+
+instSelPkgConfFn () {
+    # shellcheck disable=SC2128
+    warnStr=$(cat <<EOF
+The following packages will be installed by this action:
+
+${selPkgNotinst[@]}
+
+You may be asked for your password more than once.
+Do you wish to continue?
+EOF
+)
+  zenity \
+  --title "Ubuntu Studio Installer" \
+  --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+  --width "600" \
+  --height "400" \
+  --question \
+  --text "${warnStr}" \
+  --ok-label "Continue" \
+  --cancel-label "Skip/Go Back"
+}
+
+if [ -n "${selPkgNotinst[0]}" ]; then
+  if instSelPkgConfFn; then
+    instSelPkgFn
+  fi
+fi
+
 # shellcheck disable=SC2206
 unselArry=(${pkgListArry[@]})
 # shellcheck disable=SC2068
@@ -439,54 +485,10 @@ if [ -n "${unSelPkginst[0]}" ]; then
   # shellcheck disable=SC2068
   uninstDepRecInl=$(echo ${_uninstDepRec[@]} | fmt -w 80)
   if removeConfirmFn; then
-    pkexec "${recursiveEx}" "${unSelPkginst[@]}" | \
+    for i in "${!unSelPkginst[@]}"; do
+    pkexec "${recursiveEx}" "${unSelPkginst[i]}" | \
       zenity --progress --auto-close --no-cancel --pulsate
-  fi
-fi
-
-instSelPkgFn () {
-  if [ -x /usr/bin/qapt-batch ]; then
-    qapt-batch --install --qwindowtitle "Ubuntu Studio Installer" "${selPkgNotinst[@]}"
-    # shellcheck disable=SC2068
-    for pkg in ${selPkgNotinst[@]}; do
-      if [ "${pkg}" = "ubuntustudio-audio" ]; then
-        pkexec /usr/sbin/ubuntustudio-installer-fix
-          zenity \
-            --title "Ubuntu Studio Installer" \
-            --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
-            --width "200" \
-            --warning \
-            --text "Please log-out and log-in for proper audio configuration to take effect."
-      fi
     done
-  fi
-}
-
-instSelPkgConfFn () {
-    # shellcheck disable=SC2128
-    warnStr=$(cat <<EOF
-The following packages will be installed by this action:
-
-${selPkgNotinst[@]}
-
-You may be asked for your password more than once.
-Do you wish to continue?
-EOF
-)
-  zenity \
-  --title "Ubuntu Studio Installer" \
-  --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
-  --width "600" \
-  --height "400" \
-  --question \
-  --text "${warnStr}" \
-  --ok-label "Continue" \
-  --cancel-label "Skip/Go Back"
-}
-
-if [ -n "${selPkgNotinst[0]}" ]; then
-  if instSelPkgConfFn; then
-    instSelPkgFn
   fi
 fi
 
