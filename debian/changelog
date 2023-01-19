@@ -1,3 +1,10 @@
+ubuntustudio-installer (1.1) lunar; urgency=medium
+
+  * Reverse operation of package install/uninstall operations
+    -Makes overall operation quicker and more efficient
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Thu, 19 Jan 2023 15:08:34 -0800
+
 ubuntustudio-installer (1.0) lunar; urgency=medium
 
   * Complete rewrite using zenity interface and qapt-batch backend
