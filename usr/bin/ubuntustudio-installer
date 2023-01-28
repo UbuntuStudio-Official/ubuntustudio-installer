@@ -34,8 +34,11 @@ if [ "${args}" != "" ]; then
     rmPPAFn ${args}
     exit 0
   else
-    _autoRemovePkgFn "${args}";
-    exit 0
+  # shellcheck disable=SC2206
+   argArry=($args)
+   for i in "${!argArry[@]}"; do
+     _autoRemovePkgFn "${argArry[i]}";
+   done
   fi
 fi
 
@@ -485,10 +488,9 @@ if [ -n "${unSelPkginst[0]}" ]; then
   # shellcheck disable=SC2068
   uninstDepRecInl=$(echo ${_uninstDepRec[@]} | fmt -w 80)
   if removeConfirmFn; then
-    for i in "${!unSelPkginst[@]}"; do
-    pkexec "${recursiveEx}" "${unSelPkginst[i]}" | \
+    # shellcheck disable=SC2068
+    pkexec "${recursiveEx}" ${unSelPkginst[@]} | \
       zenity --progress --auto-close --no-cancel --pulsate
-    done
   fi
 fi
 
