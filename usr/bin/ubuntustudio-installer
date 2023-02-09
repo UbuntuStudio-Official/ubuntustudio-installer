@@ -91,10 +91,13 @@ for pkg in ${pkgListArry[@]}; do
   else
     pkgInst="TRUE"
   fi
-#  pkgTable+=("${pkg}")
   pkgTable+=("${pkgInst}")
   pkgTable+=("${pkg}")
-  pkgDesc=$(apt-cache search "${pkg}" | head -n 1 | sed -e "s/${pkg} - //g")
+  if [ "${pkg}" = "linux-lowlatency" ]; then
+    pkgDesc="Low-Latency Ubuntu Linux Kernel"
+  else
+    pkgDesc=$(apt-cache search "${pkg}" | head -n 1 | sed -e "s/${pkg} - //g")
+  fi
   pkgTable+=("${pkgDesc}")
 done
 
@@ -109,10 +112,15 @@ declare -a PPAHndlArry=(
 [0]="/etc/apt/sources.list.d/ubuntustudio-ppa-ubuntu-backports-${codename}.list"
 [1]="PPA-ubuntustudio-backports"
 [2]="Fast updates of Ubuntu Studio's included software"
+)
+
+if [ "${XDG_CURRENT_DESKTOP}" = "KDE" ]; then
+  PPaHndlArry+=(
 [3]="/etc/apt/sources.list.d/kubuntu-ppa-ubuntu-backports-${codename}.list"
 [4]="PPA-kubuntu-backports"
 [5]="Updated versions of KDE Plasma and other KDE software"
 )
+fi
 
 # PPA Repository Definitions - Repeats per PPA
 # Format: "PPA-{handler-name}" <- MUST MATCH ABOVE HANDLER NAME
