@@ -79,7 +79,7 @@ declare -a pkgListArry=(
 [8]="ubuntustudio-video"
 [9]="ubuntustudio-wallpapers"
 [10]="ubuntustudio-menu"
-[11]="studio-controls"
+[11]="ubuntustudio-pulseaudio-config"
 )
 
 pkgTable=()
@@ -151,6 +151,10 @@ while [ $i -lt ${#PPAHndlArry[@]} ]; do
   ((i++))
 done
 
+textMsg="Select or deselect package(s) to modify installation status.\n\
+NOTE: Instlling ubuntustudio-pulseaudio-config will remove the\n\
+pipewire configuration"
+
 selectedPkg=$(zenity \
   --title="Ubuntu Studio Installer" \
   --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
@@ -160,7 +164,7 @@ selectedPkg=$(zenity \
   --multiple \
   --checklist \
   --separator=" " \
-  --text="Select or de-select metapackage(s) to modify installation status." \
+  --text="${textMsg}" \
   --ok-label="Modify Installed Package Selection" \
   --cancel-label="Close" \
   --column "Installed" \
