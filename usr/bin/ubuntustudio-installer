@@ -5,13 +5,17 @@ recursiveEx="ubuntustudio-installer" # Used for debugging
 _autoRemovePkgFn () {
   # shellcheck disable=SC2124
   _meta=$@
-  _pkg=$(apt-cache depends "${_meta}" | grep "Depends:" | cut -d ":" -f 2)
-  for _mark in ${_pkg}; do
-    apt-mark auto "${_mark}" || true
+  _pkg=$(apt-cache depends "${_meta}" | grep ":" | cut -d ":" -f 2 | cut -c 2-)
+  # shellcheck disable=SC2206
+  _pkgArry=(${_pkg})
+  # shellcheck disable=SC2068
+  for i in ${!_pkgArry[@]}; do
+    if [ "${_pkgArry[i]}" = "386" ]; then
+      unset '_pkgArry[i]'
+    fi
   done
-
-  _pkg=$(apt-cache depends "${_meta}" | grep "Recommends:" | cut -d ":" -f 2)
-  for _mark in ${_pkg}; do
+  # shellcheck disable=SC2068
+  for _mark in ${_pkgArry[@]}; do
     apt-mark auto "${_mark}" || true
   done
 
@@ -85,11 +89,10 @@ declare -a pkgListArry=(
 pkgTable=()
 # shellcheck disable=SC2068
 for pkg in ${pkgListArry[@]}; do
-  pkgCacheRtn=$(apt-cache policy "${pkg}" | grep Installed | cut -d ':' -f 2 | cut -c 2-)
-  if [ "${pkgCacheRtn}"  = "(none)" ]; then
-    pkgInst="FALSE"
-  else
+  if dpkg -s "${pkg}" &> /dev/null; then
     pkgInst="TRUE"
+  else
+    pkgInst="FALSE"
   fi
   pkgTable+=("${pkgInst}")
   pkgTable+=("${pkg}")
@@ -397,8 +400,9 @@ done
 selPkgNotinst=()
 # shellcheck disable=SC2068
 for pkg in ${selectedArry[@]}; do
-  pkgCacheRtn=$(apt-cache policy "${pkg}" | grep Installed | cut -d ':' -f 2 | cut -c 2-)
-  if [ "${pkgCacheRtn}"  = "(none)" ]; then
+  if dpkg -s "${pkg}" &> /dev/null; then
+    true
+  else
     selPkgNotinst+=("${pkg}")
   fi
 done
@@ -464,9 +468,8 @@ done
 unSelPkginst=()
 # shellcheck disable=SC2068
 for pkg in ${unselArry[@]}; do
-  pkgCacheRtn=$(apt-cache policy "${pkg}" | grep Installed | cut -d ':' -f 2 | cut -c 2-8)
-  if ! [ "${pkgCacheRtn}"  = "(none)" ]; then
-  unSelPkginst+=("${pkg}")
+  if dpkg -s "${pkg}" &> /dev/null; then
+    unSelPkginst+=("${pkg}")
   fi
 done
 
@@ -495,10 +498,16 @@ EOF
 
 
 if [ -n "${unSelPkginst[0]}" ]; then
-  _uninstDepRec=$(apt-cache depends "${unSelPkginst[@]}" | grep "Depends:" | cut -d ":" -f 2)
-  _uninstDepRec+=$(apt-cache depends "${unSelPkginst[@]}" | grep "Recommends:" | cut -d ":" -f 2)
+  _uninstDepRec=$(apt-cache depends "${unSelPkginst[0]}" | grep ":" | cut -d ":" -f 2 | cut -c 2-)
+  # shellcheck disable=SC2206
+  uninstDepRecArry=(${_uninstDepRec})
+  for i in "${!uninstDepRecArry[@]}"; do
+    if [ "${uninstDepRecArry[i]}" = "386" ]; then
+      unset 'uninstDepRecArry[i]'
+    fi
+  done
   # shellcheck disable=SC2068
-  uninstDepRecInl=$(echo ${_uninstDepRec[@]} | fmt -w 80)
+  uninstDepRecInl=$(echo ${uninstDepRecArry[@]} | fmt -w 80)
   if removeConfirmFn; then
     # shellcheck disable=SC2068
     pkexec "${recursiveEx}" ${unSelPkginst[@]} | \
