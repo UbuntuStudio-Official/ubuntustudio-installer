@@ -1,3 +1,9 @@
+ubuntustudio-installer (1.6) mantic; urgency=medium
+
+  * Remove PPA subroutines per previous announcement
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Sun, 11 Jun 2023 12:00:41 -0700
+
 ubuntustudio-installer (1.5) lunar; urgency=medium
 
   * Stop using explicit strings to determine package status (LP: #2014974)
