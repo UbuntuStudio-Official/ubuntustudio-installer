@@ -51,15 +51,13 @@ declare -a pkgListArry=(
 [0]="linux-lowlatency"
 [1]="ubuntustudio-lowlatency-settings"
 [2]="ubuntustudio-performance-tweaks"
-[3]="ubuntustudio-pipewire-config"
-[4]="ubuntustudio-audio"
-[5]="ubuntustudio-graphics"
-[6]="ubuntustudio-photography"
-[7]="ubuntustudio-publishing"
-[8]="ubuntustudio-video"
-[9]="ubuntustudio-wallpapers"
-[10]="ubuntustudio-menu"
-[11]="ubuntustudio-pulseaudio-config"
+[3]="ubuntustudio-audio"
+[4]="ubuntustudio-graphics"
+[5]="ubuntustudio-photography"
+[6]="ubuntustudio-publishing"
+[7]="ubuntustudio-video"
+[8]="ubuntustudio-wallpapers"
+[9]="ubuntustudio-menu"
 )
 
 pkgTable=()
