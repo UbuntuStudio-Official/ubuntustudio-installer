@@ -1,3 +1,12 @@
+ubuntustudio-installer (1.7) mantic; urgency=medium
+
+  * Removed ubuntustudio-pipewire-config and ubuntustudio-pulseaudio-config
+    from installation selections (now deps of audio-core)
+  * Added ubuntustudio-audio-config for easy configuration of PipeWire Quantum
+    and easy switch between pipewire-config and pulseaudio-config
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Tue, 27 Jun 2023 12:21:54 -0700
+
 ubuntustudio-installer (1.6) mantic; urgency=medium
 
   * Remove PPA subroutines per previous announcement
