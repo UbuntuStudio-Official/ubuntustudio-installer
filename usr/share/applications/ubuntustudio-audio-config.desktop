@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Ubuntu Studio Audio Configuration
+GenericName=Audio Configuration
+Comment=Used to configure PipeWire Quantum or switch between PipeWire and JACK/PulseAudio setups
+Exec=ubuntustudio-audio-config
+Terminal=false
+Type=Application
+StartupNotify=true
+Icon=ubuntustudio-audio-config
+Categories=System;
+Keywords=Audio;Config;Apps;
