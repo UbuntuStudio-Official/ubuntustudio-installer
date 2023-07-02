@@ -9,14 +9,14 @@ elif dpkg -s "ubuntustudio-pulseaudio-config" &> /dev/null; then
 else
   zenity \
   --title "Ubuntu Studio Audio Configuration" \
-  --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+  --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
   --warning \
   --text="A default Ubuntu Studio audio configuration package could not be found.
 An audio configuration package will now be installed."
   qapt-batch --install ubuntustudio-pipewire-config
   zenity \
   --title "Ubuntu Studio Audio Configuration" \
-  --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+  --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
   --info \
   --text="You must restart your computer for these changes to take effect."
   exit 0
@@ -24,7 +24,7 @@ fi
 
 changeConfig=$(zenity --width=600 --height=300 \
     --title "Ubuntu Studio Audio Configuration" \
-    --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+    --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
     --list \
     --radiolist \
     --separator="|" \
@@ -43,7 +43,7 @@ if [ "${changeConfig}" = "Configure Current Audio Configuration" ] && \
    [ "${paConfig}" = "TRUE" ]; then
   if ( zenity \
   --title "Ubuntu Studio Audio Configuration" \
-  --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+  --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
   --question \
   --ok-label="Yes" \
   --cancel-label="No" \
@@ -58,7 +58,7 @@ if [ "${changeConfig}" = "Configure Current Audio Configuration" ] && \
    [ "${pwConfig}" = "TRUE" ]; then
   pwSetStr=$(zenity \
   --title "Ubuntu Studio Audio Configuration" \
-  --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+  --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
   --entry \
   --ok-label="OK" \
   --cancel-label="Cancel" \
@@ -78,28 +78,28 @@ If you're not sure what to do here, it's best to reset to defaults." )
       pwSetArry[1]=$(echo "${pwSetStr}" | cut -d " " -f 2)
       if pkexec ubuntustudio-pwjack-config ${pwSetArry[0]} ${pwSetArry[1]}; then
         zenity --title "Ubuntu Studio Audio Configuration" \
-        --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+        --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
         --info \
         --text "PipeWire Quantum set to ${pwSetArry[0]} Buffer and
 ${pwSetArry[1]} Hz Sample Rate. Please Log Out/Log In for settings
 to take effect."
       else
         zenity --title "Ubuntu Studio Audio Configuration" \
-        --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+        --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
         --error \
         --text="An error has occurred. Check your entry and try again."
       fi
     else
       if pkexec ubuntustudio-pwjack-config 1024 48000; then
         zenity --title "Ubuntu Studio Audio Configuration" \
-        --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+        --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
         --info \
         --text="PipeWire Quantum set to default 1024 Buffer and
 48000 Hz Sample Rate. Please Log Out/Log In for settings
 to take effect."
       else
         zenity --title "Ubuntu Studio Audio Configuration" \
-        --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+        --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
         --error \
         --text="An error has occurred."
       fi
@@ -110,7 +110,7 @@ fi
 if [ "${changeConfig}" = "Switch Configuration" ]; then
   newConfig=$( zenity --width=600 --height=300 \
       --title="Ubuntu Studio Audio Configuration" \
-      --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+      --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
       --list \
       --radiolist \
       --text="Which audio system would you like? Current system is selected." \
@@ -124,39 +124,39 @@ if [ "${changeConfig}" = "Switch Configuration" ]; then
   if ! [ "${strExit}" = "1" ]; then
     if [ "${newConfig}" = "PipeWire" ] && [ "${pwConfig}" = "TRUE" ]; then
       zenity --title "Ubuntu Studio Audio Configuration" \
-      --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+      --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
       --info \
       --text="Your system is already using PipeWire, doing nothing"
     elif [ "${newConfig}" = "PipeWire" ] && [ "${pwConfig}" = "FALSE" ]; then
       if qapt-batch --install ubuntustudio-pipewire-config; then
          zenity \
          --title "Ubuntu Studio Audio Configuration" \
-         --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+         --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
          --info \
          --text="You must restart your computer for these changes to take effect."
          exit 0
       else
         zenity --title "Ubuntu Studio Audio Configuration" \
-        --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+        --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
         --error \
         --text="An error has occurred."
       fi
     elif [ "${newConfig}" = "PulseAudio-JACK" ] && [ "${paConfig}" = "TRUE" ]; then
       zenity --title "Ubuntu Studio Audio Configuration" \
-      --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+      --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
       --info \
       --text="Your system is already configured for PulseAudio and JACK, doing nothing"
     elif [ "${newConfig}" = "PulseAudio-JACK" ] && [ "${paConfig}" = "FALSE" ]; then
       if qapt-batch --install ubuntustudio-pulseaudio-config; then
          zenity \
          --title "Ubuntu Studio Audio Configuration" \
-         --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+         --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
          --info \
          --text="You must restart your computer for these changes to take effect."
          exit 0
       else
         zenity --title "Ubuntu Studio Audio Configuration" \
-        --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg \
+        --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
         --error \
         --text="An error has occurred."
       fi

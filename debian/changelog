@@ -1,3 +1,9 @@
+ubuntustudio-installer (1.8) mantic; urgency=medium
+
+  * Change audio-config window icon to correct icon
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Sun, 02 Jul 2023 11:40:07 -0700
+
 ubuntustudio-installer (1.7) mantic; urgency=medium
 
   * Removed ubuntustudio-pipewire-config and ubuntustudio-pulseaudio-config
