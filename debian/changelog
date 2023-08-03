@@ -1,3 +1,9 @@
+ubuntustudio-installer (1.9) mantic; urgency=medium
+
+  * audio-config: Add fontend to enable/disable pipewire-jack
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Wed, 02 Aug 2023 17:06:13 -0700
+
 ubuntustudio-installer (1.8) mantic; urgency=medium
 
   * Change audio-config window icon to correct icon
