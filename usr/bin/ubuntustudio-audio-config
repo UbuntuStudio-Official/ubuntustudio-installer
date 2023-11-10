@@ -147,6 +147,7 @@ while true; do
         --text="Your system is already using PipeWire, doing nothing"
       elif [ "${newConfig}" = "PipeWire" ] && [ "${pwConfig}" = "FALSE" ]; then
         if qapt-batch --install ubuntustudio-pipewire-config; then
+           systemctl --user enable ubuntustudio-pwconfig-start.service
            zenity \
            --title "Ubuntu Studio Audio Configuration" \
            --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
@@ -166,6 +167,7 @@ while true; do
         --text="Your system is already configured for PulseAudio and JACK, doing nothing"
       elif [ "${newConfig}" = "PulseAudio-JACK" ] && [ "${paConfig}" = "FALSE" ]; then
         if qapt-batch --install ubuntustudio-pulseaudio-config; then
+           systemctl --user disable ubuntustudio-pwconfig-start.service
            zenity \
            --title "Ubuntu Studio Audio Configuration" \
            --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
