@@ -1,3 +1,9 @@
+ubuntustudio-installer (1.10) noble; urgency=medium
+
+  * Fix for variable no longer setting latency or samplerate (LP: #2043214)
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Fri, 10 Nov 2023 06:37:53 -0800
+
 ubuntustudio-installer (1.9) mantic; urgency=medium
 
   * audio-config: Add fontend to enable/disable pipewire-jack
