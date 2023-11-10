@@ -1,0 +1,1 @@
+/usr/lib/systemd/user/ubuntustudio-pwconfig-start.service /usr/lib/systemd/user/pipewire.service.wants/ubuntustudio-pwconfig-start.service

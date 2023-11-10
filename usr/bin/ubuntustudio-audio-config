@@ -1,5 +1,13 @@
 #!/bin/bash
 
+if [ "$1" = "startup" ]; then
+  set -e
+  . /etc/profile.d/ubuntustudio-pwjack.sh
+  pw-metadata -n settings 0 clock.force-quantum $(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 1)
+  pw-metadata -n settings 0 clock.force-rate $(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 2)
+  exit 0
+fi
+
 while true; do
 
   if dpkg -s "ubuntustudio-pipewire-config" &> /dev/null; then
@@ -83,12 +91,14 @@ while true; do
         pwSetArry[0]=$(echo "${pwSetStr}" | cut -d " " -f 1)
         pwSetArry[1]=$(echo "${pwSetStr}" | cut -d " " -f 2)
         if pkexec ubuntustudio-pwjack-config ${pwSetArry[0]} ${pwSetArry[1]}; then
+          . /etc/profile.d/ubuntustudio-pwjack.sh
+          pw-metadata -n settings 0 clock.force-quantum $(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 1)
+          pw-metadata -n settings 0 clock.force-rate $(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 2)
           zenity --title "Ubuntu Studio Audio Configuration" \
           --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
           --info \
           --text "PipeWire Quantum set to ${pwSetArry[0]} Buffer and
-  ${pwSetArry[1]} Hz Sample Rate. Please Log Out/Log In for settings
-  to take effect."
+  ${pwSetArry[1]} Hz Sample Rate."
         else
           zenity --title "Ubuntu Studio Audio Configuration" \
           --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
@@ -97,12 +107,14 @@ while true; do
         fi
       else
         if pkexec ubuntustudio-pwjack-config 1024 48000; then
+          . /etc/profile.d/ubuntustudio-pwjack.sh
+          pw-metadata -n settings 0 clock.force-quantum $(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 1)
+          pw-metadata -n settings 0 clock.force-rate $(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 2)
           zenity --title "Ubuntu Studio Audio Configuration" \
           --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
           --info \
           --text="PipeWire Quantum set to default 1024 Buffer and
-  48000 Hz Sample Rate. Please Log Out/Log In for settings
-  to take effect."
+  48000 Hz Sample Rate."
         else
           zenity --title "Ubuntu Studio Audio Configuration" \
           --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
