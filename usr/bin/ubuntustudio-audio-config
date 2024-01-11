@@ -1,5 +1,17 @@
 #!/bin/bash
 
+if [ "$1" = "dummystart" ] || [ "$1" = "dummystop" ]; then
+  case $1 in
+    dummystart)
+      pactl load-module module-null-sink media.class=Audio/Sink sink_name=Dummy channel_map=stereo
+    ;;
+    dummystop)
+      pactl unload-module module-null-sink
+    ;;
+  esac
+  exit 0
+fi
+
 if [ "$1" = "startup" ]; then
   set -e
   . /etc/profile.d/ubuntustudio-pwjack.sh
@@ -35,6 +47,19 @@ while true; do
   else
     pwJackStr="ENABLE PipeWire's JACK Emulation"
   fi
+
+  # Get dummy device status
+  dummyDead=$(systemctl --user status ubuntustudio-dummy-audio.service | grep active | grep dead)
+  if [ "${dummyDead}" = "" ]; then
+    dummyDead="FALSE"
+  else
+    dummyDead="TRUE"
+  fi
+  if [ "${dummyDead}" = "FALSE" ]; then
+    dummyStr="STOP Dummy Audio Device"
+  else
+    dummyStr="START Dummy Audio Device"
+  fi
   
   changeConfig=$(zenity --width=600 --height=300 \
       --title "Ubuntu Studio Audio Configuration" \
@@ -47,7 +72,7 @@ while true; do
       --cancel-label="Close" \
       --column="Select" \
       --column="Selection" \
-      FALSE "Configure Current Audio Configuration" FALSE "Switch Configuration" FALSE "${pwJackStr}" );
+      FALSE "Configure Current Audio Configuration" FALSE "Switch Configuration" FALSE "${dummyStr}" FALSE "${pwJackStr}" );
   strExit=$?
   if [ "${strExit}" = "1" ]; then
     exit 0;
@@ -184,6 +209,56 @@ while true; do
     fi
   fi
   
+  if [ "${changeConfig}" = "${dummyStr}" ]; then
+    if [ "${dummyDead}" = "TRUE" ]; then
+      dummyInfoText="Sometimes, you may wish to enable a dummy audio device for your system \
+audio or an audio application so that you don't inadvertently feed that to \
+your main output. This can be useful when you wish to send a music application \
+to your your DAW or other mixer without sending to your main system output.\n\n \
+Do you wish to start a stereo dummy audio device?"
+      if (zenity --width=400 --height=200 \
+        --question \
+        --title="Ubuntu Studio Audio Configuration" \
+        --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
+        --cancel-label="Go Back" \
+        --text="${dummyInfoText}"); then
+        systemctl --user start ubuntustudio-dummy-audio.service
+        if (zenity --width=200 --height=100 \
+          --question \
+          --title="Ubuntu Studio Audio Configuration" \
+          --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
+          --ok-label="Yes" \
+          --cancel-label="No" \
+          --text="Would you like the dummy audio device to start at login?"); then
+          systemctl --user enable ubuntustudio-dummy-audio.service || true
+        else
+          systemctl --user disable ubuntustudio-dummy-audio.service || true
+        fi
+      fi
+    else
+      if (zenity --width=200 --height=100 \
+        --question \
+        --title="Ubuntu Studio Audio Configuration" \
+        --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
+        --ok-label="Yes" \
+        --cancel-label="No" \
+        --text="Would you like to stop the dummy audio device?"); then
+        systemctl --user stop ubuntustudio-dummy-audio.service
+        if (zenity --width=200 --height=100 \
+          --question \
+          --title="Ubuntu Studio Audio Configuration" \
+          --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
+          --ok-label="Yes" \
+          --cancel-label="No" \
+          --text="Would you like the dummy audio device to start at login?"); then
+          systemctl --user enable ubuntustudio-dummy-audio.service || true
+        else
+          systemctl --user disable ubuntustudio-dummy-audio.service || true
+        fi
+      fi
+    fi
+  fi
+
   if [ "${changeConfig}" = "${pwJackStr}" ]; then
     if [ -e /etc/ld.so.conf.d/pipewire-jack.conf ]; then
       if pkexec ubuntustudio-pwjack-config disable; then true; else
