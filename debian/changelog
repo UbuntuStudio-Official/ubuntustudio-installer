@@ -1,3 +1,9 @@
+ubuntustudio-installer (1.12) noble; urgency=medium
+
+  * Remove accidental system-wide enablement of dummy audio device
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Mon, 22 Jan 2024 18:19:30 -0800
+
 ubuntustudio-installer (1.11) noble; urgency=medium
 
   * Enable dummy audio output capabilities
