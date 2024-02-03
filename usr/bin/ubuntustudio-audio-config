@@ -61,7 +61,7 @@ while true; do
     dummyStr="START Dummy Audio Device"
   fi
   
-  changeConfig=$(zenity --width=600 --height=300 \
+  changeConfig=$(zenity --width=600 --height=400 \
       --title "Ubuntu Studio Audio Configuration" \
       --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
       --list \
