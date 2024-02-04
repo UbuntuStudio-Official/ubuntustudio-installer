@@ -1,3 +1,9 @@
+ubuntustudio-installer (1.13) noble; urgency=medium
+
+  * Add ubuntu-edu-music to package selections
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Sun, 04 Feb 2024 13:42:03 -0800
+
 ubuntustudio-installer (1.12) noble; urgency=medium
 
   * Remove accidental system-wide enablement of dummy audio device
