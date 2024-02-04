@@ -58,6 +58,7 @@ declare -a pkgListArry=(
 [7]="ubuntustudio-video"
 [8]="ubuntustudio-wallpapers"
 [9]="ubuntustudio-menu"
+[10]="ubuntu-edu-music"
 )
 
 pkgTable=()
