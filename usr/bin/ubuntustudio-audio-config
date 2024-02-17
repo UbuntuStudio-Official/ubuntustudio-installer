@@ -43,9 +43,9 @@ while true; do
   fi
   
   if [ -e /etc/ld.so.conf.d/pipewire-jack.conf ]; then
-    pwJackStr="DISABLE PipeWire's JACK Emulation (to use JACKd proper)"
+    pwJackStr="DISABLE PipeWire-JACK (to use JACKd2, for Advanced Users)"
   else
-    pwJackStr="ENABLE PipeWire's JACK Emulation"
+    pwJackStr="ENABLE PipeWire-JACK (Default Configuration)"
   fi
 
   # Get dummy device status
@@ -162,7 +162,7 @@ while true; do
         --column="Select" \
         --column="Mode" \
         --column="Comment" \
-        ${pwConfig} PipeWire "Recommended for most people" ${paConfig} PulseAudio-JACK "Recommended for professional/prosumer audio" );
+        ${pwConfig} PipeWire Recommended ${paConfig} "PulseAudio + JACK" "NOT Recommended" );
     strExit=$?
     if ! [ "${strExit}" = "1" ]; then
       if [ "${newConfig}" = "PipeWire" ] && [ "${pwConfig}" = "TRUE" ]; then
