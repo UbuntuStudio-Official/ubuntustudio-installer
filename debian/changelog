@@ -1,3 +1,9 @@
+ubuntustudio-installer (1.14) noble; urgency=medium
+
+  * Change recommendations and vernacular
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Sat, 17 Feb 2024 14:57:36 -0800
+
 ubuntustudio-installer (1.13) noble; urgency=medium
 
   * Add ubuntu-edu-music to package selections
