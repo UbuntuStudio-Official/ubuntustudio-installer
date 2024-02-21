@@ -23,9 +23,9 @@ fi
 while true; do
 
   if dpkg -s "ubuntustudio-pipewire-config" &> /dev/null; then
-    pwConfig="TRUE"; paConfig="FALSE"
+    pwConfig="TRUE"; paConfig="FALSE"; swConfig="(NOT Recommended)"
   elif dpkg -s "ubuntustudio-pulseaudio-config" &> /dev/null; then
-    paConfig="TRUE"; pwConfig="FALSE"
+    paConfig="TRUE"; pwConfig="FALSE"; swConfig="(Recommended)"
   else
     zenity \
     --title "Ubuntu Studio Audio Configuration" \
@@ -72,7 +72,7 @@ while true; do
       --cancel-label="Close" \
       --column="Select" \
       --column="Selection" \
-      FALSE "Configure Current Audio Configuration" FALSE "Switch Configuration" FALSE "${dummyStr}" FALSE "${pwJackStr}" );
+      FALSE "Configure Current Audio Configuration" FALSE "${dummyStr}" FALSE "${pwJackStr}" FALSE "Switch Configuration ${swConfig}" );
   strExit=$?
   if [ "${strExit}" = "1" ]; then
     exit 0;

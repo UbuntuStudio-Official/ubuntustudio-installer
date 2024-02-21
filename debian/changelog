@@ -1,3 +1,12 @@
+ubuntustudio-installer (1.15) noble; urgency=medium
+
+  * Lower "Switch Configuration" to bottom of menu, make recommendation
+    whether or not to execute or not depending on if it is on
+    PipeWire configuration (recommended) or PulseAudio/JACK (NOT)
+    depending on current configuration.
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Tue, 20 Feb 2024 16:28:55 -0800
+
 ubuntustudio-installer (1.14) noble; urgency=medium
 
   * Change recommendations and vernacular
