@@ -1,3 +1,9 @@
+ubuntustudio-installer (1.16) noble; urgency=medium
+
+  * Fix "Switch Configuration" not opening, causing loop
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Thu, 22 Feb 2024 12:04:24 -0800
+
 ubuntustudio-installer (1.15) noble; urgency=medium
 
   * Lower "Switch Configuration" to bottom of menu, make recommendation

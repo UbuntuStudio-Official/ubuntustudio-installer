@@ -150,7 +150,7 @@ while true; do
     fi
   fi
   
-  if [ "${changeConfig}" = "Switch Configuration" ]; then
+  if [ "${changeConfig}" = "Switch Configuratio ${swConfig}" ]; then
     newConfig=$( zenity --width=600 --height=300 \
         --title="Ubuntu Studio Audio Configuration" \
         --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
