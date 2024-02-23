@@ -43,7 +43,7 @@ while true; do
   fi
   
   if [ -e /etc/ld.so.conf.d/pipewire-jack.conf ]; then
-    pwJackStr="DISABLE PipeWire-JACK (to use JACKd2, for Advanced Users)"
+    pwJackStr="DISABLE PipeWire-JACK (to use JACKd2 with QJackCtl, for Advanced Users)"
   else
     pwJackStr="ENABLE PipeWire-JACK (Default Configuration)"
   fi
