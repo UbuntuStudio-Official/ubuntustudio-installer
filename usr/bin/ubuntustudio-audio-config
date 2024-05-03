@@ -20,6 +20,23 @@ if [ "$1" = "startup" ]; then
   exit 0
 fi
 
+if ! [ -e /etc/security/limits.d/audio.conf ] || [ -z "$(groups | grep 'audio')" ]; then
+  infotext="Your system and/or user configuration is not optimally configured for audio \
+production. In order to fix this, a system restart will be required."
+  zenity \
+  --title "Ubuntu Studio Audio Configuration" \
+  --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
+  --info \
+  --text="${infotext}"
+  if pkexec /usr/sbin/ubuntustudio-installer-fix; then reboot; else
+     zenity --title "Ubuntu Studio Audio Configuration" \
+     --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
+     --error \
+     --text="An error has occurred."
+  fi
+  exit 0
+fi
+
 while true; do
 
   if dpkg -s "ubuntustudio-pipewire-config" &> /dev/null; then
@@ -150,7 +167,7 @@ while true; do
     fi
   fi
   
-  if [ "${changeConfig}" = "Switch Configuratio ${swConfig}" ]; then
+  if [ "${changeConfig}" = "Switch Configuration ${swConfig}" ]; then
     newConfig=$( zenity --width=600 --height=300 \
         --title="Ubuntu Studio Audio Configuration" \
         --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \

@@ -1,3 +1,10 @@
+ubuntustudio-installer (1.19) oracular; urgency=medium
+
+  * Fix missing user audio config (mem limits, group) (LP: #2063899)
+  * Fix "Switch Configuration" loop bug (LP: #2064170)
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Fri, 26 Apr 2024 18:00:44 -0700
+
 ubuntustudio-installer (1.18) noble; urgency=medium
 
   * Fix dummy audio systemd service global enablement (LP: #2061858)
