@@ -28,13 +28,21 @@ production. In order to fix this, a system restart will be required."
   --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
   --info \
   --text="${infotext}"
-  if pkexec /usr/sbin/ubuntustudio-installer-fix; then reboot; else
-     zenity --title "Ubuntu Studio Audio Configuration" \
+  if pkexec /usr/sbin/ubuntustudio-installer-fix; then 
+      touch "${HOME}/.config/ubuntustudio-audio-firstrun"
+      reboot
+  else
+    zenity --title "Ubuntu Studio Audio Configuration" \
      --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
      --error \
      --text="An error has occurred."
   fi
   exit 0
+else
+  if ! [ -e "${HOME}/.config/ubuntustudio-audio-firstrun" ]; then
+    touch "${HOME}/.config/ubuntustudio-audio-firstrun"
+    exit 0
+  fi
 fi
 
 while true; do

@@ -4,7 +4,7 @@ PartOf=graphical-sesssion.target
 
 [Service]
 Type=oneshot
-ExecStart=sh -c 'if ! [ -e ${HOME}/.config/ubuntustudio-audio-firstrun ]; then /usr/bin/ubuntustudio-audio-config; touch ${HOME}/.config/ubuntustudio-audio-firstrun; fi'
+ExecStart=sh -c 'if ! [ -e ${HOME}/.config/ubuntustudio-audio-firstrun ]; then /usr/bin/ubuntustudio-audio-config; fi'
 
 [Install]
 WantedBy=graphical-session.target
