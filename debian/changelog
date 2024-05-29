@@ -1,3 +1,11 @@
+ubuntustudio-installer (1.21) oracular; urgency=medium
+
+  * Globally enable ubuntustudio-fix-firstrun.service (LP: #2067510)
+  * Prevent ubuntustudio-fix-firstrun.service from having effect
+    on live session user (LP: #2067512)
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Wed, 29 May 2024 11:33:00 -0700
+
 ubuntustudio-installer (1.20) oracular; urgency=medium
 
   * Fix for correct target for audio config check (LP: #2063899)
