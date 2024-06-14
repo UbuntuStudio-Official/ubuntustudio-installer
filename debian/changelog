@@ -1,3 +1,10 @@
+ubuntustudio-installer (1.22) oracular; urgency=medium
+
+  * Prevent ubuntudio-fix-firstrun.service from launching for live
+    session user (LP: #2067512)
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Fri, 14 Jun 2024 12:00:42 -0700
+
 ubuntustudio-installer (1.21) oracular; urgency=medium
 
   * Globally enable ubuntustudio-fix-firstrun.service (LP: #2067510)
