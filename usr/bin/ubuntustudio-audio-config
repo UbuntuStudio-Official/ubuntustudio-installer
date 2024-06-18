@@ -20,6 +20,11 @@ if [ "$1" = "startup" ]; then
   exit 0
 fi
 
+if [ "$1" = "writeparams" ]; then
+  echo "$2" > /etc/default/grub.d/ubuntustudio.cfg
+  exit 0
+fi
+
 if ! [ "$(id -nu)" = "ubuntu-studio" ]; then
   if ! [ -e /etc/security/limits.d/audio.conf ] || [ -z "$(groups | grep 'audio')" ]; then
     infotext="Your system and/or user configuration is not optimally configured for audio \
@@ -68,7 +73,7 @@ while true; do
     --text="You must restart your computer for these changes to take effect."
     exit 0
   fi
-  
+
   if [ -e /etc/ld.so.conf.d/pipewire-jack.conf ]; then
     pwJackStr="DISABLE PipeWire-JACK (to use JACKd2 with QJackCtl, for Advanced Users)"
   else
@@ -87,8 +92,8 @@ while true; do
   else
     dummyStr="START Dummy Audio Device"
   fi
-  
-  changeConfig=$(zenity --width=600 --height=400 \
+
+  changeConfig=$(zenity --width=600 --height=450 \
       --title "Ubuntu Studio Audio Configuration" \
       --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
       --list \
@@ -99,12 +104,12 @@ while true; do
       --cancel-label="Close" \
       --column="Select" \
       --column="Selection" \
-      FALSE "Configure Current Audio Configuration" FALSE "${dummyStr}" FALSE "${pwJackStr}" FALSE "Switch Configuration ${swConfig}" );
+      FALSE "Configure Current Audio Configuration" FALSE "Change Kernel Boot Parameters" FALSE "${dummyStr}" FALSE "${pwJackStr}" FALSE "Switch Configuration ${swConfig}" );
   strExit=$?
   if [ "${strExit}" = "1" ]; then
     exit 0;
   fi
-  
+
   if [ "${changeConfig}" = "Configure Current Audio Configuration" ] && \
      [ "${paConfig}" = "TRUE" ]; then
     if ( zenity \
@@ -115,11 +120,11 @@ while true; do
     --cancel-label="No" \
     --text="For your current audio configuration (JACK/PulseAudio), please use Studio Controls.\n\
   Would you like to launch Studio Controls now?" ); then
-      studio-controls; 
+      studio-controls;
       exit 0;
     fi
   fi
-  
+
   if [ "${changeConfig}" = "Configure Current Audio Configuration" ] && \
      [ "${pwConfig}" = "TRUE" ]; then
     pwSetStr=$(zenity \
@@ -176,7 +181,68 @@ while true; do
       fi
     fi
   fi
-  
+
+  if [ "${changeConfig}" = "Change Kernel Boot Parameters" ]; then
+    # Parse current Boot Parameters
+    bootParamsLine=$(grep 'GRUB_CMDLINE_LINUX_DEFAULT' /etc/default/grub.d/ubuntustudio.cfg)
+    bootParamsLine=${bootParamsLine::-1}
+    bootParamsLine=$(echo "${bootParamsLine}" | cut -c 57- )
+    bootParamOne="FALSE"; bootParamTwo="FALSE"; bootParamThree="FALSE"
+    echo "${bootParamsLine}"
+    declare -a j=(
+    [1]=1
+    [2]=2
+    [3]=3)
+    for i in ${j[@]}; do
+      parameter=$(echo ${bootParamsLine} | cut -d ' ' -f ${i} )
+      echo "${parameter}"
+      if [ "${parameter}" = "preempt=full" ]; then
+        bootParamOne="TRUE"
+      elif [ "${parameter}" = "nohz_full=all" ]; then
+        bootParamTwo="TRUE"
+      elif [ "${parameter}" = "threadirqs" ]; then
+        bootParamThree="TRUE"
+      fi
+    done
+    # Build the Parameter table for the UI
+    declare -a paramTableArry=(
+    [0]=${bootParamOne}
+    [1]="preempt=full"
+    [2]="Makes the kernel fully-preemptible, best for lowlatency workloads"
+    [3]=${bootParamTwo}
+    [4]="nohz_full=all"
+    [5]="Reduces noise in latency critical applications such as virtualization"
+    [6]=${bootParamThree}
+    [7]="threadirqs"
+    [8]="Forces interrupt handlers to run in a threaded context, reducing buffer xruns"
+    )
+    newBootParams=$(zenity --width=800 --height=350 \
+      --title "Ubuntu Studio Audio Configuration" \
+      --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
+      --list \
+      --checklist \
+      --separator=" " \
+      --text="Select which kernel boot parameters you would like. Default is all." \
+      --ok-label="Apply (Password Required)" \
+      --cancel-label="Back" \
+      --column=" " \
+      --column="Parameter" \
+      --column="Description" \
+      "${paramTableArry[@]}"
+    )
+    exitCode=$?
+    if [ "${exitCode}" = "1" ]; then
+      true; #do nothing
+    else
+      grubCfg=$(cat << EOF
+# Activate lowlatency effects of kernel
+GRUB_CMDLINE_LINUX_DEFAULT="\$GRUB_CMDLINE_LINUX_DEFAULT ${newBootParams[@]}"
+EOF
+);
+    pkexec /usr/bin/ubuntustudio-audio-config writeparams "${grubCfg}"
+    fi
+  fi
+
   if [ "${changeConfig}" = "Switch Configuration ${swConfig}" ]; then
     newConfig=$( zenity --width=600 --height=300 \
         --title="Ubuntu Studio Audio Configuration" \
@@ -235,7 +301,7 @@ while true; do
       fi
     fi
   fi
-  
+
   if [ "${changeConfig}" = "${dummyStr}" ]; then
     if [ "${dummyDead}" = "TRUE" ]; then
       dummyInfoText="Sometimes, you may wish to enable a dummy audio device for your system \
