@@ -22,6 +22,13 @@ fi
 
 if [ "$1" = "writeparams" ]; then
   echo "$2" > /etc/default/grub.d/ubuntustudio.cfg
+  if [ -e /boot/refind_linux.conf ]; then
+    if ! grep -qi 'lowlatency' /boot/refind_linux.conf; then
+      _rootUuid=$(lsblk -no UUID "$(df -P / | awk 'END{print $1}')");
+      _refindWrite="\"Boot with lowlatency options\" \"root=UUID=${_rootUuid} ro quiet splash $3 $4 $5 vt.handoff=1\"";
+      sed -i "1i ${_refindWrite}" /boot/refind_linux.conf;
+    fi
+  fi
   exit 0
 fi
 
@@ -239,7 +246,7 @@ while true; do
 GRUB_CMDLINE_LINUX_DEFAULT="\$GRUB_CMDLINE_LINUX_DEFAULT ${newBootParams[@]}"
 EOF
 );
-    pkexec /usr/bin/ubuntustudio-audio-config writeparams "${grubCfg}"
+    pkexec /usr/bin/ubuntustudio-audio-config writeparams "${grubCfg}" ${newBootParams[@]}
     fi
   fi
 
