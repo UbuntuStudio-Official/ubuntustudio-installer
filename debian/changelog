@@ -1,6 +1,7 @@
-ubuntustudio-installer (1.23) UNRELEASED; urgency=medium
+ubuntustudio-installer (1.23) oracular; urgency=medium
 
   * Introduce modificaiton of lowlatency boot parameters
+  * Add support for refind to lowlatency boot parameter modification
 
  -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Tue, 18 Jun 2024 15:23:43 -0700
 
