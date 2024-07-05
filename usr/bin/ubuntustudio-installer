@@ -48,17 +48,16 @@ while true; do
 
 # List or packages to potentially install
 declare -a pkgListArry=(
-[0]="linux-lowlatency"
-[1]="ubuntustudio-lowlatency-settings"
-[2]="ubuntustudio-performance-tweaks"
-[3]="ubuntustudio-audio"
-[4]="ubuntustudio-graphics"
-[5]="ubuntustudio-photography"
-[6]="ubuntustudio-publishing"
-[7]="ubuntustudio-video"
-[8]="ubuntustudio-wallpapers"
-[9]="ubuntustudio-menu"
-[10]="ubuntu-edu-music"
+[0]="ubuntustudio-lowlatency-settings"
+[1]="ubuntustudio-performance-tweaks"
+[2]="ubuntustudio-audio"
+[3]="ubuntustudio-graphics"
+[4]="ubuntustudio-photography"
+[5]="ubuntustudio-publishing"
+[6]="ubuntustudio-video"
+[7]="ubuntustudio-wallpapers"
+[8]="ubuntustudio-menu"
+[9]="ubuntu-edu-music"
 )
 
 pkgTable=()
@@ -71,11 +70,7 @@ for pkg in ${pkgListArry[@]}; do
   fi
   pkgTable+=("${pkgInst}")
   pkgTable+=("${pkg}")
-  if [ "${pkg}" = "linux-lowlatency" ]; then
-    pkgDesc="Low-Latency Ubuntu Linux Kernel"
-  else
-    pkgDesc=$(apt-cache search "${pkg}" | head -n 1 | sed -e "s/${pkg} - //g")
-  fi
+  pkgDesc=$(apt-cache search "${pkg}" | head -n 1 | sed -e "s/${pkg} - //g")
   pkgTable+=("${pkgDesc}")
 done
 
