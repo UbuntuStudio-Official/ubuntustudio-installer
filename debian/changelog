@@ -1,3 +1,9 @@
+ubuntustudio-installer (1.24) oracular; urgency=medium
+
+  * Remove lowlatency kernel from installer options
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Fri, 05 Jul 2024 08:44:52 -0700
+
 ubuntustudio-installer (1.23) oracular; urgency=medium
 
   * Introduce modificaiton of lowlatency boot parameters
