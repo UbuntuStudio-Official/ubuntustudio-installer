@@ -1,3 +1,9 @@
+ubuntustudio-installer (1.26) oracular; urgency=medium
+
+  * Change defaults for boot parameters
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Mon, 15 Jul 2024 11:26:45 -0700
+
 ubuntustudio-installer (1.25) oracular; urgency=medium
 
   * Fix refind support for kernel boot parameters
