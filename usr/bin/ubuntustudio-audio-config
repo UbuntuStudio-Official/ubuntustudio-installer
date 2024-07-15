@@ -23,10 +23,12 @@ fi
 if [ "$1" = "writeparams" ]; then
   echo "$2" > /etc/default/grub.d/ubuntustudio.cfg
   if [ -e /boot/refind_linux.conf ]; then
-    if ! grep -qi 'lowlatency' /boot/refind_linux.conf; then
+    if grep -qi 'lowlatency' /boot/refind_linux.conf; then
       _rootUuid=$(lsblk -no UUID "$(df -P / | awk 'END{print $1}')");
+      _refindRead=$(grep 'lowlatency' /boot/refind_linux.conf);
       _refindWrite="\"Boot with lowlatency options\" \"root=UUID=${_rootUuid} ro quiet splash $3 $4 $5 vt.handoff=1\"";
-      sed -i "1i ${_refindWrite}" /boot/refind_linux.conf;
+      echo -e "${_refindRead}\n${_refindWrite}"
+      sed -i "/\\$_refindRead/c\\$_refindWrite" /boot/refind_linux.conf;
     fi
   fi
   exit 0
@@ -205,10 +207,10 @@ while true; do
       echo "${parameter}"
       if [ "${parameter}" = "preempt=full" ]; then
         bootParamOne="TRUE"
-      elif [ "${parameter}" = "nohz_full=all" ]; then
-        bootParamTwo="TRUE"
       elif [ "${parameter}" = "threadirqs" ]; then
         bootParamThree="TRUE"
+      elif [ "${parameter}" = "nohz_full=all" ]; then
+        bootParamTwo="TRUE"
       fi
     done
     # Build the Parameter table for the UI
@@ -217,11 +219,11 @@ while true; do
     [1]="preempt=full"
     [2]="Makes the kernel fully-preemptible, best for lowlatency workloads"
     [3]=${bootParamTwo}
-    [4]="nohz_full=all"
-    [5]="Reduces noise in latency critical applications such as virtualization"
+    [4]="threadirqs"
+    [5]="Forces interrupt handlers to run in a threaded context, reducing buffer xruns"
     [6]=${bootParamThree}
-    [7]="threadirqs"
-    [8]="Forces interrupt handlers to run in a threaded context, reducing buffer xruns"
+    [7]="nohz_full=all"
+    [8]="Reduces noise in latency critical applications such as virtualization"
     )
     newBootParams=$(zenity --width=800 --height=350 \
       --title "Ubuntu Studio Audio Configuration" \
@@ -229,7 +231,7 @@ while true; do
       --list \
       --checklist \
       --separator=" " \
-      --text="Select which kernel boot parameters you would like. Default is all." \
+      --text="Select which kernel boot parameters you would like. Default is first two." \
       --ok-label="Apply (Password Required)" \
       --cancel-label="Back" \
       --column=" " \
@@ -246,7 +248,18 @@ while true; do
 GRUB_CMDLINE_LINUX_DEFAULT="\$GRUB_CMDLINE_LINUX_DEFAULT ${newBootParams[@]}"
 EOF
 );
-    pkexec /usr/bin/ubuntustudio-audio-config writeparams "${grubCfg}" ${newBootParams[@]}
+      if pkexec /usr/bin/ubuntustudio-audio-config writeparams "${grubCfg}" ${newBootParams[@]}; then
+        zenity \
+           --title "Ubuntu Studio Audio Configuration" \
+           --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
+           --info \
+           --text="You must restart your computer for these changes to take effect."
+      else
+                  zenity --title "Ubuntu Studio Audio Configuration" \
+          --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
+          --error \
+          --text="An error has occurred or action was cancelled."
+      fi
     fi
   fi
 
