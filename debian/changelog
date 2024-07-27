@@ -1,3 +1,9 @@
+ubuntustudio-installer (1.27) oracular; urgency=medium
+
+  * update-grub on kernel config update
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Sat, 27 Jul 2024 12:11:37 -0700
+
 ubuntustudio-installer (1.26) oracular; urgency=medium
 
   * Change defaults for boot parameters

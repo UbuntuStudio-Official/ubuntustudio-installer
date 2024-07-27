@@ -22,6 +22,7 @@ fi
 
 if [ "$1" = "writeparams" ]; then
   echo "$2" > /etc/default/grub.d/ubuntustudio.cfg
+  update-grub
   if [ -e /boot/refind_linux.conf ]; then
     if grep -qi 'lowlatency' /boot/refind_linux.conf; then
       _rootUuid=$(lsblk -no UUID "$(df -P / | awk 'END{print $1}')");
