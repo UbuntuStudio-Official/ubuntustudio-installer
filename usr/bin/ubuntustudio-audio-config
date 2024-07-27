@@ -249,14 +249,15 @@ while true; do
 GRUB_CMDLINE_LINUX_DEFAULT="\$GRUB_CMDLINE_LINUX_DEFAULT ${newBootParams[@]}"
 EOF
 );
-      if pkexec /usr/bin/ubuntustudio-audio-config writeparams "${grubCfg}" ${newBootParams[@]}; then
+      if pkexec /usr/bin/ubuntustudio-audio-config writeparams "${grubCfg}" ${newBootParams[@]} | \
+      zenity --progress --auto-close --no-cancel --pulsate; then
         zenity \
            --title "Ubuntu Studio Audio Configuration" \
            --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
            --info \
            --text="You must restart your computer for these changes to take effect."
       else
-                  zenity --title "Ubuntu Studio Audio Configuration" \
+        zenity --title "Ubuntu Studio Audio Configuration" \
           --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
           --error \
           --text="An error has occurred or action was cancelled."
