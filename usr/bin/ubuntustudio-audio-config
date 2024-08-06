@@ -4,9 +4,11 @@ if [ "$1" = "dummystart" ] || [ "$1" = "dummystop" ]; then
   case $1 in
     dummystart)
       pactl load-module module-null-sink media.class=Audio/Sink sink_name=Dummy channel_map=stereo
+      pactl load-module module-virtual-source media.class=Audio/Source source_name=Dummy channel_map=stereo
     ;;
     dummystop)
       pactl unload-module module-null-sink
+      pactl unload-module module-virtual-source
     ;;
   esac
   exit 0
@@ -328,8 +330,9 @@ EOF
     if [ "${dummyDead}" = "TRUE" ]; then
       dummyInfoText="Sometimes, you may wish to enable a dummy audio device for your system \
 audio or an audio application so that you don't inadvertently feed that to \
-your main output. This can be useful when you wish to send a music application \
-to your your DAW or other mixer without sending to your main system output.\n\n \
+your main output or draw from your main input. This can be useful when you wish \
+to send a music application to your your DAW or other mixer without sending to \
+your main system output. There may be other workflow reasons as well.\n\n \
 Do you wish to start a stereo dummy audio device?"
       if (zenity --width=400 --height=200 \
         --question \
