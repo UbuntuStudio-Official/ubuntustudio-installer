@@ -116,7 +116,7 @@ while true; do
       --cancel-label="Close" \
       --column="Select" \
       --column="Selection" \
-      FALSE "Configure Current Audio Configuration" FALSE "Change Kernel Boot Parameters" FALSE "${dummyStr}" FALSE "${pwJackStr}" FALSE "Switch Configuration ${swConfig}" );
+      FALSE "Configure Current Audio Configuration" FALSE "Change Kernel Boot Parameters" FALSE "${dummyStr}" FALSE "${pwJackStr}" );
   strExit=$?
   if [ "${strExit}" = "1" ]; then
     exit 0;
@@ -263,65 +263,6 @@ EOF
           --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
           --error \
           --text="An error has occurred or action was cancelled."
-      fi
-    fi
-  fi
-
-  if [ "${changeConfig}" = "Switch Configuration ${swConfig}" ]; then
-    newConfig=$( zenity --width=600 --height=300 \
-        --title="Ubuntu Studio Audio Configuration" \
-        --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
-        --list \
-        --radiolist \
-        --text="Which audio system would you like? Current system is selected." \
-        --ok-label="Continue" \
-        --cancel-label="Go Back" \
-        --column="Select" \
-        --column="Mode" \
-        --column="Comment" \
-        ${pwConfig} PipeWire Recommended ${paConfig} "PulseAudio + JACK" "NOT Recommended" );
-    strExit=$?
-    if ! [ "${strExit}" = "1" ]; then
-      if [ "${newConfig}" = "PipeWire" ] && [ "${pwConfig}" = "TRUE" ]; then
-        zenity --title "Ubuntu Studio Audio Configuration" \
-        --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
-        --info \
-        --text="Your system is already using PipeWire, doing nothing"
-      elif [ "${newConfig}" = "PipeWire" ] && [ "${pwConfig}" = "FALSE" ]; then
-        if qapt-batch --install ubuntustudio-pipewire-config; then
-           systemctl --user enable ubuntustudio-pwconfig-start.service
-           zenity \
-           --title "Ubuntu Studio Audio Configuration" \
-           --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
-           --info \
-           --text="You must restart your computer for these changes to take effect."
-           exit 0
-        else
-          zenity --title "Ubuntu Studio Audio Configuration" \
-          --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
-          --error \
-          --text="An error has occurred."
-        fi
-      elif [ "${newConfig}" = "PulseAudio-JACK" ] && [ "${paConfig}" = "TRUE" ]; then
-        zenity --title "Ubuntu Studio Audio Configuration" \
-        --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
-        --info \
-        --text="Your system is already configured for PulseAudio and JACK, doing nothing"
-      elif [ "${newConfig}" = "PulseAudio-JACK" ] && [ "${paConfig}" = "FALSE" ]; then
-        if qapt-batch --install ubuntustudio-pulseaudio-config; then
-           systemctl --user disable ubuntustudio-pwconfig-start.service
-           zenity \
-           --title "Ubuntu Studio Audio Configuration" \
-           --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
-           --info \
-           --text="You must restart your computer for these changes to take effect."
-           exit 0
-        else
-          zenity --title "Ubuntu Studio Audio Configuration" \
-          --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
-          --error \
-          --text="An error has occurred."
-        fi
       fi
     fi
   fi
