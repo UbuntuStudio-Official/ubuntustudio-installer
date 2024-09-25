@@ -1,3 +1,9 @@
+ubuntustudio-installer (1.31) oracular; urgency=medium
+
+  * Fix boot parameter parsing reversal
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Wed, 25 Sep 2024 16:06:47 -0700
+
 ubuntustudio-installer (1.30) oracular; urgency=medium
 
   * Remove PulseAudio + JACK switch (deprecated)
