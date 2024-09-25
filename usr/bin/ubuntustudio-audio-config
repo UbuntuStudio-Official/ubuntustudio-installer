@@ -211,9 +211,9 @@ while true; do
       if [ "${parameter}" = "preempt=full" ]; then
         bootParamOne="TRUE"
       elif [ "${parameter}" = "threadirqs" ]; then
-        bootParamThree="TRUE"
-      elif [ "${parameter}" = "nohz_full=all" ]; then
         bootParamTwo="TRUE"
+      elif [ "${parameter}" = "nohz_full=all" ]; then
+        bootParamThree="TRUE"
       fi
     done
     # Build the Parameter table for the UI
