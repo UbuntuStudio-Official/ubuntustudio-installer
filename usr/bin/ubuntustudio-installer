@@ -22,6 +22,16 @@ _autoRemovePkgFn () {
   apt-get autoremove "${_meta}" -y
 }
 
+# shellcheck disable=SC2124
+args=$@
+if [ "${args}" != "" ]; then
+  # shellcheck disable=SC2206
+  argArry=($args)
+  for i in "${!argArry[@]}"; do
+   _autoRemovePkgFn "${argArry[i]}";
+  done
+fi
+
 # Before we begin, let's make sure the cache is updated
 qapt-batch --update
 
