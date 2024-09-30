@@ -1,3 +1,9 @@
+ubuntustudio-installer (1.32) oracular; urgency=medium
+
+  * Fix for metapackage remover not removing (LP: #2083262)
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Mon, 30 Sep 2024 08:39:04 -0700
+
 ubuntustudio-installer (1.31) oracular; urgency=medium
 
   * Fix boot parameter parsing reversal
