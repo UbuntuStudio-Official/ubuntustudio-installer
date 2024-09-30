@@ -30,6 +30,7 @@ if [ "${args}" != "" ]; then
   for i in "${!argArry[@]}"; do
    _autoRemovePkgFn "${argArry[i]}";
   done
+  exit 0
 fi
 
 # Before we begin, let's make sure the cache is updated
