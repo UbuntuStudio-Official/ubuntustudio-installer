@@ -1,3 +1,9 @@
+ubuntustudio-installer (1.33) plucky; urgency=medium
+
+  * Fix polkit configuration, no longer depends on polkitd-pkla
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Wed, 13 Nov 2024 09:56:23 -0800
+
 ubuntustudio-installer (1.32) oracular; urgency=medium
 
   * Fix for metapackage remover not removing (LP: #2083262)
