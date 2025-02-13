@@ -38,7 +38,7 @@ if [ "$1" = "writeparams" ]; then
 fi
 
 if ! [ "$(id -nu)" = "ubuntu-studio" ]; then
-  if ! [ -e /etc/security/limits.d/audio.conf ] || [ -z "$(groups | grep 'audio')" ]; then
+  if ! [ -e /etc/security/limits.d/30-ubuntustudio-audio.conf ] || [ -z "$(groups | grep 'audio')" ]; then
     infotext="Your system and/or user configuration is not optimally configured for audio \
 production. In order to fix this, a system restart will be required."
     zenity \
