@@ -1,5 +1,223 @@
 #!/bin/bash
 
+checkValuesFn() {
+  if [ "$1" = "16" ] || [ "$1" = "32" ] || [ "$1" = "64" ] ||\
+     [ "$1" = "128" ] || [ "$1" = "256" ] || [ "$1" = "512" ] || [ "$1" = "1024" ] ||\
+     [ "$1" = "2048" ] || [ "$1" = "4096" ]; then
+    if [ "$2" = "22050" ] || [ "$2" = "32000" ] || [ "$2" = "44100" ] ||\
+       [ "$2" = "48000" ] || [ "$2" = "88200" ] || [ "$2" = "96000" ] ||\
+       [ "$2" = "192000" ]; then
+      return 0
+    else
+      return 1
+    fi
+  else
+    return 1
+  fi
+}
+
+changeConfigFn() {
+  . /etc/profile.d/ubuntustudio-pwjack.sh
+    pwBuff=$(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 1)
+    pwFreq=$(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 2)
+    pwSetStr=$(zenity \
+    --title "Ubuntu Studio Audio Configuration" \
+    --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
+    --entry \
+    --ok-label="Next" \
+    --cancel-label="Cancel" \
+    --text="Please enter the values for the PipeWire Quantum / JACK Plugin
+  configuration separated by a space.\n
+  First value is the Buffer Size which can be one of the following:
+  16, 32, 64, 128, 256, 512, 1024, 2048, or 4096\n
+  Next value is the Sample Rate in Hertz (Hz) which can be one of the following:
+  22050, 32000, 44100, 48000, 88200, 96000, or 192000\n
+  Example (default): $pwBuff $pwFreq\n
+  Leaving this blank will reset to default unless cancelled
+  If you're not sure what to do here, it's best to reset to defaults.\n
+  Note: Defaults are controlled via the ubuntustudio-pwjack-config terminal command" )
+    strExit=$?
+    if ! [ "${strExit}" = "1" ]; then
+      if [ -n "${pwSetStr}" ]; then
+        pwSetArry[0]=$(echo "${pwSetStr}" | cut -d " " -f 1)
+        pwSetArry[1]=$(echo "${pwSetStr}" | cut -d " " -f 2)
+        if checkValuesFn ${pwSetArry[0]} ${pwSetArry[1]}; then
+          true
+        else
+          zenity --title "Ubuntu Studio Audio Configuration" \
+          --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
+          --error \
+          --text="An error has occurred. Check your entry and try again."
+          return 1
+        fi
+      else
+          pwSetArry[0]=$pwBuff
+          pwSetArry[1]=$pwFreq
+      fi
+    fi
+    # Parse JACK configuration
+    declare -a jackConfig=(
+    [0]=jack.show-monitor
+    [1]=jack.merge-monitor
+    [2]=jack.show-midi
+    [3]=jack.short-name
+    )
+    jackBool=0
+    for param in ${jackConfig[@]}; do
+      bool=$(grep "${param}" $HOME/.config/pipewire/jack.conf.d/ubuntustudio.conf | cut -d "=" -f 2 | cut -c 2-)
+      if [ "${bool}" = "true" ]; then
+        jackParam[jackBool]="TRUE"
+      else
+        jackParam[jackBool]="FALSE"
+      fi
+      jackBool=$((jackBool + 1))
+    done
+    # Build the Paremeter table for the UI
+    declare -a jackTableArry=(
+      [0]=${jackParam[0]}
+      [1]=jack.show-monitor
+      [2]="Show the Monitor client and its ports."
+      [3]=${jackParam[1]}
+      [4]=jack.merge-monitor
+      [5]="Exposes the capture ports and monitor ports on the same JACK device client."
+      [6]=${jackParam[2]}
+      [7]=jack.show-midi
+      [8]="Show the MIDI clients and their ports."
+      [9]=${jackParam[3]}
+      [10]=jack.short-name
+      [11]="Use shorter names for the device client name."
+    )
+    newParams=$(zenity --width=850 --height=350 \
+      --title "Ubuntu Studio Audio Configuration" \
+      --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
+      --list \
+      --checklist \
+      --separator=" " \
+      --text="Select which JACK plugin options you would like" \
+      --ok-label="Next" \
+      --cancel-label="Cancel" \
+      --column=" " \
+      --column="Parameter" \
+      --column="Description" \
+      "${jackTableArry[@]}"
+    )
+    exitCode=$?
+    if [ "${exitCode}" = "1" ]; then
+      return
+    else
+      read -a newJackParams <<< "${newParams}"
+      p=0
+      for param in "${jackConfig[@]}"; do
+        for i in "${newJackParams[@]}"; do
+          if [ "${i}" = "${jackConfig[p]}" ]; then
+            jackParamWrite[p]=true; continue
+          else
+            if ! [ "${jackParamWrite[p]}" = "true" ]; then
+              jackParamWrite[p]=false
+            fi
+          fi
+        done
+        p=$((p + 1))
+      done
+      scparam=$(grep "jack.self-connect-mode" $HOME/.config/pipewire/jack.conf.d/ubuntustudio.conf | cut -d "=" -f 2 | cut -c 2-)
+      declare scParamArry=(
+      [0]=allow
+      [1]=fail-external
+      [2]=ignore-external
+      [3]=fail-all
+      [4]=ignore-all
+      )
+      for sc in "${scParamArry[@]}"; do
+        if [ "${sc}" = "${scparam}" ]; then
+          declare "$sc"="TRUE"
+        else
+          declare "$sc"="FALSE"
+        fi
+      done
+      declare -a scTableArry=(
+      [0]=${allow}
+      [1]=allow
+      [2]="Don't restrict self connect requests (default)"
+      [3]=${fail-external}
+      [4]=fail-external
+      [5]="Fail self connect requests to external ports only"
+      [6]=${ignore-external}
+      [7]=ignore-external
+      [8]="Ignore self connect requests to external ports only"
+      [9]=${fail-all}
+      [10]=fail-all
+      [11]="Fail all self connect requests"
+      [12]=${ignore-all}
+      [13]=ignore-all
+      [14]="Ignore all self connect requests"
+      )
+      selfConnect=$(zenity --width=850 --height=350 \
+      --title "Ubuntu Studio Audio Configuration" \
+      --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
+      --list \
+      --radiolist \
+      --separator=" " \
+      --text="Select the self-connect mode. If you don't know what this is, leave it alone." \
+      --ok-label="Apply" \
+      --cancel-label="Cancel" \
+      --column=" " \
+      --column="Parameter" \
+      --column="Description" \
+      "${scTableArry[@]}"
+      )
+      exitCode=$?
+      if [ "${exitCode}" = "1" ]; then return; fi
+      jackCfg=$(cat << EOF
+#THIS FILE IS AUTOMATICALLY GENERATED BY Ubuntu Studio Audio Configuration
+jack.properties = {
+    #rt.prio             = 88
+    node.latency        = ${pwSetArry[0]}/${pwSetArry[1]}
+    #node.lock-quantum   = true
+    #node.force-quantum  = 0
+    jack.show-monitor   = ${jackParamWrite[0]}
+    jack.merge-monitor  = ${jackParamWrite[1]}
+    jack.show-midi      = ${jackParamWrite[2]}
+    jack.short-name     = ${jackParamWrite[3]}
+    #jack.filter-name    = false
+    #jack.filter-char    = " "
+    #
+    # allow:           Don't restrict self connect requests
+    # fail-external:   Fail self connect requests to external ports only
+    # ignore-external: Ignore self connect requests to external ports only
+    # fail-all:        Fail all self connect requests
+    # ignore-all:      Ignore all self connect requests
+    #jack.self-connect-mode  = ${selfConnect}
+    #jack.locked-process     = true
+    #jack.default-as-system  = false
+    #jack.fix-midi-events    = true
+    jack.global-buffer-size = true
+    #jack.passive-links      = false
+    #jack.max-client-ports   = 768
+    #jack.fill-aliases       = false
+    #jack.writable-input     = false
+    #jack.flag-midi2         = false
+}
+EOF
+)
+      echo "$jackCfg" > $HOME/.config/pipewire/jack.conf.d/ubuntustudio.conf
+      systemctl --user restart pipewire
+      pw-metadata -n settings 0 clock.force-quantum ${pwSetArry[0]}
+      pw-metadata -n settings 0 clock.force-rate ${pwSetArry[1]}
+      if [ "${dummyDead}" = "FALSE" ]; then
+        systemctl --user restart ubuntustudio-dummy-audio.service
+      fi
+      zenity --title "Ubuntu Studio Audio Configuration" \
+          --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
+          --info \
+          --text "PipeWire Quantum set to ${pwSetArry[0]} Buffer and ${pwSetArry[1]} Hz Sample Rate.\n
+jack.show-monitor   = ${jackParamWrite[0]}
+jack.merge-monitor  = ${jackParamWrite[1]}
+jack.show-midi      = ${jackParamWrite[2]}
+jack.short-name     = ${jackParamWrite[3]}
+jack.self-connect-mode = ${selfConnect}"
+    fi
+}
+
 if [ "$1" = "dummystart" ] || [ "$1" = "dummystop" ]; then
   case $1 in
     dummystart)
@@ -16,9 +234,52 @@ fi
 
 if [ "$1" = "startup" ]; then
   set -e
-  . /etc/profile.d/ubuntustudio-pwjack.sh
-  pw-metadata -n settings 0 clock.force-quantum $(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 1)
-  pw-metadata -n settings 0 clock.force-rate $(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 2)
+  if ! [ -f "$HOME/.config/pipewire/jack.conf.d/ubuntustudio.conf" ]; then
+    . /etc/profile.d/ubuntustudio-pwjack.sh
+    pwBuff=$(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 1)
+    pwFreq=$(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 2)
+    pw-metadata -n settings 0 clock.force-quantum ${pwBuff}
+    pw-metadata -n settings 0 clock.force-rate ${pwFreq}
+    writeFile=$(cat << EOF
+#THIS FILE IS AUTOMATICALLY GENERATED BY Ubuntu Studio Audio Configuration
+jack.properties = {
+    #rt.prio             = 88
+    node.latency        = $pwBuff/$pwFreq
+    #node.lock-quantum   = true
+    #node.force-quantum  = 0
+    jack.show-monitor   = true
+    jack.merge-monitor  = true
+    jack.show-midi      = true
+    jack.short-name     = true
+    #jack.filter-name    = false
+    #jack.filter-char    = " "
+    #
+    # allow:           Don't restrict self connect requests
+    # fail-external:   Fail self connect requests to external ports only
+    # ignore-external: Ignore self connect requests to external ports only
+    # fail-all:        Fail all self connect requests
+    # ignore-all:      Ignore all self connect requests
+    #jack.self-connect-mode  = allow
+    #jack.locked-process     = true
+    #jack.default-as-system  = false
+    #jack.fix-midi-events    = true
+    jack.global-buffer-size = true
+    #jack.passive-links      = false
+    #jack.max-client-ports   = 768
+    #jack.fill-aliases       = false
+    #jack.writable-input     = false
+    #jack.flag-midi2         = false
+}
+EOF
+    )
+    mkdir -p $HOME/.config/pipewire/jack.conf.d
+    echo -e "$writeFile" > $HOME/.config/pipewire/jack.conf.d/ubuntustudio.conf
+  else
+    pwBuff=$(grep "node.latency" $HOME/.config/pipewire/jack.conf.d/ubuntustudio.conf | cut -f "=" | cut -d "/" -f 1)
+    pwFreq=$(grep "node.latency" $HOME/.config/pipewire/jack.conf.d/ubuntustudio.conf | cut -f "=" | cut -d "/" -f 2)
+    pw-metadata -n settings 0 clock.force-quantum ${pwBuff}
+    pw-metadata -n settings 0 clock.force-rate ${pwFreq}
+  fi
   exit 0
 fi
 
@@ -139,59 +400,7 @@ while true; do
 
   if [ "${changeConfig}" = "Configure Current Audio Configuration" ] && \
      [ "${pwConfig}" = "TRUE" ]; then
-    pwSetStr=$(zenity \
-    --title "Ubuntu Studio Audio Configuration" \
-    --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
-    --entry \
-    --ok-label="OK" \
-    --cancel-label="Cancel" \
-    --text="Please enter the values for the PipeWire Quantum / JACK Plugin
-  configuration separated by a space.\n
-  First value is the Buffer Size which can be one of the following:
-  16, 32, 64, 128, 256, 512, 1024, 2048, or 4096\n
-  Next value is the Sample Rate in Hertz (Hz) which can be one of the following:
-  22050, 32000, 44100, 48000, 88200, 96000, or 192000\n
-  Example (default): 1024 48000\n
-  Leaving this blank will reset to default unless cancelled
-  If you're not sure what to do here, it's best to reset to defaults." )
-    strExit=$?
-    if ! [ "${strExit}" = "1" ]; then
-      if [ -n "${pwSetStr}" ]; then
-        pwSetArry[0]=$(echo "${pwSetStr}" | cut -d " " -f 1)
-        pwSetArry[1]=$(echo "${pwSetStr}" | cut -d " " -f 2)
-        if pkexec ubuntustudio-pwjack-config ${pwSetArry[0]} ${pwSetArry[1]}; then
-          . /etc/profile.d/ubuntustudio-pwjack.sh
-          pw-metadata -n settings 0 clock.force-quantum $(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 1)
-          pw-metadata -n settings 0 clock.force-rate $(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 2)
-          zenity --title "Ubuntu Studio Audio Configuration" \
-          --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
-          --info \
-          --text "PipeWire Quantum set to ${pwSetArry[0]} Buffer and
-  ${pwSetArry[1]} Hz Sample Rate."
-        else
-          zenity --title "Ubuntu Studio Audio Configuration" \
-          --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
-          --error \
-          --text="An error has occurred. Check your entry and try again."
-        fi
-      else
-        if pkexec ubuntustudio-pwjack-config 1024 48000; then
-          . /etc/profile.d/ubuntustudio-pwjack.sh
-          pw-metadata -n settings 0 clock.force-quantum $(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 1)
-          pw-metadata -n settings 0 clock.force-rate $(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 2)
-          zenity --title "Ubuntu Studio Audio Configuration" \
-          --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
-          --info \
-          --text="PipeWire Quantum set to default 1024 Buffer and
-  48000 Hz Sample Rate."
-        else
-          zenity --title "Ubuntu Studio Audio Configuration" \
-          --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
-          --error \
-          --text="An error has occurred."
-        fi
-      fi
-    fi
+    changeConfigFn
   fi
 
   if [ "${changeConfig}" = "Change Kernel Boot Parameters" ]; then
@@ -199,12 +408,14 @@ while true; do
     bootParamsLine=$(grep 'GRUB_CMDLINE_LINUX_DEFAULT' /etc/default/grub.d/ubuntustudio.cfg)
     bootParamsLine=${bootParamsLine::-1}
     bootParamsLine=$(echo "${bootParamsLine}" | cut -c 57- )
-    bootParamOne="FALSE"; bootParamTwo="FALSE"; bootParamThree="FALSE"
+    bootParamOne="FALSE"; bootParamTwo="FALSE"; bootParamThree="FALSE"; bootParamFour="FALSE"
     echo "${bootParamsLine}"
     declare -a j=(
     [1]=1
     [2]=2
-    [3]=3)
+    [3]=3
+    [4]=4
+    )
     for i in ${j[@]}; do
       parameter=$(echo ${bootParamsLine} | cut -d ' ' -f ${i} )
       echo "${parameter}"
@@ -212,7 +423,7 @@ while true; do
         bootParamOne="TRUE"
       elif [ "${parameter}" = "threadirqs" ]; then
         bootParamTwo="TRUE"
-      elif [ "${parameter}" - "rcu_nocbs=all" ]; then
+      elif [ "${parameter}" = "rcu_nocbs=all" ]; then
         bootParamThree="TRUE"
       elif [ "${parameter}" = "nohz_full=all" ]; then
         bootParamFour="TRUE"
