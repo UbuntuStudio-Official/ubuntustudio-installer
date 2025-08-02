@@ -29,7 +29,7 @@ if [ "$1" = "writeparams" ]; then
     if grep -qi 'lowlatency' /boot/refind_linux.conf; then
       _rootUuid=$(lsblk -no UUID "$(df -P / | awk 'END{print $1}')");
       _refindRead=$(grep 'lowlatency' /boot/refind_linux.conf);
-      _refindWrite="\"Boot with lowlatency options\" \"root=UUID=${_rootUuid} ro quiet splash $3 $4 $5 vt.handoff=1\"";
+      _refindWrite="\"Boot with lowlatency options\" \"root=UUID=${_rootUuid} ro quiet splash $3 $4 $5 $6 vt.handoff=1\"";
       echo -e "${_refindRead}\n${_refindWrite}"
       sed -i "/\\$_refindRead/c\\$_refindWrite" /boot/refind_linux.conf;
     fi
@@ -212,8 +212,10 @@ while true; do
         bootParamOne="TRUE"
       elif [ "${parameter}" = "threadirqs" ]; then
         bootParamTwo="TRUE"
-      elif [ "${parameter}" = "nohz_full=all" ]; then
+      elif [ "${parameter}" - "rcu_nocbs=all" ]; then
         bootParamThree="TRUE"
+      elif [ "${parameter}" = "nohz_full=all" ]; then
+        bootParamFour="TRUE"
       fi
     done
     # Build the Parameter table for the UI
@@ -225,16 +227,19 @@ while true; do
     [4]="threadirqs"
     [5]="Forces interrupt handlers to run in a threaded context, reducing buffer xruns"
     [6]=${bootParamThree}
-    [7]="nohz_full=all"
-    [8]="Reduces noise in latency critical applications such as virtualization"
+    [7]="rcu_nocbs=all"
+    [8]="Offloads Read-Copy-Update (RCU) callbacks from all CPUs to dedicated kernel threads, improves real-time performance."
+    [9]=${bootParamFour}
+    [10]="nohz_full=all"
+    [11]="Reduces noise in latency critical applications such as virtualization"
     )
-    newBootParams=$(zenity --width=800 --height=350 \
+    newBootParams=$(zenity --width=850 --height=350 \
       --title "Ubuntu Studio Audio Configuration" \
       --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
       --list \
       --checklist \
       --separator=" " \
-      --text="Select which kernel boot parameters you would like. Default is first two." \
+      --text="Select which kernel boot parameters you would like. Default is first three." \
       --ok-label="Apply (Password Required)" \
       --cancel-label="Back" \
       --column=" " \
