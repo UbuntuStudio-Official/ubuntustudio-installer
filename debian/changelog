@@ -1,3 +1,10 @@
+ubuntustudio-installer (1.36) questing; urgency=medium
+
+  * Prepopulate quantum field
+  * Allow to back-out at first config dialog
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Sun, 10 Aug 2025 07:44:57 -0700
+
 ubuntustudio-installer (1.35) questing; urgency=medium
 
   * Expanded pipewire-JACK configuration GUI

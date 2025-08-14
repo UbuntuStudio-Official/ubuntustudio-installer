@@ -20,6 +20,8 @@ changeConfigFn() {
   . /etc/profile.d/ubuntustudio-pwjack.sh
     pwBuff=$(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 1)
     pwFreq=$(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 2)
+    pwUserBuff=$(grep "node.latency" $HOME/.config/pipewire/jack.conf.d/ubuntustudio.conf | cut -d "=" -f 2 | cut -d "/" -f 1 | cut -c 2-)
+    pwUserFreq=$(grep "node.latency" $HOME/.config/pipewire/jack.conf.d/ubuntustudio.conf | cut -d "=" -f 2 | cut -d "/" -f 2)
     pwSetStr=$(zenity \
     --title "Ubuntu Studio Audio Configuration" \
     --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
@@ -34,8 +36,10 @@ changeConfigFn() {
   22050, 32000, 44100, 48000, 88200, 96000, or 192000\n
   Example (default): $pwBuff $pwFreq\n
   Leaving this blank will reset to default unless cancelled
-  If you're not sure what to do here, it's best to reset to defaults.\n
-  Note: Defaults are controlled via the ubuntustudio-pwjack-config terminal command" )
+  Field is prepopulated with the current settings.\n
+  If you're not sure what to do here, it's best to reset to defaults or leave current settings in place.\n
+  Note: Defaults are controlled via the ubuntustudio-pwjack-config terminal command" \
+    --entry-text="${pwUserBuff} ${pwUserFreq}" )
     strExit=$?
     if ! [ "${strExit}" = "1" ]; then
       if [ -n "${pwSetStr}" ]; then
@@ -54,6 +58,8 @@ changeConfigFn() {
           pwSetArry[0]=$pwBuff
           pwSetArry[1]=$pwFreq
       fi
+    else
+      return
     fi
     # Parse JACK configuration
     declare -a jackConfig=(
