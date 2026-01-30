@@ -17,29 +17,39 @@ checkValuesFn() {
 }
 
 changeConfigFn() {
-  . /etc/profile.d/ubuntustudio-pwjack.sh
-    pwBuff=$(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 1)
-    pwFreq=$(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 2)
-    pwUserBuff=$(grep "node.latency" $HOME/.config/pipewire/jack.conf.d/ubuntustudio.conf | cut -d "=" -f 2 | cut -d "/" -f 1 | cut -c 2-)
-    pwUserFreq=$(grep "node.latency" $HOME/.config/pipewire/jack.conf.d/ubuntustudio.conf | cut -d "=" -f 2 | cut -d "/" -f 2)
-    pwSetStr=$(zenity \
+  pwBuff=$(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 1)
+  pwFreq=$(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 2)
+  pwUserBuff=$(grep "node.latency" $HOME/.config/pipewire/jack.conf.d/ubuntustudio.conf | cut -d "=" -f 2 | cut -d "/" -f 1 | cut -c 2-)
+  pwUserFreq=$(grep "node.latency" $HOME/.config/pipewire/jack.conf.d/ubuntustudio.conf | cut -d "=" -f 2 | cut -d "/" -f 2)
+  if [ -e /usr/share/plasma/plasmoids/com.github.magillos.pipewiresettings ]; then
+    zenity --width=600 \
     --title "Ubuntu Studio Audio Configuration" \
     --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
-    --entry \
-    --ok-label="Next" \
-    --cancel-label="Cancel" \
-    --text="Please enter the values for the PipeWire Quantum / JACK Plugin
-  configuration separated by a space.\n
-  First value is the Buffer Size which can be one of the following:
-  16, 32, 64, 128, 256, 512, 1024, 2048, or 4096\n
-  Next value is the Sample Rate in Hertz (Hz) which can be one of the following:
-  22050, 32000, 44100, 48000, 88200, 96000, or 192000\n
-  Example (default): $pwBuff $pwFreq\n
-  Leaving this blank will reset to default unless cancelled
-  Field is prepopulated with the current settings.\n
-  If you're not sure what to do here, it's best to reset to defaults or leave current settings in place.\n
-  Note: Defaults are controlled via the ubuntustudio-pwjack-config terminal command" \
-    --entry-text="${pwUserBuff} ${pwUserFreq}" )
+    --info \
+    --text="You have the PipeWire Settings Plasma Widget installed.\n\
+Use that to change the PipeWire Quantum &amp; Sample Rate.\n\
+(This is recommended if you are using KDE Plasma Desktop)\n\
+You can find it in your system tray or add it to your panel."
+  else
+    . /etc/profile.d/ubuntustudio-pwjack.sh
+    pwSetStr=$(zenity \
+      --title "Ubuntu Studio Audio Configuration" \
+      --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
+      --entry \
+      --ok-label="Next" \
+      --cancel-label="Cancel" \
+      --text="Please enter the values for the PipeWire Quantum & Sample Rate
+configuration separated by a space.\n
+First value is the Buffer Size which can be one of the following:
+16, 32, 64, 128, 256, 512, 1024, 2048, or 4096\n
+Next value is the Sample Rate in Hertz (Hz) which can be one of the following:
+22050, 32000, 44100, 48000, 88200, 96000, or 192000\n
+Example (default): $pwBuff $pwFreq\n
+Leaving this blank will reset to default unless cancelled
+Field is prepopulated with the current settings.\n
+If you're not sure what to do here, it's best to reset to defaults or leave current settings in place.\n
+Note: Defaults are controlled via the ubuntustudio-pwjack-config terminal command" \
+     --entry-text="${pwUserBuff} ${pwUserFreq}" )
     strExit=$?
     if ! [ "${strExit}" = "1" ]; then
       if [ -n "${pwSetStr}" ]; then
@@ -51,8 +61,8 @@ changeConfigFn() {
           zenity --title "Ubuntu Studio Audio Configuration" \
           --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
           --error \
-          --text="An error has occurred. Check your entry and try again."
-          return 1
+         --text="An error has occurred. Check your entry and try again."
+         return 1
         fi
       else
           pwSetArry[0]=$pwBuff
@@ -61,6 +71,7 @@ changeConfigFn() {
     else
       return
     fi
+  fi
     # Parse JACK configuration
     declare -a jackConfig=(
     [0]=jack.show-monitor
