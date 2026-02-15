@@ -22,6 +22,8 @@ from backend.audio_config import (  # noqa: E402
     APP_TITLE,
     JACK_BOOL_PARAMS,
     JACK_PARAM_DESCRIPTIONS,
+    VALID_BUFFER_SIZES,
+    VALID_SAMPLE_RATES,
     SELF_CONNECT_DESCRIPTIONS,
     SELF_CONNECT_MODES,
     BootParams,
@@ -57,7 +59,7 @@ from backend.audio_config import (  # noqa: E402
     write_boot_params,
     write_jack_config,
 )
-from ui.base import AudioConfigUI, ChecklistItem  # noqa: E402
+from ui.base import AudioConfigUI, ChecklistItem, ComboItem  # noqa: E402
 from i18n import _  # noqa: E402
 
 
@@ -138,49 +140,38 @@ def _configure_audio(ui: AudioConfigUI) -> None:
         )
         return
 
-    # --- Buffer / sample rate entry ---
+    # --- Buffer / sample rate dropdowns ---
     default_buf, default_rate = get_default_quantum()
     user_buf, user_rate = get_user_quantum()
 
-    result = ui.show_entry(
+    combo_result = ui.show_combo_dialog(
         APP_TITLE,
-        _("Please enter the values for the PipeWire Quantum &amp; Sample Rate\n"
-          "configuration separated by a space.\n\n"
-          "First value is the Buffer Size which can be one of:\n"
-          "16, 32, 64, 128, 256, 512, 1024, 2048, or 4096\n\n"
-          "Next value is the Sample Rate in Hertz (Hz) which can be one of:\n"
-          "22050, 32000, 44100, 48000, 88200, 96000, or 192000\n\n"
-          "Example (default): {default_buf} {default_rate}\n\n"
-          "Leaving this blank will reset to default unless cancelled.\n"
-          "Field is prepopulated with the current settings.\n\n"
-          "If you're not sure what to do here, it's best to reset to\n"
-          "defaults or leave current settings in place.\n\n"
+        _("Select the Buffer Size and Sample Rate for PipeWire\n"
+          "Quantum configuration.\n\n"
+          "If you're not sure what to do here, it's best to leave\n"
+          "the current settings in place.\n\n"
           "Note: Defaults are controlled via the\n"
-          "ubuntustudio-pwjack-config terminal command").format(
-              default_buf=default_buf, default_rate=default_rate),
-        default=f"{user_buf} {user_rate}",
+          "ubuntustudio-pwjack-config terminal command"),
+        combos=[
+            ComboItem(
+                label=_("Buffer Size"),
+                options=[str(s) for s in VALID_BUFFER_SIZES],
+                default=str(user_buf),
+            ),
+            ComboItem(
+                label=_("Sample Rate (Hz)"),
+                options=[str(r) for r in VALID_SAMPLE_RATES],
+                default=str(user_rate),
+            ),
+        ],
         ok_label=_("Next"),
         cancel_label=_("Cancel"),
     )
 
-    if result is None:
+    if combo_result is None:
         return  # user cancelled
 
-    if result.strip():
-        parts = result.strip().split()
-        if len(parts) != 2:
-            ui.show_error(APP_TITLE, _("An error has occurred. Check your entry and try again."))
-            return
-        try:
-            buf, rate = int(parts[0]), int(parts[1])
-        except ValueError:
-            ui.show_error(APP_TITLE, _("An error has occurred. Check your entry and try again."))
-            return
-        if not validate_quantum(buf, rate):
-            ui.show_error(APP_TITLE, _("An error has occurred. Check your entry and try again."))
-            return
-    else:
-        buf, rate = default_buf, default_rate
+    buf, rate = int(combo_result[0]), int(combo_result[1])
 
     # --- JACK boolean parameters ---
     cfg = read_jack_config()

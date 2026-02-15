@@ -11,6 +11,7 @@ from PyQt6.QtWidgets import (
     QApplication,
     QButtonGroup,
     QCheckBox,
+    QComboBox,
     QDialog,
     QDialogButtonBox,
     QInputDialog,
@@ -23,7 +24,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from .base import AudioConfigUI, ChecklistItem
+from .base import AudioConfigUI, ChecklistItem, ComboItem
 from i18n import _
 
 ICON_PATH = "/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg"
@@ -92,6 +93,49 @@ class QtUI(AudioConfigUI):
         value, ok = QInputDialog.getText(None, title, text, text=default)
         if ok:
             return value
+        return None
+
+    # ------------------------------------------------------------------
+    # Combo-box dialog
+    # ------------------------------------------------------------------
+
+    def show_combo_dialog(
+        self,
+        title: str,
+        text: str,
+        combos: list[ComboItem],
+        ok_label: str = "OK",
+        cancel_label: str = "Cancel",
+    ) -> list[str] | None:
+        dlg = QDialog()
+        dlg.setWindowTitle(title)
+        dlg.setWindowIcon(QIcon(ICON_PATH))
+
+        layout = QVBoxLayout(dlg)
+        info = QLabel(text)
+        info.setWordWrap(True)
+        layout.addWidget(info)
+
+        combo_widgets: list[QComboBox] = []
+        for combo in combos:
+            lbl = QLabel(f"<b>{combo.label}</b>")
+            layout.addWidget(lbl)
+            cb = QComboBox()
+            cb.addItems(combo.options)
+            if combo.default in combo.options:
+                cb.setCurrentText(combo.default)
+            layout.addWidget(cb)
+            combo_widgets.append(cb)
+
+        buttons = QDialogButtonBox()
+        buttons.addButton(ok_label, QDialogButtonBox.ButtonRole.AcceptRole)
+        buttons.addButton(cancel_label, QDialogButtonBox.ButtonRole.RejectRole)
+        buttons.accepted.connect(dlg.accept)
+        buttons.rejected.connect(dlg.reject)
+        layout.addWidget(buttons)
+
+        if dlg.exec() == QDialog.DialogCode.Accepted:
+            return [cb.currentText() for cb in combo_widgets]
         return None
 
     # ------------------------------------------------------------------

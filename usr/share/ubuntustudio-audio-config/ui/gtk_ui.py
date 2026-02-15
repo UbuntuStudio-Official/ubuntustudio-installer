@@ -11,7 +11,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, GLib, Gtk  # noqa: E402
 
-from .base import AudioConfigUI, ChecklistItem  # noqa: E402
+from .base import AudioConfigUI, ChecklistItem, ComboItem  # noqa: E402
 from i18n import _  # noqa: E402
 
 ICON_PATH = "/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg"
@@ -176,6 +176,67 @@ class GtkUI(AudioConfigUI):
         resp = self._run_adw_dialog(dlg)
         if resp == "ok":
             return entry.get_text()
+        return None
+
+    # ------------------------------------------------------------------
+    # Combo-box dialog
+    # ------------------------------------------------------------------
+
+    def show_combo_dialog(
+        self,
+        title: str,
+        text: str,
+        combos: list[ComboItem],
+        ok_label: str = "OK",
+        cancel_label: str = "Cancel",
+    ) -> list[str] | None:
+        dlg = Adw.MessageDialog(
+            heading=title,
+            transient_for=self._transient(),
+            modal=True,
+        )
+        dlg.set_body_use_markup(True)
+
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        box.set_margin_start(12)
+        box.set_margin_end(12)
+
+        label = Gtk.Label(label=text, wrap=True, use_markup=True)
+        label.set_xalign(0)
+        box.append(label)
+
+        dropdowns: list[Gtk.DropDown] = []
+        for combo in combos:
+            row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+            lbl = Gtk.Label(label=f"<b>{combo.label}</b>", use_markup=True)
+            lbl.set_xalign(0)
+            lbl.set_hexpand(True)
+            row.append(lbl)
+
+            string_list = Gtk.StringList.new(combo.options)
+            dd = Gtk.DropDown(model=string_list)
+            try:
+                idx = combo.options.index(combo.default)
+            except ValueError:
+                idx = 0
+            dd.set_selected(idx)
+            row.append(dd)
+            box.append(row)
+            dropdowns.append(dd)
+
+        dlg.set_extra_child(box)
+        dlg.add_response("cancel", cancel_label)
+        dlg.add_response("ok", ok_label)
+        dlg.set_default_response("ok")
+        dlg.set_close_response("cancel")
+
+        resp = self._run_adw_dialog(dlg)
+        if resp == "ok":
+            results = []
+            for dd, combo in zip(dropdowns, combos):
+                idx = dd.get_selected()
+                results.append(combo.options[idx])
+            return results
         return None
 
     # ------------------------------------------------------------------

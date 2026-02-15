@@ -22,6 +22,15 @@ class ChecklistItem:
     checked: bool = False
 
 
+@dataclass
+class ComboItem:
+    """Configuration for a single dropdown selector."""
+
+    label: str
+    options: list[str]
+    default: str = ""
+
+
 class AudioConfigUI(ABC):
     """Toolkit-agnostic interface for every dialog the app needs."""
 
@@ -65,6 +74,23 @@ class AudioConfigUI(ABC):
         cancel_label: str = "Cancel",
     ) -> str | None:
         """Show a text-entry dialog.  Return the entered string or *None*
+        if the user cancelled."""
+
+    # ------------------------------------------------------------------
+    # Combo-box dialog
+    # ------------------------------------------------------------------
+
+    @abstractmethod
+    def show_combo_dialog(
+        self,
+        title: str,
+        text: str,
+        combos: list[ComboItem],
+        ok_label: str = "OK",
+        cancel_label: str = "Cancel",
+    ) -> list[str] | None:
+        """Show a dialog with one or more dropdown selectors.
+        Return a list of selected values (one per combo), or *None*
         if the user cancelled."""
 
     # ------------------------------------------------------------------
