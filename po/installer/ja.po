@@ -1,0 +1,113 @@
+# Japanese translation for ubuntustudio-installer-py
+# Copyright (C) 2025 Ubuntu Studio
+# This file is distributed under the same license as the ubuntustudio-installer-py package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ubuntustudio-installer-py 1.0\n"
+"Report-Msgid-Bugs-To: ubuntu-studio-devel@lists.ubuntu.com\n"
+"POT-Creation-Date: 2026-02-15 14:50-0800\n"
+"PO-Revision-Date: 2026-02-15 15:00-0800\n"
+"Last-Translator: Ubuntu Studio Team <ubuntu-studio-devel@lists.ubuntu.com>\n"
+"Language-Team: Japanese <debian-japanese@lists.debian.org>\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/share/ubuntustudio-installer-py/backend.py:18
+msgid "Ubuntu Studio Installer"
+msgstr "Ubuntu Studio インストーラー"
+
+#: usr/share/ubuntustudio-installer-py/main.py:74
+msgid ""
+"ERROR: Neither GTK 4 (python3-gi + gir1.2-adw-1) nor PyQt6 (python3-pyqt6) "
+"is available."
+msgstr ""
+"エラー: GTK 4 (python3-gi + gir1.2-adw-1) も PyQt6 (python3-pyqt6) も"
+"利用できません。"
+
+#: usr/share/ubuntustudio-installer-py/main.py:101
+msgid "Building Package Table…"
+msgstr "パッケージテーブルを構築中…"
+
+#: usr/share/ubuntustudio-installer-py/main.py:106
+msgid "Failed to build the package table."
+msgstr "パッケージテーブルの構築に失敗しました。"
+
+#: usr/share/ubuntustudio-installer-py/main.py:122
+msgid ""
+"Select or deselect package(s) to modify installation status.\n"
+"NOTE: Installing ubuntustudio-pulseaudio-config will remove the\n"
+"pipewire configuration and vice-versa."
+msgstr ""
+"インストール状態を変更するパッケージを選択または選択解除してください。\n"
+"注意: ubuntustudio-pulseaudio-config をインストールすると\n"
+"pipewire の設定が削除されます（逆も同様です）。"
+
+#: usr/share/ubuntustudio-installer-py/main.py:126
+msgid "Modify Installed Package Selection"
+msgstr "インストール済みパッケージの選択を変更"
+
+#: usr/share/ubuntustudio-installer-py/main.py:127
+msgid "Close"
+msgstr "閉じる"
+
+#: usr/share/ubuntustudio-installer-py/main.py:143
+#, python-brace-format
+msgid ""
+"The following packages will be installed by this action:\n"
+"\n"
+"{packages}\n"
+"\n"
+"You may be asked for your password more than once.\n"
+"Do you wish to continue?"
+msgstr ""
+"この操作により以下のパッケージがインストールされます：\n"
+"\n"
+"{packages}\n"
+"\n"
+"パスワードを複数回求められることがあります。\n"
+"続行しますか？"
+
+#: usr/share/ubuntustudio-installer-py/main.py:152
+#: usr/share/ubuntustudio-installer-py/main.py:193
+msgid "Continue"
+msgstr "続行"
+
+#: usr/share/ubuntustudio-installer-py/main.py:153
+#: usr/share/ubuntustudio-installer-py/main.py:194
+msgid "Skip/Go Back"
+msgstr "スキップ/戻る"
+
+#: usr/share/ubuntustudio-installer-py/main.py:162
+msgid ""
+"Please log out and log in for proper audio configuration to take effect."
+msgstr ""
+"オーディオ設定を正しく反映するために、ログアウトしてから再度ログインしてください。"
+
+#: usr/share/ubuntustudio-installer-py/main.py:180
+#, python-brace-format
+msgid ""
+"The following packages may be removed by this action:\n"
+"\n"
+"{dep_list}\n"
+"\n"
+"If you do not wish to have any one of these individual packages removed, "
+"simply reinstall them. No settings are being removed by uninstallation. "
+"Additionally, some of these packages may be required by other packages and "
+"may not be uninstalled, so parts of this list may not apply to you."
+msgstr ""
+"この操作により以下のパッケージが削除される可能性があります：\n"
+"\n"
+"{dep_list}\n"
+"\n"
+"これらのパッケージのいずれかを削除したくない場合は、"
+"再インストールしてください。アンインストールによって設定は削除されません。"
+"また、一部のパッケージは他のパッケージに必要とされるため"
+"アンインストールされない場合があり、このリストの一部は該当しないことがあります。"
+
+#: usr/share/ubuntustudio-installer-py/main.py:198
+msgid "Removing packages…"
+msgstr "パッケージを削除中…"

@@ -2,15 +2,20 @@ Source: ubuntustudio-installer
 Section: admin
 Priority: optional
 Maintainer: Ubuntu Studio Developers <ubuntu-studio-devel@lists.ubuntu.com>
-Build-Depends: debhelper-compat (=13)
+Build-Depends: debhelper-compat (=13),
+               gettext,
+               python3
 Standards-Version: 4.6.1
 Vcs-Git: https://git.launchpad.net/ubuntustudio-installer
 Vcs-Browser: https://git.launchpad.net/ubuntustudio-installer
 
 Package: ubuntustudio-installer
 Architecture: all
-Depends:  ${misc:Depends}, pkexec, ppa-purge, qapt-batch, zenity, 
-          pulseaudio-utils, polkitd
+Depends:  ${misc:Depends}, pkexec, ppa-purge, qapt-batch, zenity,
+          pulseaudio-utils, polkitd,
+          python3 (>= 3.9),
+          gir1.2-adw-1 | python3-pyqt6,
+          python3-gi | python3-pyqt6
 Description: Software Installer for Ubuntu Studio
  Installs Ubuntu Studio's backend configuration on Ubuntu and
  official Ubuntu flavours and gives metapackage selection GUI

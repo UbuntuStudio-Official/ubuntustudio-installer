@@ -1,0 +1,94 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the ubuntustudio-installer-py package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ubuntustudio-installer-py 1.0\n"
+"Report-Msgid-Bugs-To: ubuntu-studio-devel@lists.ubuntu.com\n"
+"POT-Creation-Date: 2026-02-15 14:50-0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: usr/share/ubuntustudio-installer-py/backend.py:18
+msgid "Ubuntu Studio Installer"
+msgstr ""
+
+#: usr/share/ubuntustudio-installer-py/main.py:74
+msgid ""
+"ERROR: Neither GTK 4 (python3-gi + gir1.2-adw-1) nor PyQt6 (python3-pyqt6) "
+"is available."
+msgstr ""
+
+#: usr/share/ubuntustudio-installer-py/main.py:101
+msgid "Building Package Table…"
+msgstr ""
+
+#: usr/share/ubuntustudio-installer-py/main.py:106
+msgid "Failed to build the package table."
+msgstr ""
+
+#: usr/share/ubuntustudio-installer-py/main.py:122
+msgid ""
+"Select or deselect package(s) to modify installation status.\n"
+"NOTE: Installing ubuntustudio-pulseaudio-config will remove the\n"
+"pipewire configuration and vice-versa."
+msgstr ""
+
+#: usr/share/ubuntustudio-installer-py/main.py:126
+msgid "Modify Installed Package Selection"
+msgstr ""
+
+#: usr/share/ubuntustudio-installer-py/main.py:127
+msgid "Close"
+msgstr ""
+
+#: usr/share/ubuntustudio-installer-py/main.py:143
+#, python-brace-format
+msgid ""
+"The following packages will be installed by this action:\n"
+"\n"
+"{packages}\n"
+"\n"
+"You may be asked for your password more than once.\n"
+"Do you wish to continue?"
+msgstr ""
+
+#: usr/share/ubuntustudio-installer-py/main.py:152
+#: usr/share/ubuntustudio-installer-py/main.py:193
+msgid "Continue"
+msgstr ""
+
+#: usr/share/ubuntustudio-installer-py/main.py:153
+#: usr/share/ubuntustudio-installer-py/main.py:194
+msgid "Skip/Go Back"
+msgstr ""
+
+#: usr/share/ubuntustudio-installer-py/main.py:162
+msgid ""
+"Please log out and log in for proper audio configuration to take effect."
+msgstr ""
+
+#: usr/share/ubuntustudio-installer-py/main.py:180
+#, python-brace-format
+msgid ""
+"The following packages may be removed by this action:\n"
+"\n"
+"{dep_list}\n"
+"\n"
+"If you do not wish to have any one of these individual packages removed, "
+"simply reinstall them. No settings are being removed by uninstallation. "
+"Additionally, some of these packages may be required by other packages and "
+"may not be uninstalled, so parts of this list may not apply to you."
+msgstr ""
+
+#: usr/share/ubuntustudio-installer-py/main.py:198
+msgid "Removing packages…"
+msgstr ""
