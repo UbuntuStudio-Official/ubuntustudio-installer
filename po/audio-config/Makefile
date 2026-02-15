@@ -7,7 +7,7 @@
 #   make clean    - remove compiled .mo files
 #
 DOMAIN   = ubuntustudio-audio-config
-SRCDIR   = ../usr/share/ubuntustudio-audio-config
+SRCDIR   = ../../usr/share/ubuntustudio-audio-config
 POTFILE  = $(DOMAIN).pot
 DESTDIR ?=
 PREFIX  ?= /usr/share/locale

@@ -8,7 +8,7 @@
 #
 DOMAIN   = ubuntustudio-installer-py
 SRCDIR   = ../../usr/share/ubuntustudio-installer-py
-POTFILE  = ../$(DOMAIN).pot
+POTFILE  = $(DOMAIN).pot
 DESTDIR ?=
 PREFIX  ?= /usr/share/locale
 

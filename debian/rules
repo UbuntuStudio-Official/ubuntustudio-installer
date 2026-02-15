@@ -3,15 +3,15 @@
 	dh $@
 
 override_dh_auto_build:
-	$(MAKE) -C po all
+	$(MAKE) -C po/audio-config all
 	$(MAKE) -C po/installer all
 
 override_dh_auto_install:
-	$(MAKE) -C po install DESTDIR=$(CURDIR)/debian/ubuntustudio-installer
+	$(MAKE) -C po/audio-config install DESTDIR=$(CURDIR)/debian/ubuntustudio-installer
 	$(MAKE) -C po/installer install DESTDIR=$(CURDIR)/debian/ubuntustudio-installer
 
 override_dh_auto_clean:
-	$(MAKE) -C po clean
+	$(MAKE) -C po/audio-config clean
 	$(MAKE) -C po/installer clean
 
 override_dh_installsystemduser:
