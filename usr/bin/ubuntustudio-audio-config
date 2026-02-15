@@ -21,7 +21,8 @@ changeConfigFn() {
   pwFreq=$(echo $PIPEWIRE_QUANTUM | cut -d "/" -f 2)
   pwUserBuff=$(grep "node.latency" $HOME/.config/pipewire/jack.conf.d/ubuntustudio.conf | cut -d "=" -f 2 | cut -d "/" -f 1 | cut -c 2-)
   pwUserFreq=$(grep "node.latency" $HOME/.config/pipewire/jack.conf.d/ubuntustudio.conf | cut -d "=" -f 2 | cut -d "/" -f 2)
-  if [ -e /usr/share/plasma/plasmoids/com.github.magillos.pipewiresettings ]; then
+  if [ -e /usr/share/plasma/plasmoids/com.github.magillos.pipewiresettings ] ||\
+     [ -e $HOME/.local/share/plasma/plasmoids/com.github.magillos.pipewiresettings ] ; then
     zenity --width=600 \
     --title "Ubuntu Studio Audio Configuration" \
     --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
@@ -30,6 +31,16 @@ changeConfigFn() {
 Use that to change the PipeWire Quantum &amp; Sample Rate.\n\
 (This is recommended if you are using KDE Plasma Desktop)\n\
 You can find it in your system tray or add it to your panel."
+  elif [ -e /usr/share/gnome-shell/extensions/pipewire-settings@gaheldev.github.com ] ||\
+       [ -e $HOME/.local/share/gnome-shell/extensions/pipewire-settings@gaheldev.github.com ]; then
+       --title "Ubuntu Studio Audio Configuration" \
+    --window-icon=/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg \
+    --info \
+    --text="You have the PipeWire Settings GNOME Shell Extension installed.\n\
+Use that to change the PipeWire Quantum &amp; Sample Rate.\n\
+(This is recommended if you are using GNOME Shell)\n\
+You can find it in Extension Manager if it's not already\n\
+on your panel."
   else
     . /etc/profile.d/ubuntustudio-pwjack.sh
     pwSetStr=$(zenity \
