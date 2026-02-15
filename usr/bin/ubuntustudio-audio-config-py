@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""Launcher stub for Ubuntu Studio Audio Configuration (Python version).
+
+This script is intended to eventually replace the bash-based
+ubuntustudio-audio-config.  During development / testing it lives
+alongside the original as ubuntustudio-audio-config-py.
+"""
+
+import sys
+from pathlib import Path
+
+# Add the package directory so the relative imports work.
+pkg_dir = Path("/usr/share/ubuntustudio-audio-config")
+if pkg_dir.exists():
+    sys.path.insert(0, str(pkg_dir))
+else:
+    # Fallback for running from the source tree
+    src = Path(__file__).resolve().parent.parent / "share" / "ubuntustudio-audio-config"
+    sys.path.insert(0, str(src))
+
+from main import main  # noqa: E402
+
+if __name__ == "__main__":
+    main()

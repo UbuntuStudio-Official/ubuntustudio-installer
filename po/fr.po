@@ -1,0 +1,343 @@
+# French translation for ubuntustudio-audio-config.
+# Copyright (C) 2026 Ubuntu Studio Developers
+# This file is distributed under the same license as the ubuntustudio-audio-config package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ubuntustudio-audio-config 1.0\n"
+"Report-Msgid-Bugs-To: ubuntu-studio-devel@lists.ubuntu.com\n"
+"POT-Creation-Date: 2026-02-15 14:20-0800\n"
+"PO-Revision-Date: 2026-02-15 14:30-0800\n"
+"Last-Translator: Ubuntu Studio Developers <ubuntu-studio-devel@lists.ubuntu.com>\n"
+"Language-Team: French <fr@li.org>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:36
+msgid "Don't restrict self connect requests (default)"
+msgstr "Ne pas restreindre les demandes d'auto-connexion (par défaut)"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:37
+msgid "Fail self connect requests to external ports only"
+msgstr "Rejeter les demandes d'auto-connexion aux ports externes uniquement"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:38
+msgid "Ignore self connect requests to external ports only"
+msgstr "Ignorer les demandes d'auto-connexion aux ports externes uniquement"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:39
+msgid "Fail all self connect requests"
+msgstr "Rejeter toutes les demandes d'auto-connexion"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:40
+msgid "Ignore all self connect requests"
+msgstr "Ignorer toutes les demandes d'auto-connexion"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:44
+msgid "Show the Monitor client and its ports."
+msgstr "Afficher le client Monitor et ses ports."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:45
+msgid ""
+"Exposes the capture ports and monitor ports on the same JACK device client."
+msgstr ""
+"Expose les ports de capture et de monitoring sur le même client JACK."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:46
+msgid "Show the MIDI clients and their ports."
+msgstr "Afficher les clients MIDI et leurs ports."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:47
+msgid "Use shorter names for the device client name."
+msgstr "Utiliser des noms courts pour le nom du client."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:52
+#: usr/share/ubuntustudio-audio-config/ui/qt_ui.py:45
+msgid "Ubuntu Studio Audio Configuration"
+msgstr "Configuration audio Ubuntu Studio"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:110
+msgid "Makes the kernel fully-preemptible, best for lowlatency workloads"
+msgstr "Rend le noyau entièrement préemptif, idéal pour les charges de travail à faible latence"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:111
+msgid ""
+"Forces interrupt handlers to run in a threaded context, reducing buffer xruns"
+msgstr ""
+"Force l'exécution des gestionnaires d'interruptions dans un contexte threadé, réduisant les xruns"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:112
+msgid ""
+"Offloads Read-Copy-Update (RCU) callbacks from all CPUs to dedicated kernel "
+"threads, improves real-time performance."
+msgstr ""
+"Décharge les rappels Read-Copy-Update (RCU) de tous les CPU vers des threads "
+"noyau dédiés, améliore les performances temps réel."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:113
+msgid "Reduces noise in latency critical applications such as virtualization"
+msgstr "Réduit le bruit dans les applications critiques en latence comme la virtualisation"
+
+#: usr/share/ubuntustudio-audio-config/ui/gtk_ui.py:80
+msgid "OK"
+msgstr "OK"
+
+#: usr/share/ubuntustudio-audio-config/main.py:104
+msgid ""
+"ERROR: Neither GTK 4 (python3-gi + gir1.2-adw-1) nor PyQt6 (python3-pyqt6) "
+"is available."
+msgstr ""
+"ERREUR : Ni GTK 4 (python3-gi + gir1.2-adw-1) ni PyQt6 (python3-pyqt6) "
+"n'est disponible."
+
+#: usr/share/ubuntustudio-audio-config/main.py:123
+msgid ""
+"You have the PipeWire Settings Plasma Widget installed.\n"
+"Use that to change the PipeWire Quantum & Sample Rate.\n"
+"(This is recommended if you are using KDE Plasma Desktop)\n"
+"You can find it in your system tray or add it to your panel."
+msgstr ""
+"Le widget PipeWire Settings pour Plasma est installé.\n"
+"Utilisez-le pour modifier le Quantum et la fréquence d'échantillonnage PipeWire.\n"
+"(Ceci est recommandé si vous utilisez le bureau KDE Plasma)\n"
+"Vous pouvez le trouver dans votre zone de notification ou l'ajouter à votre panneau."
+
+#: usr/share/ubuntustudio-audio-config/main.py:133
+msgid ""
+"You have the PipeWire Settings GNOME Shell Extension installed.\n"
+"Use that to change the PipeWire Quantum & Sample Rate.\n"
+"(This is recommended if you are using GNOME Shell)\n"
+"You can find it in Extension Manager if it's not already\n"
+"on your panel."
+msgstr ""
+"L'extension GNOME Shell PipeWire Settings est installée.\n"
+"Utilisez-la pour modifier le Quantum et la fréquence d'échantillonnage PipeWire.\n"
+"(Ceci est recommandé si vous utilisez GNOME Shell)\n"
+"Vous pouvez la trouver dans le Gestionnaire d'extensions si elle n'est pas\n"
+"déjà sur votre panneau."
+
+#: usr/share/ubuntustudio-audio-config/main.py:147
+#, python-brace-format
+msgid ""
+"Please enter the values for the PipeWire Quantum &amp; Sample Rate\n"
+"configuration separated by a space.\n"
+"\n"
+"First value is the Buffer Size which can be one of:\n"
+"16, 32, 64, 128, 256, 512, 1024, 2048, or 4096\n"
+"\n"
+"Next value is the Sample Rate in Hertz (Hz) which can be one of:\n"
+"22050, 32000, 44100, 48000, 88200, 96000, or 192000\n"
+"\n"
+"Example (default): {default_buf} {default_rate}\n"
+"\n"
+"Leaving this blank will reset to default unless cancelled.\n"
+"Field is prepopulated with the current settings.\n"
+"\n"
+"If you're not sure what to do here, it's best to reset to\n"
+"defaults or leave current settings in place.\n"
+"\n"
+"Note: Defaults are controlled via the\n"
+"ubuntustudio-pwjack-config terminal command"
+msgstr ""
+"Veuillez saisir les valeurs du Quantum PipeWire et de la fréquence\n"
+"d'échantillonnage séparées par un espace.\n"
+"\n"
+"La première valeur est la taille du tampon, parmi :\n"
+"16, 32, 64, 128, 256, 512, 1024, 2048 ou 4096\n"
+"\n"
+"La seconde est la fréquence d'échantillonnage en Hertz (Hz), parmi :\n"
+"22050, 32000, 44100, 48000, 88200, 96000 ou 192000\n"
+"\n"
+"Exemple (par défaut) : {default_buf} {default_rate}\n"
+"\n"
+"Laisser vide réinitialisera aux valeurs par défaut sauf si annulé.\n"
+"Le champ est prérempli avec les paramètres actuels.\n"
+"\n"
+"Si vous n'êtes pas sûr de ce qu'il faut faire ici, il est préférable\n"
+"de réinitialiser aux valeurs par défaut ou de garder les paramètres actuels.\n"
+"\n"
+"Remarque : Les valeurs par défaut sont contrôlées via la commande\n"
+"ubuntustudio-pwjack-config dans le terminal"
+
+#: usr/share/ubuntustudio-audio-config/main.py:162
+#: usr/share/ubuntustudio-audio-config/main.py:201
+msgid "Next"
+msgstr "Suivant"
+
+#: usr/share/ubuntustudio-audio-config/main.py:163
+#: usr/share/ubuntustudio-audio-config/main.py:202
+#: usr/share/ubuntustudio-audio-config/main.py:225
+msgid "Cancel"
+msgstr "Annuler"
+
+#: usr/share/ubuntustudio-audio-config/main.py:172
+#: usr/share/ubuntustudio-audio-config/main.py:177
+#: usr/share/ubuntustudio-audio-config/main.py:180
+msgid "An error has occurred. Check your entry and try again."
+msgstr "Une erreur s'est produite. Vérifiez votre saisie et réessayez."
+
+#: usr/share/ubuntustudio-audio-config/main.py:199
+msgid "Select which JACK plugin options you would like"
+msgstr "Sélectionnez les options du plugin JACK souhaitées"
+
+#: usr/share/ubuntustudio-audio-config/main.py:222
+msgid ""
+"Select the self-connect mode. If you don't know what this is, leave it alone."
+msgstr ""
+"Sélectionnez le mode d'auto-connexion. Si vous ne savez pas ce que c'est, ne changez rien."
+
+#: usr/share/ubuntustudio-audio-config/main.py:224
+msgid "Apply"
+msgstr "Appliquer"
+
+#: usr/share/ubuntustudio-audio-config/main.py:250
+#, python-brace-format
+msgid ""
+"PipeWire Quantum set to {buf} Buffer and {rate} Hz Sample Rate.\n"
+"\n"
+"jack.show-monitor   = {show_monitor}\n"
+"jack.merge-monitor  = {merge_monitor}\n"
+"jack.show-midi      = {show_midi}\n"
+"jack.short-name     = {short_name}\n"
+"jack.self-connect-mode = {self_connect}"
+msgstr ""
+"Quantum PipeWire réglé à {buf} pour le tampon et {rate} Hz pour la fréquence d'échantillonnage.\n"
+"\n"
+"jack.show-monitor   = {show_monitor}\n"
+"jack.merge-monitor  = {merge_monitor}\n"
+"jack.show-midi      = {show_midi}\n"
+"jack.short-name     = {short_name}\n"
+"jack.self-connect-mode = {self_connect}"
+
+#: usr/share/ubuntustudio-audio-config/main.py:299
+msgid ""
+"Select which kernel boot parameters you would like. Default is first three."
+msgstr ""
+"Sélectionnez les paramètres de démarrage du noyau souhaités. Par défaut, les trois premiers."
+
+#: usr/share/ubuntustudio-audio-config/main.py:301
+msgid "Apply (Password Required)"
+msgstr "Appliquer (mot de passe requis)"
+
+#: usr/share/ubuntustudio-audio-config/main.py:302
+msgid "Back"
+msgstr "Retour"
+
+#: usr/share/ubuntustudio-audio-config/main.py:316
+msgid "Applying boot parameters…"
+msgstr "Application des paramètres de démarrage…"
+
+#: usr/share/ubuntustudio-audio-config/main.py:322
+#: usr/share/ubuntustudio-audio-config/main.py:426
+msgid "You must restart your computer for these changes to take effect."
+msgstr "Vous devez redémarrer votre ordinateur pour que ces modifications prennent effet."
+
+#: usr/share/ubuntustudio-audio-config/main.py:327
+msgid "An error has occurred or action was cancelled."
+msgstr "Une erreur s'est produite ou l'action a été annulée."
+
+#: usr/share/ubuntustudio-audio-config/main.py:337
+msgid ""
+"Sometimes, you may wish to enable a dummy audio device for your system audio "
+"or an audio application so that you don't inadvertently feed that to your "
+"main output or draw from your main input. This can be useful when you wish "
+"to send a music application to your DAW or other mixer without sending to "
+"your main system output. There may be other workflow reasons as well.\n"
+"\n"
+"Do you wish to start a stereo dummy audio device?"
+msgstr ""
+"Parfois, vous pouvez souhaiter activer un périphérique audio factice pour "
+"votre audio système ou une application audio afin de ne pas envoyer "
+"involontairement du son vers votre sortie principale ou capter depuis votre "
+"entrée principale. Cela peut être utile lorsque vous souhaitez envoyer une "
+"application musicale vers votre DAW ou un autre mixeur sans passer par la "
+"sortie système principale. Il peut y avoir d'autres raisons de flux de travail.\n"
+"\n"
+"Souhaitez-vous démarrer un périphérique audio factice stéréo ?"
+
+#: usr/share/ubuntustudio-audio-config/main.py:345
+msgid "Yes"
+msgstr "Oui"
+
+#: usr/share/ubuntustudio-audio-config/main.py:345
+msgid "Go Back"
+msgstr "Retour"
+
+#: usr/share/ubuntustudio-audio-config/main.py:349
+#: usr/share/ubuntustudio-audio-config/main.py:359
+msgid "Would you like the dummy audio device to start at login?"
+msgstr "Souhaitez-vous que le périphérique audio factice démarre à la connexion ?"
+
+#: usr/share/ubuntustudio-audio-config/main.py:355
+msgid "Would you like to stop the dummy audio device?"
+msgstr "Souhaitez-vous arrêter le périphérique audio factice ?"
+
+#: usr/share/ubuntustudio-audio-config/main.py:369
+#: usr/share/ubuntustudio-audio-config/main.py:393
+msgid "An error has occurred."
+msgstr "Une erreur s'est produite."
+
+#: usr/share/ubuntustudio-audio-config/main.py:385
+msgid ""
+"Your system and/or user configuration is not optimally configured for audio "
+"production. In order to fix this, a system restart will be required."
+msgstr ""
+"Votre système et/ou la configuration utilisateur ne sont pas optimisés pour "
+"la production audio. Pour corriger cela, un redémarrage du système sera nécessaire."
+
+#: usr/share/ubuntustudio-audio-config/main.py:419
+msgid ""
+"A default Ubuntu Studio audio configuration package could not be found. An "
+"audio configuration package will now be installed."
+msgstr ""
+"Le paquet de configuration audio par défaut d'Ubuntu Studio est introuvable. "
+"Un paquet de configuration audio va maintenant être installé."
+
+#: usr/share/ubuntustudio-audio-config/main.py:431
+msgid "DISABLE PipeWire-JACK (to use JACKd2 with QJackCtl, for Advanced Users)"
+msgstr "DÉSACTIVER PipeWire-JACK (pour utiliser JACKd2 avec QJackCtl, pour utilisateurs avancés)"
+
+#: usr/share/ubuntustudio-audio-config/main.py:433
+msgid "ENABLE PipeWire-JACK (Default Configuration)"
+msgstr "ACTIVER PipeWire-JACK (configuration par défaut)"
+
+#: usr/share/ubuntustudio-audio-config/main.py:436
+msgid "STOP Dummy Audio Device"
+msgstr "ARRÊTER le périphérique audio factice"
+
+#: usr/share/ubuntustudio-audio-config/main.py:436
+msgid "START Dummy Audio Device"
+msgstr "DÉMARRER le périphérique audio factice"
+
+#: usr/share/ubuntustudio-audio-config/main.py:441
+msgid "Configure Current Audio Configuration"
+msgstr "Configurer la configuration audio actuelle"
+
+#: usr/share/ubuntustudio-audio-config/main.py:446
+msgid "Change Kernel Boot Parameters"
+msgstr "Modifier les paramètres de démarrage du noyau"
+
+#: usr/share/ubuntustudio-audio-config/main.py:463
+msgid "What would you like to do?"
+msgstr "Que souhaitez-vous faire ?"
+
+#: usr/share/ubuntustudio-audio-config/main.py:465
+msgid "Continue"
+msgstr "Continuer"
+
+#: usr/share/ubuntustudio-audio-config/main.py:466
+msgid "Close"
+msgstr "Fermer"
+
+#: usr/share/ubuntustudio-audio-config/main.py:478
+msgid ""
+"For your current audio configuration (JACK/PulseAudio), please use Studio "
+"Controls.\n"
+"Would you like to launch Studio Controls now?"
+msgstr ""
+"Pour votre configuration audio actuelle (JACK/PulseAudio), veuillez utiliser "
+"Studio Controls.\n"
+"Souhaitez-vous lancer Studio Controls maintenant ?"
