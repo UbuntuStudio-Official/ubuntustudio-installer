@@ -16,9 +16,10 @@ Depends:  ${misc:Depends}, pkexec, ppa-purge, qapt-batch, zenity,
           python3 (>= 3.9),
           gir1.2-adw-1 | python3-pyqt6,
           python3-gi | python3-pyqt6
-Description: Software Installer for Ubuntu Studio
- Installs Ubuntu Studio's backend configuration on Ubuntu and
- official Ubuntu flavours and gives metapackage selection GUI
- for users to creativity applications for their purposes or
- further configure their installation.
+Description: Installer and audio configuration tools for Ubuntu Studio
+ Provides GUI tools for installing Ubuntu Studio on Ubuntu and official
+ Ubuntu flavours. Includes a metapackage selection interface for choosing
+ creative application sets, an audio configuration utility for setting
+ buffer sizes and sample rates, backend audio configuration (PipeWire /
+ PulseAudio), polkit policy, and related systemd user services.
 
