@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ubuntustudio-installer-py 1.0\n"
-"Report-Msgid-Bugs-To: ubuntu-studio-devel@lists.ubuntu.com\n"
-"POT-Creation-Date: 2026-02-15 14:50-0800\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-02-17 07:18-0800\n"
 "PO-Revision-Date: 2026-02-15 15:00-0800\n"
 "Last-Translator: Ubuntu Studio Team <ubuntu-studio-devel@lists.ubuntu.com>\n"
 "Language-Team: Japanese <debian-japanese@lists.debian.org>\n"
@@ -16,27 +16,27 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: usr/share/ubuntustudio-installer-py/backend.py:18
-msgid "Ubuntu Studio Installer"
-msgstr "Ubuntu Studio インストーラー"
-
 #: usr/share/ubuntustudio-installer-py/main.py:74
 msgid ""
 "ERROR: Neither GTK 4 (python3-gi + gir1.2-adw-1) nor PyQt6 (python3-pyqt6) "
 "is available."
 msgstr ""
-"エラー: GTK 4 (python3-gi + gir1.2-adw-1) も PyQt6 (python3-pyqt6) も"
-"利用できません。"
+"エラー: GTK 4 (python3-gi + gir1.2-adw-1) も PyQt6 (python3-pyqt6) も利用でき"
+"ません。"
 
-#: usr/share/ubuntustudio-installer-py/main.py:101
+#: usr/share/ubuntustudio-installer-py/main.py:93
+msgid "Updating package cache…"
+msgstr "パッケージキャッシュを更新中…"
+
+#: usr/share/ubuntustudio-installer-py/main.py:105
 msgid "Building Package Table…"
 msgstr "パッケージテーブルを構築中…"
 
-#: usr/share/ubuntustudio-installer-py/main.py:106
+#: usr/share/ubuntustudio-installer-py/main.py:110
 msgid "Failed to build the package table."
 msgstr "パッケージテーブルの構築に失敗しました。"
 
-#: usr/share/ubuntustudio-installer-py/main.py:122
+#: usr/share/ubuntustudio-installer-py/main.py:126
 msgid ""
 "Select or deselect package(s) to modify installation status.\n"
 "NOTE: Installing ubuntustudio-pulseaudio-config will remove the\n"
@@ -46,15 +46,15 @@ msgstr ""
 "注意: ubuntustudio-pulseaudio-config をインストールすると\n"
 "pipewire の設定が削除されます（逆も同様です）。"
 
-#: usr/share/ubuntustudio-installer-py/main.py:126
+#: usr/share/ubuntustudio-installer-py/main.py:130
 msgid "Modify Installed Package Selection"
 msgstr "インストール済みパッケージの選択を変更"
 
-#: usr/share/ubuntustudio-installer-py/main.py:127
+#: usr/share/ubuntustudio-installer-py/main.py:131
 msgid "Close"
 msgstr "閉じる"
 
-#: usr/share/ubuntustudio-installer-py/main.py:143
+#: usr/share/ubuntustudio-installer-py/main.py:147
 #, python-brace-format
 msgid ""
 "The following packages will be installed by this action:\n"
@@ -71,23 +71,32 @@ msgstr ""
 "パスワードを複数回求められることがあります。\n"
 "続行しますか？"
 
-#: usr/share/ubuntustudio-installer-py/main.py:152
-#: usr/share/ubuntustudio-installer-py/main.py:193
+#: usr/share/ubuntustudio-installer-py/main.py:156
+#: usr/share/ubuntustudio-installer-py/main.py:212
 msgid "Continue"
 msgstr "続行"
 
-#: usr/share/ubuntustudio-installer-py/main.py:153
-#: usr/share/ubuntustudio-installer-py/main.py:194
+#: usr/share/ubuntustudio-installer-py/main.py:157
+#: usr/share/ubuntustudio-installer-py/main.py:213
 msgid "Skip/Go Back"
 msgstr "スキップ/戻る"
 
-#: usr/share/ubuntustudio-installer-py/main.py:162
+#: usr/share/ubuntustudio-installer-py/main.py:166
+msgid "Installing packages…"
+msgstr "パッケージをインストール中…"
+
+#: usr/share/ubuntustudio-installer-py/main.py:173
+msgid "Package installation failed."
+msgstr "パッケージのインストールに失敗しました。"
+
+#: usr/share/ubuntustudio-installer-py/main.py:181
 msgid ""
 "Please log out and log in for proper audio configuration to take effect."
 msgstr ""
-"オーディオ設定を正しく反映するために、ログアウトしてから再度ログインしてください。"
+"オーディオ設定を正しく反映するために、ログアウトしてから再度ログインしてくだ"
+"さい。"
 
-#: usr/share/ubuntustudio-installer-py/main.py:180
+#: usr/share/ubuntustudio-installer-py/main.py:199
 #, python-brace-format
 msgid ""
 "The following packages may be removed by this action:\n"
@@ -103,11 +112,15 @@ msgstr ""
 "\n"
 "{dep_list}\n"
 "\n"
-"これらのパッケージのいずれかを削除したくない場合は、"
-"再インストールしてください。アンインストールによって設定は削除されません。"
-"また、一部のパッケージは他のパッケージに必要とされるため"
-"アンインストールされない場合があり、このリストの一部は該当しないことがあります。"
+"これらのパッケージのいずれかを削除したくない場合は、再インストールしてくださ"
+"い。アンインストールによって設定は削除されません。また、一部のパッケージは他"
+"のパッケージに必要とされるためアンインストールされない場合があり、このリスト"
+"の一部は該当しないことがあります。"
 
-#: usr/share/ubuntustudio-installer-py/main.py:198
+#: usr/share/ubuntustudio-installer-py/main.py:217
 msgid "Removing packages…"
 msgstr "パッケージを削除中…"
+
+#: usr/share/ubuntustudio-installer-py/backend.py:19
+msgid "Ubuntu Studio Installer"
+msgstr "Ubuntu Studio インストーラー"

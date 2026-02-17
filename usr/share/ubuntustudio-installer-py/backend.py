@@ -1,7 +1,8 @@
 """Backend logic for Ubuntu Studio Installer.
 
 Handles apt-cache queries, dpkg status checks, package installation
-via qapt-batch, and package removal via the recursive autoremove flow.
+via ``pkexec apt-get``, and package removal via the recursive
+autoremove flow.
 """
 
 from __future__ import annotations
@@ -108,23 +109,18 @@ def apt_cache_depends(package: str) -> list[str]:
 
 
 def update_apt_cache() -> bool:
-    """Run ``qapt-batch --update`` to refresh the package cache.
+    """Refresh the package cache via ``pkexec apt-get update``.
 
     Returns True on success.
     """
     try:
-        result = subprocess.run(["qapt-batch", "--update"])
+        result = subprocess.run(
+            ["pkexec", "apt-get", "update"],
+            capture_output=True,
+        )
         return result.returncode == 0
     except FileNotFoundError:
-        # qapt-batch not available, try apt-get
-        try:
-            result = subprocess.run(
-                ["pkexec", "apt-get", "update"],
-                capture_output=True,
-            )
-            return result.returncode == 0
-        except FileNotFoundError:
-            return False
+        return False
 
 
 def build_package_table() -> list[PackageInfo]:
@@ -139,12 +135,12 @@ def build_package_table() -> list[PackageInfo]:
 
 
 def install_packages(packages: list[str]) -> bool:
-    """Install *packages* using ``qapt-batch``.  Returns True on success."""
+    """Install *packages* via ``pkexec apt-get install``.  Returns True on success."""
     if not packages:
         return True
     try:
         result = subprocess.run(
-            ["qapt-batch", "--install", "--qwindowtitle", APP_TITLE] + packages,
+            ["pkexec", "apt-get", "install", "-y"] + packages,
         )
         return result.returncode == 0
     except FileNotFoundError:

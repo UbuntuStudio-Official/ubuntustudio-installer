@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ubuntustudio-installer-py 1.0\n"
-"Report-Msgid-Bugs-To: ubuntu-studio-devel@lists.ubuntu.com\n"
-"POT-Creation-Date: 2026-02-15 14:50-0800\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-02-17 07:18-0800\n"
 "PO-Revision-Date: 2026-02-15 15:00-0800\n"
 "Last-Translator: Ubuntu Studio Team <ubuntu-studio-devel@lists.ubuntu.com>\n"
 "Language-Team: Spanish <es@tp.org.es>\n"
@@ -16,46 +16,45 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: usr/share/ubuntustudio-installer-py/backend.py:18
-msgid "Ubuntu Studio Installer"
-msgstr "Instalador de Ubuntu Studio"
-
 #: usr/share/ubuntustudio-installer-py/main.py:74
 msgid ""
 "ERROR: Neither GTK 4 (python3-gi + gir1.2-adw-1) nor PyQt6 (python3-pyqt6) "
 "is available."
 msgstr ""
-"ERROR: Ni GTK 4 (python3-gi + gir1.2-adw-1) ni PyQt6 (python3-pyqt6) "
-"están disponibles."
+"ERROR: Ni GTK 4 (python3-gi + gir1.2-adw-1) ni PyQt6 (python3-pyqt6) están "
+"disponibles."
 
-#: usr/share/ubuntustudio-installer-py/main.py:101
+#: usr/share/ubuntustudio-installer-py/main.py:93
+msgid "Updating package cache…"
+msgstr "Actualizando la caché de paquetes…"
+
+#: usr/share/ubuntustudio-installer-py/main.py:105
 msgid "Building Package Table…"
 msgstr "Construyendo tabla de paquetes…"
 
-#: usr/share/ubuntustudio-installer-py/main.py:106
+#: usr/share/ubuntustudio-installer-py/main.py:110
 msgid "Failed to build the package table."
 msgstr "Error al construir la tabla de paquetes."
 
-#: usr/share/ubuntustudio-installer-py/main.py:122
+#: usr/share/ubuntustudio-installer-py/main.py:126
 msgid ""
 "Select or deselect package(s) to modify installation status.\n"
 "NOTE: Installing ubuntustudio-pulseaudio-config will remove the\n"
 "pipewire configuration and vice-versa."
 msgstr ""
-"Seleccione o deseleccione paquetes para modificar el estado de "
-"instalación.\n"
+"Seleccione o deseleccione paquetes para modificar el estado de instalación.\n"
 "NOTA: Instalar ubuntustudio-pulseaudio-config eliminará la\n"
 "configuración de pipewire y viceversa."
 
-#: usr/share/ubuntustudio-installer-py/main.py:126
+#: usr/share/ubuntustudio-installer-py/main.py:130
 msgid "Modify Installed Package Selection"
 msgstr "Modificar selección de paquetes instalados"
 
-#: usr/share/ubuntustudio-installer-py/main.py:127
+#: usr/share/ubuntustudio-installer-py/main.py:131
 msgid "Close"
 msgstr "Cerrar"
 
-#: usr/share/ubuntustudio-installer-py/main.py:143
+#: usr/share/ubuntustudio-installer-py/main.py:147
 #, python-brace-format
 msgid ""
 "The following packages will be installed by this action:\n"
@@ -72,24 +71,32 @@ msgstr ""
 "Es posible que se le solicite su contraseña más de una vez.\n"
 "¿Desea continuar?"
 
-#: usr/share/ubuntustudio-installer-py/main.py:152
-#: usr/share/ubuntustudio-installer-py/main.py:193
+#: usr/share/ubuntustudio-installer-py/main.py:156
+#: usr/share/ubuntustudio-installer-py/main.py:212
 msgid "Continue"
 msgstr "Continuar"
 
-#: usr/share/ubuntustudio-installer-py/main.py:153
-#: usr/share/ubuntustudio-installer-py/main.py:194
+#: usr/share/ubuntustudio-installer-py/main.py:157
+#: usr/share/ubuntustudio-installer-py/main.py:213
 msgid "Skip/Go Back"
 msgstr "Omitir/Volver"
 
-#: usr/share/ubuntustudio-installer-py/main.py:162
+#: usr/share/ubuntustudio-installer-py/main.py:166
+msgid "Installing packages…"
+msgstr "Instalando paquetes…"
+
+#: usr/share/ubuntustudio-installer-py/main.py:173
+msgid "Package installation failed."
+msgstr "La instalación de paquetes falló."
+
+#: usr/share/ubuntustudio-installer-py/main.py:181
 msgid ""
 "Please log out and log in for proper audio configuration to take effect."
 msgstr ""
 "Por favor, cierre sesión e inicie sesión de nuevo para que la configuración "
 "de audio surta efecto."
 
-#: usr/share/ubuntustudio-installer-py/main.py:180
+#: usr/share/ubuntustudio-installer-py/main.py:199
 #, python-brace-format
 msgid ""
 "The following packages may be removed by this action:\n"
@@ -105,12 +112,15 @@ msgstr ""
 "\n"
 "{dep_list}\n"
 "\n"
-"Si no desea que alguno de estos paquetes sea eliminado, "
-"simplemente reinstálelo. No se eliminan configuraciones con la "
-"desinstalación. Además, algunos de estos paquetes pueden ser requeridos por "
-"otros paquetes y no ser desinstalados, por lo que partes de esta lista "
-"pueden no aplicarse a usted."
+"Si no desea que alguno de estos paquetes sea eliminado, simplemente "
+"reinstálelo. No se eliminan configuraciones con la desinstalación. Además, "
+"algunos de estos paquetes pueden ser requeridos por otros paquetes y no ser "
+"desinstalados, por lo que partes de esta lista pueden no aplicarse a usted."
 
-#: usr/share/ubuntustudio-installer-py/main.py:198
+#: usr/share/ubuntustudio-installer-py/main.py:217
 msgid "Removing packages…"
 msgstr "Eliminando paquetes…"
+
+#: usr/share/ubuntustudio-installer-py/backend.py:19
+msgid "Ubuntu Studio Installer"
+msgstr "Instalador de Ubuntu Studio"

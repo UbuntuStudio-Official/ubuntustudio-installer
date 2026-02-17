@@ -88,7 +88,11 @@ def _main_loop(ui: AudioConfigUI) -> None:
 
     while True:
         # Refresh apt cache
-        update_apt_cache()
+        ui.show_progress(
+            APP_TITLE,
+            _("Updating package cache…"),
+            lambda: update_apt_cache(),
+        )
 
         # Build the package table (with a progress indication)
         table = [None]
@@ -152,7 +156,22 @@ def _main_loop(ui: AudioConfigUI) -> None:
                 ok_label=_("Continue"),
                 cancel_label=_("Skip/Go Back"),
             ):
-                install_packages(to_install)
+                install_result = [False]
+
+                def _do_install():
+                    install_result[0] = install_packages(to_install)
+
+                ui.show_progress(
+                    APP_TITLE,
+                    _("Installing packages…"),
+                    _do_install,
+                )
+
+                if not install_result[0]:
+                    ui.show_error(
+                        APP_TITLE,
+                        _("Package installation failed."),
+                    )
 
                 # If ubuntustudio-audio was just installed, run the fix
                 if "ubuntustudio-audio" in to_install:
