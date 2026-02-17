@@ -553,7 +553,7 @@ def cli_write_params(grub_cfg_text: str, extra_params: list[str]) -> None:
 
 def run_installer_fix() -> bool:
     """Run the installer fix via pkexec. Returns True on success."""
-    return subprocess.run(["pkexec", "/usr/sbin/ubuntustudio-installer-fix"]).returncode == 0
+    return subprocess.run(["pkexec", "/usr/sbin/ubuntustudio-installer-helper", "fix"]).returncode == 0
 
 
 def install_pipewire_config() -> None:

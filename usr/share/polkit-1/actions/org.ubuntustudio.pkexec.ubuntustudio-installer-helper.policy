@@ -3,16 +3,15 @@
 "http://www.freedesktop.org/standards/polkit/policyconfig-1.dtd">
 <policyconfig>
 
-  <action id="org.ubuntustudio.pkexec.ubuntustudio-installer-fix">
+  <action id="org.ubuntustudio.pkexec.ubuntustudio-installer-helper">
     <message>Authentication is required to run Ubuntu Studio Installer</message>
     <icon_name>ubuntustudio-installer</icon_name>
     <defaults>
-      <allow_any>yes</allow_any>
-      <allow_inactive>yes</allow_inactive>
-      <allow_active>yes</allow_active>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
     </defaults>
-    <annotate key="org.freedesktop.policykit.exec.path">/usr/sbin/ubuntustudio-installer-fix</annotate>
-    <!--annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate -->
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/sbin/ubuntustudio-installer-helper</annotate>
   </action>
 
 </policyconfig>

@@ -1,4 +1,4 @@
-"""Backend logic for Ubuntu Studio Installer."""
+"""Ubuntu Studio Installer backend."""
 
 from __future__ import annotations
 
@@ -9,27 +9,22 @@ from dataclasses import dataclass
 
 from i18n import _
 
-# Type alias for the output callback used by long-running commands.
 OutputCallback = Callable[[str], None] | None
-
-# Type alias for the progress callback (fraction 0.0 – 1.0).
 ProgressCallback = Callable[[float], None] | None
 
-# Regex that matches the apt summary line, e.g.
+# Matches the apt summary line, e.g.
 # "0 upgraded, 5 newly installed, 0 to remove and 0 not upgraded."
 _APT_SUMMARY_RE = re.compile(
     r"(\d+)\s+upgraded,\s*(\d+)\s+newly installed,\s*(\d+)\s+to remove"
 )
 
 # ---------------------------------------------------------------------------
-# Constants
-# ---------------------------------------------------------------------------
 
 APP_TITLE = _("Ubuntu Studio Installer")
 
 ICON_PATH = "/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg"
 
-INSTALLER_FIX = "/usr/sbin/ubuntustudio-installer-fix"
+HELPER = "/usr/sbin/ubuntustudio-installer-helper"
 
 # The metapackages offered for install / removal.
 METAPACKAGES: tuple[str, ...] = (
@@ -47,21 +42,17 @@ METAPACKAGES: tuple[str, ...] = (
 
 
 # ---------------------------------------------------------------------------
-# Data classes
-# ---------------------------------------------------------------------------
 
 
 @dataclass
 class PackageInfo:
-    """Describes a single metapackage row for the checklist."""
+    """A metapackage row for the checklist."""
 
     name: str
     description: str
     installed: bool
 
 
-# ---------------------------------------------------------------------------
-# System helpers
 # ---------------------------------------------------------------------------
 
 
@@ -79,7 +70,7 @@ def dpkg_installed(package: str) -> bool:
 
 
 def apt_cache_description(package: str) -> str:
-    """Return the short description for *package* from ``apt-cache``."""
+    """Return the short description from apt-cache."""
     try:
         result = subprocess.run(
             ["apt-cache", "search", f"^{package}$"],
@@ -98,7 +89,7 @@ def apt_cache_description(package: str) -> str:
 
 
 def apt_cache_depends(package: str) -> list[str]:
-    """Return the direct dependency names of *package* from ``apt-cache``."""
+    """Return direct dependency names of *package*."""
     try:
         result = subprocess.run(
             ["apt-cache", "depends", package],
@@ -109,7 +100,6 @@ def apt_cache_depends(package: str) -> list[str]:
         for line in result.stdout.strip().splitlines():
             if ":" in line:
                 dep = line.split(":", 1)[1].strip()
-                # Filter out architecture markers like "386"
                 if dep and dep != "386":
                     deps.append(dep)
         return deps
@@ -121,10 +111,7 @@ def _run_streaming(
     cmd: list[str],
     on_output: OutputCallback = None,
 ) -> bool:
-    """Run *cmd* and stream its combined stdout/stderr to *on_output*.
-
-    Returns True when the process exits with code 0.
-    """
+    """Run *cmd*, streaming stdout/stderr to *on_output*. Returns True on success."""
     try:
         proc = subprocess.Popen(
             cmd,
@@ -143,16 +130,12 @@ def _run_streaming(
 
 
 def update_apt_cache(on_output: OutputCallback = None) -> bool:
-    """Refresh the package cache via ``pkexec apt-get update``.
-
-    Returns True on success.
-    """
-    return _run_streaming(["pkexec", "apt-get", "update"], on_output)
+    """Run apt-get update via pkexec."""
+    return _run_streaming(["pkexec", HELPER, "update"], on_output)
 
 
 def build_package_table() -> list[PackageInfo]:
-    """Query dpkg / apt-cache and return a list of :class:`PackageInfo`
-    for every metapackage in :data:`METAPACKAGES`."""
+    """Return a PackageInfo list for every metapackage."""
     table: list[PackageInfo] = []
     for pkg in METAPACKAGES:
         installed = dpkg_installed(pkg)
@@ -166,15 +149,10 @@ def install_packages(
     on_output: OutputCallback = None,
     on_progress: ProgressCallback = None,
 ) -> bool:
-    """Install *packages* via ``pkexec apt-get install``.
-
-    If *on_progress* is given, apt output is parsed to report real
-    fractional progress (0.0 – 1.0) based on ``Setting up`` lines.
-    Returns True on success.
-    """
+    """Install *packages* via pkexec, optionally tracking progress."""
     if not packages:
         return True
-    cmd = ["pkexec", "apt-get", "install", "-y"] + packages
+    cmd = ["pkexec", HELPER, "install"] + packages
 
     if on_progress is None:
         return _run_streaming(cmd, on_output)
@@ -197,9 +175,9 @@ def install_packages(
 
 
 def run_installer_fix() -> bool:
-    """Run the privileged installer-fix script via ``pkexec``."""
+    """Run the audio-configuration fix via pkexec."""
     try:
-        result = subprocess.run(["pkexec", INSTALLER_FIX])
+        result = subprocess.run(["pkexec", HELPER, "fix"])
         return result.returncode == 0
     except FileNotFoundError:
         return False
@@ -210,17 +188,10 @@ def autoremove_packages(
     on_output: OutputCallback = None,
     on_progress: ProgressCallback = None,
 ) -> bool:
-    """Auto-mark dependencies and autoremove *packages* via ``pkexec``.
-
-    If *on_progress* is given, apt output is parsed to report real
-    fractional progress based on ``Removing`` lines.
-    """
+    """Auto-mark deps and autoremove *packages* via pkexec."""
     if not packages:
         return True
-    cmd = (
-        ["pkexec", "/usr/bin/ubuntustudio-installer", "--autoremove"]
-        + packages
-    )
+    cmd = ["pkexec", HELPER, "autoremove"] + packages
 
     if on_progress is None:
         return _run_streaming(cmd, on_output)
@@ -242,14 +213,4 @@ def autoremove_packages(
     return _run_streaming(cmd, _track)
 
 
-def autoremove_packages_cli(packages: list[str]) -> None:
-    """Mark dependencies as auto and run ``apt-get autoremove``.
 
-    This is the function called when the script is invoked with
-    ``--autoremove <pkg> …`` (under pkexec, as root).
-    """
-    for pkg in packages:
-        deps = apt_cache_depends(pkg)
-        for dep in deps:
-            subprocess.run(["apt-mark", "auto", dep], capture_output=True)
-        subprocess.run(["apt-get", "autoremove", pkg, "-y"])

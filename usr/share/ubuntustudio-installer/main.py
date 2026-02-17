@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ubuntu Studio Installer — main entry point."""
+"""Ubuntu Studio Installer."""
 
 from __future__ import annotations
 
@@ -8,7 +8,6 @@ import sys
 import textwrap
 from pathlib import Path
 
-# Ensure the package directory is importable when launched from /usr/bin
 _pkg_dir = Path(__file__).resolve().parent
 if str(_pkg_dir) not in sys.path:
     sys.path.insert(0, str(_pkg_dir))
@@ -16,7 +15,6 @@ if str(_pkg_dir) not in sys.path:
 from backend import (  # noqa: E402
     APP_TITLE,
     autoremove_packages,
-    autoremove_packages_cli,
     build_package_table,
     install_packages,
     run_installer_fix,
@@ -27,12 +25,10 @@ from i18n import _  # noqa: E402
 
 
 # ======================================================================
-# Desktop-environment detection & toolkit selection
-# ======================================================================
 
 
 def _detect_toolkit() -> str:
-    """Return ``"qt"`` or ``"gtk"`` based on the running DE."""
+    """Return 'qt' or 'gtk' based on the running desktop."""
     desktop = os.environ.get("XDG_CURRENT_DESKTOP", "").lower()
     session = os.environ.get("DESKTOP_SESSION", "").lower()
     if "kde" in desktop or "plasma" in desktop or "plasma" in session:
@@ -41,7 +37,7 @@ def _detect_toolkit() -> str:
 
 
 def _create_ui() -> AudioConfigUI:
-    """Instantiate the correct UI backend, with fallback."""
+    """Pick the right UI backend, with fallback."""
     preferred = _detect_toolkit()
     if preferred == "qt":
         try:
@@ -74,12 +70,10 @@ def _create_ui() -> AudioConfigUI:
 
 
 # ======================================================================
-# Application controller
-# ======================================================================
 
 
 def _main_loop(ui: AudioConfigUI) -> None:
-    """Run the main installer menu in a loop until the user closes it."""
+    """Run the main installer loop."""
 
     while True:
         # Refresh apt cache
@@ -219,38 +213,9 @@ def _main_loop(ui: AudioConfigUI) -> None:
 
 
 # ======================================================================
-# CLI entry points (no GUI)
-# ======================================================================
-
-
-def _handle_cli(args: list[str]) -> int:
-    """Handle CLI-only sub-commands.  Returns exit code or -1 if not CLI."""
-    if not args:
-        return -1
-
-    cmd = args[0]
-    if cmd == "--autoremove" and len(args) >= 2:
-        autoremove_packages_cli(args[1:])
-        return 0
-
-    return -1
-
-
-# ======================================================================
-# Entry point
-# ======================================================================
 
 
 def main() -> None:
-    args = sys.argv[1:]
-
-    # CLI sub-commands run without a toolkit
-    if args:
-        rc = _handle_cli(args)
-        if rc >= 0:
-            sys.exit(rc)
-
-    # GUI path
     ui = _create_ui()
     _main_loop(ui)
     ui.quit()
