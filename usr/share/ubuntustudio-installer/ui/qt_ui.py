@@ -6,7 +6,7 @@ import threading
 from collections.abc import Callable
 
 from PyQt6.QtCore import Qt, QTimer
-from PyQt6.QtGui import QIcon
+from PyQt6.QtGui import QIcon, QTextCursor
 from PyQt6.QtWidgets import (
     QApplication,
     QButtonGroup,
@@ -17,9 +17,11 @@ from PyQt6.QtWidgets import (
     QInputDialog,
     QLabel,
     QMessageBox,
-    QProgressDialog,
+    QProgressBar,
+    QPushButton,
     QRadioButton,
     QScrollArea,
+    QTextEdit,
     QVBoxLayout,
     QWidget,
 )
@@ -27,7 +29,7 @@ from PyQt6.QtWidgets import (
 from .base import AudioConfigUI, ChecklistItem, ComboItem
 from i18n import _
 
-ICON_PATH = "/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg"
+ICON_PATH = "/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg"
 
 
 class QtUI(AudioConfigUI):
@@ -250,20 +252,83 @@ class QtUI(AudioConfigUI):
         self,
         title: str,
         text: str,
-        callback: Callable[[], None],
+        callback: Callable[
+            [Callable[[str], None], Callable[[float], None]], None
+        ],
     ) -> bool:
-        dlg = QProgressDialog(text, None, 0, 0)
+        import queue as _queue
+
+        dlg = QDialog()
         dlg.setWindowTitle(title)
         dlg.setWindowIcon(QIcon(ICON_PATH))
         dlg.setWindowModality(Qt.WindowModality.ApplicationModal)
-        dlg.setCancelButton(None)
-        dlg.setMinimumDuration(0)
+        dlg.setMinimumWidth(500)
 
+        layout = QVBoxLayout(dlg)
+
+        label = QLabel(text)
+        label.setWordWrap(True)
+        layout.addWidget(label)
+
+        bar = QProgressBar()
+        bar.setRange(0, 0)  # indeterminate / pulsating
+        layout.addWidget(bar)
+
+        toggle_btn = QPushButton(_("Show Details") + " \u25bc")
+        toggle_btn.setFlat(True)
+        toggle_btn.setStyleSheet("text-align: left;")
+        layout.addWidget(toggle_btn)
+
+        output_edit = QTextEdit()
+        output_edit.setReadOnly(True)
+        output_edit.setFontFamily("monospace")
+        output_edit.setMinimumHeight(200)
+        output_edit.setVisible(False)
+        layout.addWidget(output_edit)
+
+        def _toggle_details():
+            if output_edit.isVisible():
+                output_edit.setVisible(False)
+                toggle_btn.setText(_("Show Details") + " \u25bc")
+                dlg.adjustSize()
+            else:
+                output_edit.setVisible(True)
+                toggle_btn.setText(_("Hide Details") + " \u25b2")
+
+        toggle_btn.clicked.connect(_toggle_details)
+
+        # Tagged message queue: ("text", str) | ("progress", float)
+        msg_q: _queue.Queue[tuple[str, str | float]] = _queue.Queue()
         success = {"value": False}
+
+        def _on_output(line: str) -> None:
+            msg_q.put(("text", line))
+
+        def _on_progress(fraction: float) -> None:
+            msg_q.put(("progress", fraction))
+
+        def _poll():
+            while True:
+                try:
+                    tag, value = msg_q.get_nowait()
+                except _queue.Empty:
+                    break
+                if tag == "text":
+                    output_edit.moveCursor(QTextCursor.MoveOperation.End)
+                    output_edit.insertPlainText(value)  # type: ignore[arg-type]
+                    output_edit.moveCursor(QTextCursor.MoveOperation.End)
+                elif tag == "progress":
+                    if bar.maximum() == 0:  # was indeterminate
+                        bar.setRange(0, 1000)
+                    bar.setValue(int(value * 1000))  # type: ignore[arg-type]
+
+        poll_timer = QTimer()
+        poll_timer.timeout.connect(_poll)
+        poll_timer.start(100)
 
         def worker():
             try:
-                callback()
+                callback(_on_output, _on_progress)
                 success["value"] = True
             except Exception:
                 success["value"] = False
@@ -272,4 +337,6 @@ class QtUI(AudioConfigUI):
 
         threading.Thread(target=worker, daemon=True).start()
         dlg.exec()
+        poll_timer.stop()
+        _poll()  # final drain
         return success["value"]

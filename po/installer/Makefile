@@ -1,4 +1,4 @@
-# Makefile for ubuntustudio-installer-py translations
+# Makefile for ubuntustudio-installer translations
 #
 # Usage:
 #   make          - compile all .po files to .mo
@@ -6,8 +6,8 @@
 #   make install  - install .mo files to DESTDIR/usr/share/locale
 #   make clean    - remove compiled .mo files
 #
-DOMAIN   = ubuntustudio-installer-py
-SRCDIR   = ../../usr/share/ubuntustudio-installer-py
+DOMAIN   = ubuntustudio-installer
+SRCDIR   = ../../usr/share/ubuntustudio-installer
 POTFILE  = $(DOMAIN).pot
 DESTDIR ?=
 PREFIX  ?= /usr/share/locale

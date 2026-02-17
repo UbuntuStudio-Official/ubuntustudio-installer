@@ -1,9 +1,4 @@
-"""Abstract UI interface for Ubuntu Studio Audio Configuration.
-
-Both the GTK and Qt implementations inherit from :class:`AudioConfigUI`
-and provide concrete versions of every dialog method.  The application
-controller (:mod:`main`) only ever talks to this interface.
-"""
+"""Abstract UI interface for Ubuntu Studio Installer."""
 
 from __future__ import annotations
 
@@ -32,7 +27,6 @@ class ComboItem:
 
 
 class AudioConfigUI(ABC):
-    """Toolkit-agnostic interface for every dialog the app needs."""
 
     # ------------------------------------------------------------------
     # Simple message dialogs
@@ -134,9 +128,21 @@ class AudioConfigUI(ABC):
         self,
         title: str,
         text: str,
-        callback: Callable[[], None],
+        callback: Callable[
+            [Callable[[str], None], Callable[[float], None]], None
+        ],
     ) -> bool:
-        """Run *callback* while showing an indeterminate progress dialog.
+        """Run *callback* while showing a progress dialog with an
+        expandable output log.
+
+        *callback* receives two arguments:
+
+        1. **on_output(line)** — call with each line of text to display
+           in the collapsible terminal-style text view.
+        2. **on_progress(fraction)** — call with a float 0.0–1.0 to
+           switch the bar from indeterminate pulsing to a real
+           percentage.  If never called, the bar stays indeterminate.
+
         Return True if it completed successfully."""
 
     # ------------------------------------------------------------------

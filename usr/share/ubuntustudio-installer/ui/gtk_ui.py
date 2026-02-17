@@ -14,7 +14,7 @@ from gi.repository import Adw, GLib, Gtk  # noqa: E402
 from .base import AudioConfigUI, ChecklistItem, ComboItem  # noqa: E402
 from i18n import _  # noqa: E402
 
-ICON_PATH = "/usr/share/icons/hicolor/scalable/apps/ubuntustudio-audio-config.svg"
+ICON_PATH = "/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg"
 
 
 class _DialogHelper:
@@ -368,8 +368,12 @@ class GtkUI(AudioConfigUI):
         self,
         title: str,
         text: str,
-        callback: Callable[[], None],
+        callback: Callable[
+            [Callable[[str], None], Callable[[float], None]], None
+        ],
     ) -> bool:
+        import queue as _queue
+
         dlg = Adw.MessageDialog(
             heading=title,
             body=text,
@@ -378,16 +382,80 @@ class GtkUI(AudioConfigUI):
         )
         dlg.set_body_use_markup(True)
 
-        spinner = Gtk.Spinner(spinning=True)
-        spinner.set_size_request(48, 48)
-        dlg.set_extra_child(spinner)
+        # --- extra child: progress bar + expandable terminal view ---
+        outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        outer.set_margin_start(12)
+        outer.set_margin_end(12)
 
+        progress = Gtk.ProgressBar()
+        progress.set_show_text(False)
+        outer.append(progress)
+
+        expander = Gtk.Expander(label=_("Show Details"))
+
+        text_view = Gtk.TextView()
+        text_view.set_editable(False)
+        text_view.set_cursor_visible(False)
+        text_view.set_monospace(True)
+        text_view.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
+
+        scroll = Gtk.ScrolledWindow()
+        scroll.set_min_content_width(500)
+        scroll.set_min_content_height(200)
+        scroll.set_child(text_view)
+
+        expander.set_child(scroll)
+        outer.append(expander)
+
+        dlg.set_extra_child(outer)
+
+        # Tagged message queue: ("text", str) | ("progress", float)
+        msg_q: _queue.Queue[tuple[str, str | float]] = _queue.Queue()
+        buf = text_view.get_buffer()
         success = {"value": False}
+        pulsing = [True]
         loop = GLib.MainLoop()
+
+        def _on_output(line: str) -> None:
+            """Called from worker thread."""
+            msg_q.put(("text", line))
+
+        def _on_progress(fraction: float) -> None:
+            """Called from worker thread."""
+            msg_q.put(("progress", fraction))
+
+        def _poll() -> bool:
+            """Drain the queue, update text and progress bar."""
+            text_changed = False
+            while True:
+                try:
+                    tag, value = msg_q.get_nowait()
+                except _queue.Empty:
+                    break
+                if tag == "text":
+                    end_iter = buf.get_end_iter()
+                    buf.insert(end_iter, value)  # type: ignore[arg-type]
+                    text_changed = True
+                elif tag == "progress":
+                    if pulsing[0]:
+                        GLib.source_remove(pulse_id[0])
+                        pulsing[0] = False
+                    progress.set_fraction(value)  # type: ignore[arg-type]
+            if text_changed:
+                end_iter = buf.get_end_iter()
+                text_view.scroll_to_iter(end_iter, 0, False, 0, 0)
+            return True  # keep timer alive
+
+        def _pulse() -> bool:
+            progress.pulse()
+            return True
+
+        poll_id = GLib.timeout_add(100, _poll)
+        pulse_id = [GLib.timeout_add(100, _pulse)]
 
         def worker():
             try:
-                callback()
+                callback(_on_output, _on_progress)
                 success["value"] = True
             except Exception:
                 success["value"] = False
@@ -395,6 +463,10 @@ class GtkUI(AudioConfigUI):
                 GLib.idle_add(_finish)
 
         def _finish():
+            GLib.source_remove(poll_id)
+            if pulsing[0]:
+                GLib.source_remove(pulse_id[0])
+            _poll()  # final drain
             dlg.close()
             loop.quit()
             return False

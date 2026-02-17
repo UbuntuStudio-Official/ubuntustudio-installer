@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Ubuntu Studio Installer — main entry point.
-
-This replaces the original Zenity-based bash script with a Python
-application that uses GTK 4 (libadwaita) or Qt 6 (PyQt6) depending
-on the running desktop environment.
-"""
+"""Ubuntu Studio Installer — main entry point."""
 
 from __future__ import annotations
 
@@ -91,7 +86,7 @@ def _main_loop(ui: AudioConfigUI) -> None:
         ui.show_progress(
             APP_TITLE,
             _("Updating package cache…"),
-            lambda: update_apt_cache(),
+            lambda out, _prog: update_apt_cache(on_output=out),
         )
 
         # Build the package table (with a progress indication)
@@ -103,7 +98,7 @@ def _main_loop(ui: AudioConfigUI) -> None:
         ui.show_progress(
             APP_TITLE,
             _("Building Package Table…"),
-            _build,
+            lambda _out, _prog: _build(),
         )
         pkg_table = table[0]
         if pkg_table is None:
@@ -158,8 +153,10 @@ def _main_loop(ui: AudioConfigUI) -> None:
             ):
                 install_result = [False]
 
-                def _do_install():
-                    install_result[0] = install_packages(to_install)
+                def _do_install(on_output, on_progress):
+                    install_result[0] = install_packages(
+                        to_install, on_output=on_output, on_progress=on_progress,
+                    )
 
                 ui.show_progress(
                     APP_TITLE,
@@ -215,7 +212,9 @@ def _main_loop(ui: AudioConfigUI) -> None:
                 ui.show_progress(
                     APP_TITLE,
                     _("Removing packages…"),
-                    lambda: autoremove_packages(to_remove),
+                    lambda out, prog: autoremove_packages(
+                        to_remove, on_output=out, on_progress=prog,
+                    ),
                 )
 
 

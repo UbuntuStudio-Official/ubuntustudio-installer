@@ -1,16 +1,25 @@
-"""Backend logic for Ubuntu Studio Installer.
-
-Handles apt-cache queries, dpkg status checks, package installation
-via ``pkexec apt-get``, and package removal via the recursive
-autoremove flow.
-"""
+"""Backend logic for Ubuntu Studio Installer."""
 
 from __future__ import annotations
 
+import re
 import subprocess
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from i18n import _
+
+# Type alias for the output callback used by long-running commands.
+OutputCallback = Callable[[str], None] | None
+
+# Type alias for the progress callback (fraction 0.0 – 1.0).
+ProgressCallback = Callable[[float], None] | None
+
+# Regex that matches the apt summary line, e.g.
+# "0 upgraded, 5 newly installed, 0 to remove and 0 not upgraded."
+_APT_SUMMARY_RE = re.compile(
+    r"(\d+)\s+upgraded,\s*(\d+)\s+newly installed,\s*(\d+)\s+to remove"
+)
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -108,19 +117,37 @@ def apt_cache_depends(package: str) -> list[str]:
         return []
 
 
-def update_apt_cache() -> bool:
+def _run_streaming(
+    cmd: list[str],
+    on_output: OutputCallback = None,
+) -> bool:
+    """Run *cmd* and stream its combined stdout/stderr to *on_output*.
+
+    Returns True when the process exits with code 0.
+    """
+    try:
+        proc = subprocess.Popen(
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+        )
+        assert proc.stdout is not None
+        for line in proc.stdout:
+            if on_output is not None:
+                on_output(line)
+        proc.wait()
+        return proc.returncode == 0
+    except FileNotFoundError:
+        return False
+
+
+def update_apt_cache(on_output: OutputCallback = None) -> bool:
     """Refresh the package cache via ``pkexec apt-get update``.
 
     Returns True on success.
     """
-    try:
-        result = subprocess.run(
-            ["pkexec", "apt-get", "update"],
-            capture_output=True,
-        )
-        return result.returncode == 0
-    except FileNotFoundError:
-        return False
+    return _run_streaming(["pkexec", "apt-get", "update"], on_output)
 
 
 def build_package_table() -> list[PackageInfo]:
@@ -134,17 +161,39 @@ def build_package_table() -> list[PackageInfo]:
     return table
 
 
-def install_packages(packages: list[str]) -> bool:
-    """Install *packages* via ``pkexec apt-get install``.  Returns True on success."""
+def install_packages(
+    packages: list[str],
+    on_output: OutputCallback = None,
+    on_progress: ProgressCallback = None,
+) -> bool:
+    """Install *packages* via ``pkexec apt-get install``.
+
+    If *on_progress* is given, apt output is parsed to report real
+    fractional progress (0.0 – 1.0) based on ``Setting up`` lines.
+    Returns True on success.
+    """
     if not packages:
         return True
-    try:
-        result = subprocess.run(
-            ["pkexec", "apt-get", "install", "-y"] + packages,
-        )
-        return result.returncode == 0
-    except FileNotFoundError:
-        return False
+    cmd = ["pkexec", "apt-get", "install", "-y"] + packages
+
+    if on_progress is None:
+        return _run_streaming(cmd, on_output)
+
+    total = 0
+    done = 0
+
+    def _track(line: str) -> None:
+        nonlocal total, done
+        if on_output is not None:
+            on_output(line)
+        m = _APT_SUMMARY_RE.search(line)
+        if m:
+            total = int(m.group(1)) + int(m.group(2))  # upgraded + newly installed
+        if total > 0 and line.startswith("Setting up "):
+            done += 1
+            on_progress(min(done / total, 1.0))
+
+    return _run_streaming(cmd, _track)
 
 
 def run_installer_fix() -> bool:
@@ -156,22 +205,41 @@ def run_installer_fix() -> bool:
         return False
 
 
-def autoremove_packages(packages: list[str]) -> bool:
+def autoremove_packages(
+    packages: list[str],
+    on_output: OutputCallback = None,
+    on_progress: ProgressCallback = None,
+) -> bool:
     """Auto-mark dependencies and autoremove *packages* via ``pkexec``.
 
-    This mirrors the original bash script's recursive call to itself
-    with package names as arguments.
+    If *on_progress* is given, apt output is parsed to report real
+    fractional progress based on ``Removing`` lines.
     """
     if not packages:
         return True
-    try:
-        result = subprocess.run(
-            ["pkexec", "/usr/bin/ubuntustudio-installer-py", "--autoremove"]
-            + packages,
-        )
-        return result.returncode == 0
-    except FileNotFoundError:
-        return False
+    cmd = (
+        ["pkexec", "/usr/bin/ubuntustudio-installer", "--autoremove"]
+        + packages
+    )
+
+    if on_progress is None:
+        return _run_streaming(cmd, on_output)
+
+    total = 0
+    done = 0
+
+    def _track(line: str) -> None:
+        nonlocal total, done
+        if on_output is not None:
+            on_output(line)
+        m = _APT_SUMMARY_RE.search(line)
+        if m:
+            total = int(m.group(3))  # "to remove"
+        if total > 0 and line.startswith("Removing "):
+            done += 1
+            on_progress(min(done / total, 1.0))
+
+    return _run_streaming(cmd, _track)
 
 
 def autoremove_packages_cli(packages: list[str]) -> None:
