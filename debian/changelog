@@ -1,4 +1,4 @@
-ubuntustudio-installer (2.0.0~ppa18) resolute; urgency=medium
+ubuntustudio-installer (2.0.0) resolute; urgency=medium
 
   * Python rewrite, including language translations
 
