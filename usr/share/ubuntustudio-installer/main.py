@@ -124,7 +124,7 @@ def _main_loop(ui: AudioConfigUI) -> None:
             items,
             ok_label=_("Modify Installed Package Selection"),
             cancel_label=_("Close"),
-            width=800,
+            width=950,
             height=600,
         )
 

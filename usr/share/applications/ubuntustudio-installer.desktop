@@ -69,6 +69,7 @@ Exec=ubuntustudio-installer
 Terminal=false
 Type=Application
 StartupNotify=true
+StartupWMClass=org.ubuntustudio.Installer
 Icon=ubuntustudio-installer
 Categories=System;
 Keywords=Install;Apps;

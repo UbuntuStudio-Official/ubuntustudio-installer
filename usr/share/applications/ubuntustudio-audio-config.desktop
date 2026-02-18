@@ -69,6 +69,7 @@ Exec=ubuntustudio-audio-config
 Terminal=false
 Type=Application
 StartupNotify=true
+StartupWMClass=org.ubuntustudio.AudioConfig
 Icon=ubuntustudio-audio-config
 Categories=System;
 Keywords=Audio;Config;Apps;

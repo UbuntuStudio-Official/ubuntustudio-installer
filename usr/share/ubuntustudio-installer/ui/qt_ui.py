@@ -1,4 +1,4 @@
-"""Qt 6 (PyQt6) implementation of the Audio Config UI."""
+"""Qt 6 (PyQt6) implementation of the Ubuntu Studio Installer UI."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import threading
 from collections.abc import Callable
 
 from PyQt6.QtCore import Qt, QTimer
-from PyQt6.QtGui import QIcon, QTextCursor
+from PyQt6.QtGui import QFontMetrics, QIcon, QTextCursor
 from PyQt6.QtWidgets import (
     QApplication,
     QButtonGroup,
@@ -14,6 +14,7 @@ from PyQt6.QtWidgets import (
     QComboBox,
     QDialog,
     QDialogButtonBox,
+    QHBoxLayout,
     QInputDialog,
     QLabel,
     QMessageBox,
@@ -31,6 +32,71 @@ from i18n import _
 
 ICON_PATH = "/usr/share/icons/hicolor/scalable/apps/ubuntustudio-installer.svg"
 
+_MAX_DLG_WIDTH = 950
+
+
+def _item_text(label: str, description: str) -> str:
+    """Format a checklist / radio-list item, omitting the dash when
+    *description* is empty."""
+    if description:
+        return f"{label}  \u2014  {description}"
+    return label
+
+
+def _msgbox(icon: QMessageBox.Icon, title: str, text: str) -> QMessageBox:
+    """Create a QMessageBox with window icon and word-wrapped text."""
+    box = QMessageBox(icon, title, text)
+    box.setWindowIcon(QIcon(ICON_PATH))
+    for lbl in box.findChildren(QLabel):
+        lbl.setWordWrap(True)
+        lbl.setMaximumWidth(_MAX_DLG_WIDTH - 80)
+    return box
+
+
+def _wrapping_row(button: QCheckBox | QRadioButton, text: str) -> QWidget:
+    """Pair *button* (with no text) and a word-wrapping QLabel in a row.
+
+    Clicking the label toggles the button so the whole row is clickable."""
+    label = QLabel(text)
+    label.setWordWrap(True)
+    label.mousePressEvent = lambda _ev: button.toggle()
+    row = QWidget()
+    h = QHBoxLayout(row)
+    h.setContentsMargins(0, 0, 0, 0)
+    h.addWidget(button)
+    h.addWidget(label, 1)
+    return row
+
+
+def _auto_size(dlg: QDialog, width: int = 0, height: int = 0) -> None:
+    """Size *dlg* to fit its content."""
+    if width > 0:
+        screen = QApplication.primaryScreen()
+        max_h = int(screen.availableGeometry().height() * 0.8) if screen else 800
+        dlg.resize(width, 0)
+        dlg.adjustSize()
+        h = height if height > 0 else min(dlg.sizeHint().height(), max_h)
+        dlg.resize(width, h)
+        return
+
+    dlg.adjustSize()
+    hint = dlg.sizeHint()
+    w = min(hint.width(), _MAX_DLG_WIDTH)
+    screen = QApplication.primaryScreen()
+    max_h = int(screen.availableGeometry().height() * 0.8) if screen else 800
+    h = min(hint.height(), max_h)
+    dlg.resize(w, h)
+
+
+def _items_width(items: list[ChecklistItem]) -> int:
+    """Return the pixel width for the widest item text."""
+    fm = QFontMetrics(QApplication.font())
+    widest = max(
+        fm.horizontalAdvance(_item_text(it.label, it.description))
+        for it in items
+    )
+    return min(widest + 60, _MAX_DLG_WIDTH)
+
 
 class QtUI(AudioConfigUI):
     """Concrete UI using PyQt6."""
@@ -45,7 +111,7 @@ class QtUI(AudioConfigUI):
     def init(self) -> None:
         if QApplication.instance() is None:
             self._app = QApplication([])
-            self._app.setApplicationName(_("Ubuntu Studio Audio Configuration"))
+            self._app.setApplicationName(_("Ubuntu Studio Installer"))
             self._app.setWindowIcon(QIcon(ICON_PATH))
         else:
             self._app = QApplication.instance()
@@ -58,13 +124,13 @@ class QtUI(AudioConfigUI):
     # ------------------------------------------------------------------
 
     def show_info(self, title: str, text: str) -> None:
-        QMessageBox.information(None, title, text)
+        _msgbox(QMessageBox.Icon.Information, title, text).exec()
 
     def show_error(self, title: str, text: str) -> None:
-        QMessageBox.critical(None, title, text)
+        _msgbox(QMessageBox.Icon.Critical, title, text).exec()
 
     def show_warning(self, title: str, text: str) -> None:
-        QMessageBox.warning(None, title, text)
+        _msgbox(QMessageBox.Icon.Warning, title, text).exec()
 
     def show_question(
         self,
@@ -73,8 +139,7 @@ class QtUI(AudioConfigUI):
         ok_label: str = "Yes",
         cancel_label: str = "No",
     ) -> bool:
-        box = QMessageBox(QMessageBox.Icon.Question, title, text)
-        box.setWindowIcon(QIcon(ICON_PATH))
+        box = _msgbox(QMessageBox.Icon.Question, title, text)
         btn_ok = box.addButton(ok_label, QMessageBox.ButtonRole.AcceptRole)
         box.addButton(cancel_label, QMessageBox.ButtonRole.RejectRole)
         box.exec()
@@ -136,6 +201,8 @@ class QtUI(AudioConfigUI):
         buttons.rejected.connect(dlg.reject)
         layout.addWidget(buttons)
 
+        _auto_size(dlg)
+
         if dlg.exec() == QDialog.DialogCode.Accepted:
             return [cb.currentText() for cb in combo_widgets]
         return None
@@ -151,13 +218,12 @@ class QtUI(AudioConfigUI):
         items: list[ChecklistItem],
         ok_label: str = "OK",
         cancel_label: str = "Cancel",
-        width: int = 850,
+        width: int = 950,
         height: int = 350,
     ) -> list[str] | None:
         dlg = QDialog()
         dlg.setWindowTitle(title)
         dlg.setWindowIcon(QIcon(ICON_PATH))
-        dlg.resize(width, height)
 
         layout = QVBoxLayout(dlg)
         info = QLabel(text)
@@ -171,20 +237,22 @@ class QtUI(AudioConfigUI):
 
         checks: list[tuple[str, QCheckBox]] = []
         for item in items:
-            cb = QCheckBox(f"{item.label}  —  {item.description}")
+            cb = QCheckBox()
             cb.setChecked(item.checked)
-            vbox.addWidget(cb)
+            vbox.addWidget(_wrapping_row(cb, _item_text(item.label, item.description)))
             checks.append((item.key, cb))
 
         scroll.setWidget(container)
         layout.addWidget(scroll)
 
         buttons = QDialogButtonBox()
-        btn_ok = buttons.addButton(ok_label, QDialogButtonBox.ButtonRole.AcceptRole)
+        buttons.addButton(ok_label, QDialogButtonBox.ButtonRole.AcceptRole)
         buttons.addButton(cancel_label, QDialogButtonBox.ButtonRole.RejectRole)
         buttons.accepted.connect(dlg.accept)
         buttons.rejected.connect(dlg.reject)
         layout.addWidget(buttons)
+
+        _auto_size(dlg, _items_width(items), height)
 
         if dlg.exec() == QDialog.DialogCode.Accepted:
             return [key for key, cb in checks if cb.isChecked()]
@@ -201,13 +269,12 @@ class QtUI(AudioConfigUI):
         items: list[ChecklistItem],
         ok_label: str = "OK",
         cancel_label: str = "Cancel",
-        width: int = 850,
+        width: int = 950,
         height: int = 350,
     ) -> str | None:
         dlg = QDialog()
         dlg.setWindowTitle(title)
         dlg.setWindowIcon(QIcon(ICON_PATH))
-        dlg.resize(width, height)
 
         layout = QVBoxLayout(dlg)
         info = QLabel(text)
@@ -222,10 +289,10 @@ class QtUI(AudioConfigUI):
         group = QButtonGroup(dlg)
         radios: list[tuple[str, QRadioButton]] = []
         for item in items:
-            rb = QRadioButton(f"{item.label}  —  {item.description}")
+            rb = QRadioButton()
             rb.setChecked(item.checked)
             group.addButton(rb)
-            vbox.addWidget(rb)
+            vbox.addWidget(_wrapping_row(rb, _item_text(item.label, item.description)))
             radios.append((item.key, rb))
 
         scroll.setWidget(container)
@@ -237,6 +304,8 @@ class QtUI(AudioConfigUI):
         buttons.accepted.connect(dlg.accept)
         buttons.rejected.connect(dlg.reject)
         layout.addWidget(buttons)
+
+        _auto_size(dlg, _items_width(items), height)
 
         if dlg.exec() == QDialog.DialogCode.Accepted:
             for key, rb in radios:

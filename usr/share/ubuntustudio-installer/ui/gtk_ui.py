@@ -48,7 +48,8 @@ class GtkUI(AudioConfigUI):
     # ------------------------------------------------------------------
 
     def init(self) -> None:
-        pass  # no global init needed; dialogs are standalone
+        self._app = Adw.Application(application_id="org.ubuntustudio.Installer")
+        self._app.register()
 
     def quit(self) -> None:
         pass
@@ -84,8 +85,7 @@ class GtkUI(AudioConfigUI):
                 dlg.add_response(str(resp_id), label)
         return dlg
 
-    @staticmethod
-    def _run_adw_dialog(dlg: Adw.MessageDialog) -> str:
+    def _run_adw_dialog(self, dlg: Adw.MessageDialog) -> str:
         """Run an Adw.MessageDialog and return the response id string."""
         loop = GLib.MainLoop()
         result = {"response": "cancel"}
@@ -95,6 +95,8 @@ class GtkUI(AudioConfigUI):
             loop.quit()
 
         dlg.connect("response", on_response)
+        if self._app:
+            dlg.set_application(self._app)
         dlg.present()
         loop.run()
         return result["response"]
@@ -158,6 +160,8 @@ class GtkUI(AudioConfigUI):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         box.set_margin_start(12)
         box.set_margin_end(12)
+        box.set_margin_top(12)
+        box.set_margin_bottom(12)
 
         label = Gtk.Label(label=text, wrap=True, use_markup=True)
         label.set_xalign(0)
@@ -200,6 +204,8 @@ class GtkUI(AudioConfigUI):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         box.set_margin_start(12)
         box.set_margin_end(12)
+        box.set_margin_top(12)
+        box.set_margin_bottom(12)
 
         label = Gtk.Label(label=text, wrap=True, use_markup=True)
         label.set_xalign(0)
@@ -250,7 +256,7 @@ class GtkUI(AudioConfigUI):
         items: list[ChecklistItem],
         ok_label: str = "OK",
         cancel_label: str = "Cancel",
-        width: int = 850,
+        width: int = 950,
         height: int = 350,
     ) -> list[str] | None:
         dlg = Adw.MessageDialog(
@@ -259,10 +265,14 @@ class GtkUI(AudioConfigUI):
             modal=True,
         )
         dlg.set_body_use_markup(True)
+        if width > 0:
+            dlg.set_default_size(width, max(height, 400))
 
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         box.set_margin_start(12)
         box.set_margin_end(12)
+        box.set_margin_top(12)
+        box.set_margin_bottom(12)
 
         info_label = Gtk.Label(label=text, wrap=True, use_markup=True)
         info_label.set_xalign(0)
@@ -281,7 +291,7 @@ class GtkUI(AudioConfigUI):
             checks.append((item.key, cb))
 
         scroll = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
-        scroll.set_min_content_width(max(width - 80, 400))
+        scroll.set_min_content_width(max(width - 80, 850))
         scroll.set_min_content_height(max(height - 120, 200))
         scroll.set_child(box)
 
@@ -307,7 +317,7 @@ class GtkUI(AudioConfigUI):
         items: list[ChecklistItem],
         ok_label: str = "OK",
         cancel_label: str = "Cancel",
-        width: int = 850,
+        width: int = 950,
         height: int = 350,
     ) -> str | None:
         dlg = Adw.MessageDialog(
@@ -316,10 +326,14 @@ class GtkUI(AudioConfigUI):
             modal=True,
         )
         dlg.set_body_use_markup(True)
+        if width > 0:
+            dlg.set_default_size(width, max(height, 400))
 
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         box.set_margin_start(12)
         box.set_margin_end(12)
+        box.set_margin_top(12)
+        box.set_margin_bottom(12)
 
         info_label = Gtk.Label(label=text, wrap=True, use_markup=True)
         info_label.set_xalign(0)
@@ -343,7 +357,7 @@ class GtkUI(AudioConfigUI):
             radios.append((item.key, rb))
 
         scroll = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
-        scroll.set_min_content_width(max(width - 80, 400))
+        scroll.set_min_content_width(max(width - 80, 850))
         scroll.set_min_content_height(max(height - 120, 200))
         scroll.set_child(box)
 
@@ -382,10 +396,11 @@ class GtkUI(AudioConfigUI):
         )
         dlg.set_body_use_markup(True)
 
-        # --- extra child: progress bar + expandable terminal view ---
         outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         outer.set_margin_start(12)
         outer.set_margin_end(12)
+        outer.set_margin_top(12)
+        outer.set_margin_bottom(12)
 
         progress = Gtk.ProgressBar()
         progress.set_show_text(False)
@@ -472,6 +487,8 @@ class GtkUI(AudioConfigUI):
             return False
 
         threading.Thread(target=worker, daemon=True).start()
+        if self._app:
+            dlg.set_application(self._app)
         dlg.present()
         loop.run()
         return success["value"]
