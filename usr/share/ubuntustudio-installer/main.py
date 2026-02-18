@@ -28,10 +28,18 @@ from i18n import _  # noqa: E402
 
 
 def _detect_toolkit() -> str:
-    """Return 'qt' or 'gtk' based on the running desktop."""
+    """Return 'qt' or 'gtk' based on the running desktop.
+
+    Qt desktops:  KDE Plasma (Kubuntu, Ubuntu Studio), LXQt (Lubuntu)
+    GTK desktops: GNOME (Ubuntu), Xfce (Xubuntu), MATE (Ubuntu MATE),
+                  Budgie (Ubuntu Budgie), Cinnamon (Ubuntu Cinnamon),
+                  Unity (Ubuntu Unity)
+    """
     desktop = os.environ.get("XDG_CURRENT_DESKTOP", "").lower()
     session = os.environ.get("DESKTOP_SESSION", "").lower()
-    if "kde" in desktop or "plasma" in desktop or "plasma" in session:
+    if any(tok in desktop for tok in ("kde", "plasma", "lxqt")):
+        return "qt"
+    if "plasma" in session or "lxqt" in session:
         return "qt"
     return "gtk"
 
