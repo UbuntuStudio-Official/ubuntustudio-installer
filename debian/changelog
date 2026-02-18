@@ -1,3 +1,9 @@
+ubuntustudio-installer (2.0.2) resolute; urgency=medium
+
+  * Add StartupWMClass to desktop entries and improve UI dialog handling
+
+ -- Erich Eickmeyer <eeickmeyer@ubuntu.com>  Wed, 18 Feb 2026 12:27:42 -0800
+
 ubuntustudio-installer (2.0.1) resolute; urgency=medium
 
   * Fix Desktop Environment detection - determines frontend toolkit
