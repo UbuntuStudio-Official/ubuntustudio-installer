@@ -276,7 +276,7 @@ class QtUI(AudioConfigUI):
 
         toggle_btn = QPushButton(_("Show Details") + " \u25bc")
         toggle_btn.setFlat(True)
-        toggle_btn.setStyleSheet("text-align: left;")
+        toggle_btn.setStyleSheet("text-align: left; border: none; outline: none;")
         layout.addWidget(toggle_btn)
 
         output_edit = QTextEdit()

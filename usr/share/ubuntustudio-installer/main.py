@@ -112,9 +112,7 @@ def _main_loop(ui: AudioConfigUI) -> None:
 
         selected = ui.show_checklist(
             APP_TITLE,
-            _("Select or deselect package(s) to modify installation status.\n"
-              "NOTE: Installing ubuntustudio-pulseaudio-config will remove the\n"
-              "pipewire configuration and vice-versa."),
+            _("Select or deselect package(s) to modify installation status."),
             items,
             ok_label=_("Modify Installed Package Selection"),
             cancel_label=_("Close"),

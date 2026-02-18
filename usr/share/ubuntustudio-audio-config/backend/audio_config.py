@@ -253,10 +253,6 @@ def is_pipewire_config() -> bool:
     return dpkg_installed("ubuntustudio-pipewire-config")
 
 
-def is_pulseaudio_config() -> bool:
-    return dpkg_installed("ubuntustudio-pulseaudio-config")
-
-
 def pipewire_jack_enabled() -> bool:
     return Path("/etc/ld.so.conf.d/pipewire-jack.conf").exists()
 

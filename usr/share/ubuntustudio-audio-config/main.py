@@ -42,7 +42,6 @@ from backend.audio_config import (  # noqa: E402
     install_pipewire_config,
     is_live_session,
     is_pipewire_config,
-    is_pulseaudio_config,
     pipewire_jack_enabled,
     read_boot_params,
     read_jack_config,
@@ -401,9 +400,8 @@ def _main_loop(ui: AudioConfigUI) -> None:
     while True:
         # Detect current state
         pw_config = is_pipewire_config()
-        pa_config = is_pulseaudio_config()
 
-        if not pw_config and not pa_config:
+        if not pw_config:
             ui.show_warning(
                 APP_TITLE,
                 _("A default Ubuntu Studio audio configuration package could "
@@ -460,17 +458,7 @@ def _main_loop(ui: AudioConfigUI) -> None:
             return  # user closed
 
         if choice == "configure":
-            if pa_config:
-                if ui.show_question(
-                    APP_TITLE,
-                    _("For your current audio configuration (JACK/PulseAudio), "
-                      "please use Studio Controls.\n"
-                      "Would you like to launch Studio Controls now?"),
-                ):
-                    subprocess.Popen(["studio-controls"])
-                    return
-            elif pw_config:
-                _configure_audio(ui)
+            _configure_audio(ui)
 
         elif choice == "boot":
             _change_boot_params(ui)
