@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ubuntustudio-installer 1.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-17 07:18-0800\n"
+"Report-Msgid-Bugs-To: noreply@example.com\n"
+"POT-Creation-Date: 2026-02-17 14:45-0800\n"
 "PO-Revision-Date: 2026-02-15 15:00-0800\n"
 "Last-Translator: Ubuntu Studio Team <ubuntu-studio-devel@lists.ubuntu.com>\n"
 "Language-Team: Japanese <debian-japanese@lists.debian.org>\n"
@@ -16,7 +16,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: usr/share/ubuntustudio-installer/main.py:74
+#: usr/share/ubuntustudio-installer/backend.py:23
+msgid "Ubuntu Studio Installer"
+msgstr "Ubuntu Studio インストーラー"
+
+#: usr/share/ubuntustudio-installer/main.py:65
 msgid ""
 "ERROR: Neither GTK 4 (python3-gi + gir1.2-adw-1) nor PyQt6 (python3-pyqt6) "
 "is available."
@@ -24,37 +28,31 @@ msgstr ""
 "エラー: GTK 4 (python3-gi + gir1.2-adw-1) も PyQt6 (python3-pyqt6) も利用でき"
 "ません。"
 
-#: usr/share/ubuntustudio-installer/main.py:93
+#: usr/share/ubuntustudio-installer/main.py:82
 msgid "Updating package cache…"
 msgstr "パッケージキャッシュを更新中…"
 
-#: usr/share/ubuntustudio-installer/main.py:105
+#: usr/share/ubuntustudio-installer/main.py:94
 msgid "Building Package Table…"
 msgstr "パッケージテーブルを構築中…"
 
-#: usr/share/ubuntustudio-installer/main.py:110
+#: usr/share/ubuntustudio-installer/main.py:99
 msgid "Failed to build the package table."
 msgstr "パッケージテーブルの構築に失敗しました。"
 
-#: usr/share/ubuntustudio-installer/main.py:126
-msgid ""
-"Select or deselect package(s) to modify installation status.\n"
-"NOTE: Installing ubuntustudio-pulseaudio-config will remove the\n"
-"pipewire configuration and vice-versa."
-msgstr ""
-"インストール状態を変更するパッケージを選択または選択解除してください。\n"
-"注意: ubuntustudio-pulseaudio-config をインストールすると\n"
-"pipewire の設定が削除されます（逆も同様です）。"
+#: usr/share/ubuntustudio-installer/main.py:115
+msgid "Select or deselect package(s) to modify installation status."
+msgstr "パッケージを選択または選択解除して、インストール状態を変更します。"
 
-#: usr/share/ubuntustudio-installer/main.py:130
+#: usr/share/ubuntustudio-installer/main.py:119
 msgid "Modify Installed Package Selection"
 msgstr "インストール済みパッケージの選択を変更"
 
-#: usr/share/ubuntustudio-installer/main.py:131
+#: usr/share/ubuntustudio-installer/main.py:120
 msgid "Close"
 msgstr "閉じる"
 
-#: usr/share/ubuntustudio-installer/main.py:147
+#: usr/share/ubuntustudio-installer/main.py:136
 #, python-brace-format
 msgid ""
 "The following packages will be installed by this action:\n"
@@ -71,32 +69,32 @@ msgstr ""
 "パスワードを複数回求められることがあります。\n"
 "続行しますか？"
 
-#: usr/share/ubuntustudio-installer/main.py:156
-#: usr/share/ubuntustudio-installer/main.py:212
+#: usr/share/ubuntustudio-installer/main.py:145
+#: usr/share/ubuntustudio-installer/main.py:203
 msgid "Continue"
 msgstr "続行"
 
-#: usr/share/ubuntustudio-installer/main.py:157
-#: usr/share/ubuntustudio-installer/main.py:213
+#: usr/share/ubuntustudio-installer/main.py:146
+#: usr/share/ubuntustudio-installer/main.py:204
 msgid "Skip/Go Back"
 msgstr "スキップ/戻る"
 
-#: usr/share/ubuntustudio-installer/main.py:166
+#: usr/share/ubuntustudio-installer/main.py:157
 msgid "Installing packages…"
 msgstr "パッケージをインストール中…"
 
-#: usr/share/ubuntustudio-installer/main.py:173
+#: usr/share/ubuntustudio-installer/main.py:164
 msgid "Package installation failed."
 msgstr "パッケージのインストールに失敗しました。"
 
-#: usr/share/ubuntustudio-installer/main.py:181
+#: usr/share/ubuntustudio-installer/main.py:172
 msgid ""
 "Please log out and log in for proper audio configuration to take effect."
 msgstr ""
 "オーディオ設定を正しく反映するために、ログアウトしてから再度ログインしてくだ"
 "さい。"
 
-#: usr/share/ubuntustudio-installer/main.py:199
+#: usr/share/ubuntustudio-installer/main.py:190
 #, python-brace-format
 msgid ""
 "The following packages may be removed by this action:\n"
@@ -117,19 +115,24 @@ msgstr ""
 "のパッケージに必要とされるためアンインストールされない場合があり、このリスト"
 "の一部は該当しないことがあります。"
 
-#: usr/share/ubuntustudio-installer/main.py:217
+#: usr/share/ubuntustudio-installer/main.py:208
 msgid "Removing packages…"
 msgstr "パッケージを削除中…"
 
-#: usr/share/ubuntustudio-installer/backend.py:19
-msgid "Ubuntu Studio Installer"
-msgstr "Ubuntu Studio インストーラー"
+#: usr/share/ubuntustudio-installer/ui/gtk_ui.py:80
+msgid "OK"
+msgstr "OK"
 
-#: usr/share/ubuntustudio-installer/ui/gtk_ui.py
-#: usr/share/ubuntustudio-installer/ui/qt_ui.py
+#: usr/share/ubuntustudio-installer/ui/gtk_ui.py:394
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:277
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:292
 msgid "Show Details"
 msgstr "詳細を表示"
 
-#: usr/share/ubuntustudio-installer/ui/qt_ui.py
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:48
+msgid "Ubuntu Studio Audio Configuration"
+msgstr "Ubuntu Studio オーディオ設定"
+
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:296
 msgid "Hide Details"
 msgstr "詳細を非表示"

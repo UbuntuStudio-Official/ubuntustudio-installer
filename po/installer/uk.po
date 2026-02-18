@@ -1,0 +1,138 @@
+# Ukrainian translation for ubuntustudio-installer
+# Copyright (C) 2026 Ubuntu Studio
+# This file is distributed under the same license as the ubuntustudio-installer package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ubuntustudio-installer 1.0\n"
+"Report-Msgid-Bugs-To: noreply@example.com\n"
+"POT-Creation-Date: 2026-02-17 14:45-0800\n"
+"PO-Revision-Date: 2026-02-17 18:00-0800\n"
+"Last-Translator: Ubuntu Studio Team <ubuntu-studio-devel@lists.ubuntu.com>\n"
+"Language-Team: Ukrainian <translation-team-uk@lists.sourceforge.net>\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: usr/share/ubuntustudio-installer/backend.py:23
+msgid "Ubuntu Studio Installer"
+msgstr "Встановлювач Ubuntu Studio"
+
+#: usr/share/ubuntustudio-installer/main.py:65
+msgid ""
+"ERROR: Neither GTK 4 (python3-gi + gir1.2-adw-1) nor PyQt6 (python3-pyqt6) "
+"is available."
+msgstr ""
+"ПОМИЛКА: Ані GTK 4 (python3-gi + gir1.2-adw-1), ані PyQt6 (python3-pyqt6) "
+"не доступні."
+
+#: usr/share/ubuntustudio-installer/main.py:82
+msgid "Updating package cache…"
+msgstr "Оновлення кешу пакунків…"
+
+#: usr/share/ubuntustudio-installer/main.py:94
+msgid "Building Package Table…"
+msgstr "Побудова таблиці пакунків…"
+
+#: usr/share/ubuntustudio-installer/main.py:99
+msgid "Failed to build the package table."
+msgstr "Не вдалося побудувати таблицю пакунків."
+
+#: usr/share/ubuntustudio-installer/main.py:115
+msgid "Select or deselect package(s) to modify installation status."
+msgstr "Виберіть або скасуйте вибір пакетів для зміни стану встановлення."
+
+#: usr/share/ubuntustudio-installer/main.py:119
+msgid "Modify Installed Package Selection"
+msgstr "Змінити вибір встановлених пакунків"
+
+#: usr/share/ubuntustudio-installer/main.py:120
+msgid "Close"
+msgstr "Закрити"
+
+#: usr/share/ubuntustudio-installer/main.py:136
+#, python-brace-format
+msgid ""
+"The following packages will be installed by this action:\n"
+"\n"
+"{packages}\n"
+"\n"
+"You may be asked for your password more than once.\n"
+"Do you wish to continue?"
+msgstr ""
+"Ця дія встановить такі пакунки:\n"
+"\n"
+"{packages}\n"
+"\n"
+"Можливо, вас попросять ввести пароль більше одного разу.\n"
+"Бажаєте продовжити?"
+
+#: usr/share/ubuntustudio-installer/main.py:145
+#: usr/share/ubuntustudio-installer/main.py:203
+msgid "Continue"
+msgstr "Продовжити"
+
+#: usr/share/ubuntustudio-installer/main.py:146
+#: usr/share/ubuntustudio-installer/main.py:204
+msgid "Skip/Go Back"
+msgstr "Пропустити/Назад"
+
+#: usr/share/ubuntustudio-installer/main.py:157
+msgid "Installing packages…"
+msgstr "Встановлення пакунків…"
+
+#: usr/share/ubuntustudio-installer/main.py:164
+msgid "Package installation failed."
+msgstr "Не вдалося встановити пакунки."
+
+#: usr/share/ubuntustudio-installer/main.py:172
+msgid ""
+"Please log out and log in for proper audio configuration to take effect."
+msgstr ""
+"Будь ласка, вийдіть із системи та увійдіть знову, щоб налаштування звуку "
+"набули чинності."
+
+#: usr/share/ubuntustudio-installer/main.py:190
+#, python-brace-format
+msgid ""
+"The following packages may be removed by this action:\n"
+"\n"
+"{dep_list}\n"
+"\n"
+"If you do not wish to have any one of these individual packages removed, "
+"simply reinstall them. No settings are being removed by uninstallation. "
+"Additionally, some of these packages may be required by other packages and "
+"may not be uninstalled, so parts of this list may not apply to you."
+msgstr ""
+"Ця дія може видалити такі пакунки:\n"
+"\n"
+"{dep_list}\n"
+"\n"
+"Якщо ви не хочете видаляти якийсь із цих пакунків, просто встановіть його "
+"повторно. Під час видалення жодні налаштування не вилучаються. Крім того, "
+"деякі з цих пакунків можуть бути потрібні іншим пакункам і не будуть "
+"видалені, тому частина цього списку може до вас не стосуватися."
+
+#: usr/share/ubuntustudio-installer/main.py:208
+msgid "Removing packages…"
+msgstr "Видалення пакунків…"
+
+#: usr/share/ubuntustudio-installer/ui/gtk_ui.py:80
+msgid "OK"
+msgstr "OK"
+
+#: usr/share/ubuntustudio-installer/ui/gtk_ui.py:394
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:277
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:292
+msgid "Show Details"
+msgstr "Показати подробиці"
+
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:48
+msgid "Ubuntu Studio Audio Configuration"
+msgstr "Налаштування звуку Ubuntu Studio"
+
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:296
+msgid "Hide Details"
+msgstr "Сховати подробиці"

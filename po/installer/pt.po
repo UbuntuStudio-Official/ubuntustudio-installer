@@ -1,0 +1,138 @@
+# Portuguese translation for ubuntustudio-installer
+# Copyright (C) 2026 Ubuntu Studio
+# This file is distributed under the same license as the ubuntustudio-installer package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ubuntustudio-installer 1.0\n"
+"Report-Msgid-Bugs-To: noreply@example.com\n"
+"POT-Creation-Date: 2026-02-17 14:45-0800\n"
+"PO-Revision-Date: 2026-02-17 15:00-0800\n"
+"Last-Translator: Ubuntu Studio Team <ubuntu-studio-devel@lists.ubuntu.com>\n"
+"Language-Team: Portuguese <translation-team-pt@lists.sourceforge.net>\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: usr/share/ubuntustudio-installer/backend.py:23
+msgid "Ubuntu Studio Installer"
+msgstr "Instalador do Ubuntu Studio"
+
+#: usr/share/ubuntustudio-installer/main.py:65
+msgid ""
+"ERROR: Neither GTK 4 (python3-gi + gir1.2-adw-1) nor PyQt6 (python3-pyqt6) "
+"is available."
+msgstr ""
+"ERRO: Nem o GTK 4 (python3-gi + gir1.2-adw-1) nem o PyQt6 (python3-pyqt6) "
+"está disponível."
+
+#: usr/share/ubuntustudio-installer/main.py:82
+msgid "Updating package cache…"
+msgstr "A atualizar a cache de pacotes…"
+
+#: usr/share/ubuntustudio-installer/main.py:94
+msgid "Building Package Table…"
+msgstr "A construir a tabela de pacotes…"
+
+#: usr/share/ubuntustudio-installer/main.py:99
+msgid "Failed to build the package table."
+msgstr "Falha ao construir a tabela de pacotes."
+
+#: usr/share/ubuntustudio-installer/main.py:115
+msgid "Select or deselect package(s) to modify installation status."
+msgstr "Selecione ou desselecione pacotes para modificar o estado de instalação."
+
+#: usr/share/ubuntustudio-installer/main.py:119
+msgid "Modify Installed Package Selection"
+msgstr "Modificar a seleção de pacotes instalados"
+
+#: usr/share/ubuntustudio-installer/main.py:120
+msgid "Close"
+msgstr "Fechar"
+
+#: usr/share/ubuntustudio-installer/main.py:136
+#, python-brace-format
+msgid ""
+"The following packages will be installed by this action:\n"
+"\n"
+"{packages}\n"
+"\n"
+"You may be asked for your password more than once.\n"
+"Do you wish to continue?"
+msgstr ""
+"Os seguintes pacotes serão instalados por esta ação:\n"
+"\n"
+"{packages}\n"
+"\n"
+"Poderá ser-lhe pedida a palavra-passe mais do que uma vez.\n"
+"Deseja continuar?"
+
+#: usr/share/ubuntustudio-installer/main.py:145
+#: usr/share/ubuntustudio-installer/main.py:203
+msgid "Continue"
+msgstr "Continuar"
+
+#: usr/share/ubuntustudio-installer/main.py:146
+#: usr/share/ubuntustudio-installer/main.py:204
+msgid "Skip/Go Back"
+msgstr "Saltar/Voltar"
+
+#: usr/share/ubuntustudio-installer/main.py:157
+msgid "Installing packages…"
+msgstr "A instalar pacotes…"
+
+#: usr/share/ubuntustudio-installer/main.py:164
+msgid "Package installation failed."
+msgstr "A instalação de pacotes falhou."
+
+#: usr/share/ubuntustudio-installer/main.py:172
+msgid ""
+"Please log out and log in for proper audio configuration to take effect."
+msgstr ""
+"Por favor, termine sessão e inicie sessão novamente para que a configuração "
+"de áudio tenha efeito."
+
+#: usr/share/ubuntustudio-installer/main.py:190
+#, python-brace-format
+msgid ""
+"The following packages may be removed by this action:\n"
+"\n"
+"{dep_list}\n"
+"\n"
+"If you do not wish to have any one of these individual packages removed, "
+"simply reinstall them. No settings are being removed by uninstallation. "
+"Additionally, some of these packages may be required by other packages and "
+"may not be uninstalled, so parts of this list may not apply to you."
+msgstr ""
+"Os seguintes pacotes poderão ser removidos por esta ação:\n"
+"\n"
+"{dep_list}\n"
+"\n"
+"Se não pretender que algum destes pacotes seja removido, basta reinstalá-lo. "
+"Nenhuma definição é removida pela desinstalação. Além disso, alguns destes "
+"pacotes podem ser necessários para outros pacotes e poderão não ser "
+"desinstalados, pelo que partes desta lista podem não se aplicar ao seu caso."
+
+#: usr/share/ubuntustudio-installer/main.py:208
+msgid "Removing packages…"
+msgstr "A remover pacotes…"
+
+#: usr/share/ubuntustudio-installer/ui/gtk_ui.py:80
+msgid "OK"
+msgstr "OK"
+
+#: usr/share/ubuntustudio-installer/ui/gtk_ui.py:394
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:277
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:292
+msgid "Show Details"
+msgstr "Mostrar detalhes"
+
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:48
+msgid "Ubuntu Studio Audio Configuration"
+msgstr "Configuração de áudio do Ubuntu Studio"
+
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:296
+msgid "Hide Details"
+msgstr "Ocultar detalhes"

@@ -1,12 +1,12 @@
 # Japanese translation for ubuntustudio-audio-config.
 # Copyright (C) 2026 Ubuntu Studio Developers
-# This file is distributed under the same license as the ubuntustudio-audio-config package.
+# This file is distributed under the same license as the ubuntustudio-installer package.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: ubuntustudio-audio-config 1.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-16 20:22-0800\n"
+"Project-Id-Version: ubuntustudio-installer 1.0\n"
+"Report-Msgid-Bugs-To: noreply@example.com\n"
+"POT-Creation-Date: 2026-02-17 14:45-0800\n"
 "PO-Revision-Date: 2026-02-15 14:30-0800\n"
 "Last-Translator: Ubuntu Studio Developers <ubuntu-studio-devel@lists.ubuntu."
 "com>\n"
@@ -16,248 +16,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-
-#: usr/share/ubuntustudio-audio-config/main.py:106
-msgid ""
-"ERROR: Neither GTK 4 (python3-gi + gir1.2-adw-1) nor PyQt6 (python3-pyqt6) "
-"is available."
-msgstr ""
-"エラー: GTK 4（python3-gi + gir1.2-adw-1）もPyQt6（python3-pyqt6）も利用でき"
-"ません。"
-
-#: usr/share/ubuntustudio-audio-config/main.py:128
-msgid ""
-"You have the PipeWire Settings Plasma Widget installed.\n"
-"Use that to change the PipeWire Quantum & Sample Rate.\n"
-"(This is recommended if you are using KDE Plasma Desktop)\n"
-"You can find it in your system tray or add it to your panel."
-msgstr ""
-"PipeWire Settings Plasmaウィジェットがインストールされています。\n"
-"PipeWireのQuantumとサンプルレートを変更するにはそれを使用してください。\n"
-"（KDE Plasmaデスクトップを使用している場合に推奨）\n"
-"システムトレイで見つけるか、パネルに追加できます。"
-
-#: usr/share/ubuntustudio-audio-config/main.py:137
-msgid ""
-"You have the PipeWire Settings GNOME Shell Extension installed.\n"
-"Use that to change the PipeWire Quantum & Sample Rate.\n"
-"(This is recommended if you are using GNOME Shell)\n"
-"You can find it in Extension Manager if it's not already\n"
-"on your panel."
-msgstr ""
-"PipeWire Settings GNOME Shell拡張機能がインストールされています。\n"
-"PipeWireのQuantumとサンプルレートを変更するにはそれを使用してください。\n"
-"（GNOME Shellを使用している場合に推奨）\n"
-"まだパネルに表示されていない場合は、拡張機能マネージャーで\n"
-"見つけることができます。"
-
-#: usr/share/ubuntustudio-audio-config/main.py:154
-msgid ""
-"Select the Buffer Size and Sample Rate for PipeWire\n"
-"Quantum configuration.\n"
-"\n"
-"If you're not sure what to do here, it's best to leave\n"
-"the current settings in place.\n"
-"\n"
-"Note: Defaults are controlled via the\n"
-"ubuntustudio-pwjack-config terminal command"
-msgstr ""
-"PipeWire Quantum設定のバッファサイズとサンプルレートを\n"
-"選択してください。\n"
-"\n"
-"ここで何をすべきかわからない場合は、\n"
-"現在の設定のままにしておくのが最善です。\n"
-"\n"
-"注: デフォルト値はターミナルコマンド\n"
-"ubuntustudio-pwjack-configで制御されます"
-
-#: usr/share/ubuntustudio-audio-config/main.py:162
-msgid "Buffer Size"
-msgstr "バッファサイズ"
-
-#: usr/share/ubuntustudio-audio-config/main.py:167
-msgid "Sample Rate (Hz)"
-msgstr "サンプルレート (Hz)"
-
-#: usr/share/ubuntustudio-audio-config/main.py:172
-#: usr/share/ubuntustudio-audio-config/main.py:197
-msgid "Next"
-msgstr "次へ"
-
-#: usr/share/ubuntustudio-audio-config/main.py:173
-#: usr/share/ubuntustudio-audio-config/main.py:198
-#: usr/share/ubuntustudio-audio-config/main.py:221
-msgid "Cancel"
-msgstr "キャンセル"
-
-#: usr/share/ubuntustudio-audio-config/main.py:195
-msgid "Select which JACK plugin options you would like"
-msgstr "使用したいJACKプラグインオプションを選択してください"
-
-#: usr/share/ubuntustudio-audio-config/main.py:218
-msgid ""
-"Select the self-connect mode. If you don't know what this is, leave it alone."
-msgstr ""
-"自己接続モードを選択してください。これが何かわからない場合は、そのままにして"
-"ください。"
-
-#: usr/share/ubuntustudio-audio-config/main.py:220
-msgid "Apply"
-msgstr "適用"
-
-#: usr/share/ubuntustudio-audio-config/main.py:248
-msgid ""
-"JACK configuration applied.\n"
-"\n"
-"Buffer and Sample Rate are managed by your\n"
-"desktop widget / extension."
-msgstr ""
-"JACK設定が適用されました。\n"
-"\n"
-"バッファサイズとサンプルレートはデスクトップの\n"
-"ウィジェット / 拡張機能によって管理されています。"
-
-#: usr/share/ubuntustudio-audio-config/main.py:255
-#, python-brace-format
-msgid ""
-"Configuration applied.\n"
-"\n"
-"Buffer Size: {buf}\n"
-"Sample Rate: {rate} Hz"
-msgstr ""
-"設定が適用されました。\n"
-"\n"
-"バッファサイズ: {buf}\n"
-"サンプルレート: {rate} Hz"
-
-#: usr/share/ubuntustudio-audio-config/main.py:294
-msgid ""
-"Select which kernel boot parameters you would like. Default is first three."
-msgstr ""
-"使用したいカーネルブートパラメータを選択してください。デフォルトは最初の3つで"
-"す。"
-
-#: usr/share/ubuntustudio-audio-config/main.py:296
-msgid "Apply (Password Required)"
-msgstr "適用（パスワードが必要です）"
-
-#: usr/share/ubuntustudio-audio-config/main.py:297
-msgid "Back"
-msgstr "戻る"
-
-#: usr/share/ubuntustudio-audio-config/main.py:311
-msgid "Applying boot parameters…"
-msgstr "ブートパラメータを適用中…"
-
-#: usr/share/ubuntustudio-audio-config/main.py:317
-#: usr/share/ubuntustudio-audio-config/main.py:421
-msgid "You must restart your computer for these changes to take effect."
-msgstr "これらの変更を有効にするには、コンピュータを再起動する必要があります。"
-
-#: usr/share/ubuntustudio-audio-config/main.py:322
-msgid "An error has occurred or action was cancelled."
-msgstr "エラーが発生したか、操作がキャンセルされました。"
-
-#: usr/share/ubuntustudio-audio-config/main.py:332
-msgid ""
-"Sometimes, you may wish to enable a dummy audio device for your system audio "
-"or an audio application so that you don't inadvertently feed that to your "
-"main output or draw from your main input. This can be useful when you wish "
-"to send a music application to your DAW or other mixer without sending to "
-"your main system output. There may be other workflow reasons as well.\n"
-"\n"
-"Do you wish to start a stereo dummy audio device?"
-msgstr ""
-"システムオーディオやオーディオアプリケーション用にダミーオーディオデバイスを"
-"有効にして、誤ってメイン出力に送信したりメイン入力から取得したりしないように"
-"したい場合があります。これは、音楽アプリケーションをメインシステム出力に送信"
-"せずにDAWや他のミキサーに送信したい場合に便利です。他のワークフロー上の理由も"
-"あるかもしれません。\n"
-"\n"
-"ステレオダミーオーディオデバイスを開始しますか？"
-
-#: usr/share/ubuntustudio-audio-config/main.py:340
-msgid "Yes"
-msgstr "はい"
-
-#: usr/share/ubuntustudio-audio-config/main.py:340
-msgid "Go Back"
-msgstr "戻る"
-
-#: usr/share/ubuntustudio-audio-config/main.py:344
-#: usr/share/ubuntustudio-audio-config/main.py:354
-msgid "Would you like the dummy audio device to start at login?"
-msgstr "ログイン時にダミーオーディオデバイスを自動起動しますか？"
-
-#: usr/share/ubuntustudio-audio-config/main.py:350
-msgid "Would you like to stop the dummy audio device?"
-msgstr "ダミーオーディオデバイスを停止しますか？"
-
-#: usr/share/ubuntustudio-audio-config/main.py:364
-#: usr/share/ubuntustudio-audio-config/main.py:388
-msgid "An error has occurred."
-msgstr "エラーが発生しました。"
-
-#: usr/share/ubuntustudio-audio-config/main.py:380
-msgid ""
-"Your system and/or user configuration is not optimally configured for audio "
-"production. In order to fix this, a system restart will be required."
-msgstr ""
-"システムやユーザー設定がオーディオ制作に最適に構成されていません。これを修正"
-"するには、システムの再起動が必要です。"
-
-#: usr/share/ubuntustudio-audio-config/main.py:414
-msgid ""
-"A default Ubuntu Studio audio configuration package could not be found. An "
-"audio configuration package will now be installed."
-msgstr ""
-"デフォルトのUbuntu Studioオーディオ設定パッケージが見つかりませんでした。オー"
-"ディオ設定パッケージをインストールします。"
-
-#: usr/share/ubuntustudio-audio-config/main.py:426
-msgid "DISABLE PipeWire-JACK (to use JACKd2 with QJackCtl, for Advanced Users)"
-msgstr "PipeWire-JACKを無効化（JACKd2とQJackCtlを使用、上級ユーザー向け）"
-
-#: usr/share/ubuntustudio-audio-config/main.py:428
-msgid "ENABLE PipeWire-JACK (Default Configuration)"
-msgstr "PipeWire-JACKを有効化（デフォルト設定）"
-
-#: usr/share/ubuntustudio-audio-config/main.py:431
-msgid "STOP Dummy Audio Device"
-msgstr "ダミーオーディオデバイスを停止"
-
-#: usr/share/ubuntustudio-audio-config/main.py:431
-msgid "START Dummy Audio Device"
-msgstr "ダミーオーディオデバイスを開始"
-
-#: usr/share/ubuntustudio-audio-config/main.py:436
-msgid "Configure Current Audio Configuration"
-msgstr "現在のオーディオ設定を構成"
-
-#: usr/share/ubuntustudio-audio-config/main.py:441
-msgid "Change Kernel Boot Parameters"
-msgstr "カーネルブートパラメータを変更"
-
-#: usr/share/ubuntustudio-audio-config/main.py:458
-msgid "What would you like to do?"
-msgstr "何をしますか？"
-
-#: usr/share/ubuntustudio-audio-config/main.py:460
-msgid "Continue"
-msgstr "続行"
-
-#: usr/share/ubuntustudio-audio-config/main.py:461
-msgid "Close"
-msgstr "閉じる"
-
-#: usr/share/ubuntustudio-audio-config/main.py:471
-msgid ""
-"For your current audio configuration (JACK/PulseAudio), please use Studio "
-"Controls.\n"
-"Would you like to launch Studio Controls now?"
-msgstr ""
-"現在のオーディオ設定（JACK/PulseAudio）には、Studio Controlsを\n"
-"使用してください。今すぐStudio Controlsを起動しますか？"
 
 #: usr/share/ubuntustudio-audio-config/backend/audio_config.py:36
 msgid "Don't restrict self connect requests (default)"
@@ -299,6 +57,7 @@ msgid "Use shorter names for the device client name."
 msgstr "デバイスクライアント名に短い名前を使用する。"
 
 #: usr/share/ubuntustudio-audio-config/backend/audio_config.py:52
+#: usr/share/ubuntustudio-audio-config/ui/qt_ui.py:119
 msgid "Ubuntu Studio Audio Configuration"
 msgstr "Ubuntu Studio オーディオ設定"
 
@@ -325,8 +84,242 @@ msgid "Reduces noise in latency critical applications such as virtualization"
 msgstr ""
 "仮想化などのレイテンシークリティカルなアプリケーションでのノイズを低減する"
 
-#~ msgid "OK"
-#~ msgstr "OK"
+#: usr/share/ubuntustudio-audio-config/main.py:101
+msgid ""
+"ERROR: Neither GTK 4 (python3-gi + gir1.2-adw-1) nor PyQt6 (python3-pyqt6) "
+"is available."
+msgstr ""
+"エラー: GTK 4（python3-gi + gir1.2-adw-1）もPyQt6（python3-pyqt6）も利用でき"
+"ません。"
+
+#: usr/share/ubuntustudio-audio-config/main.py:123
+msgid ""
+"You have the PipeWire Settings Plasma Widget installed.\n"
+"Use that to change the PipeWire Quantum & Sample Rate.\n"
+"(This is recommended if you are using KDE Plasma Desktop)\n"
+"You can find it in your system tray or add it to your panel."
+msgstr ""
+"PipeWire Settings Plasmaウィジェットがインストールされています。\n"
+"PipeWireのQuantumとサンプルレートを変更するにはそれを使用してください。\n"
+"（KDE Plasmaデスクトップを使用している場合に推奨）\n"
+"システムトレイで見つけるか、パネルに追加できます。"
+
+#: usr/share/ubuntustudio-audio-config/main.py:132
+msgid ""
+"You have the PipeWire Settings GNOME Shell Extension installed.\n"
+"Use that to change the PipeWire Quantum & Sample Rate.\n"
+"(This is recommended if you are using GNOME Shell)\n"
+"You can find it in Extension Manager if it's not already\n"
+"on your panel."
+msgstr ""
+"PipeWire Settings GNOME Shell拡張機能がインストールされています。\n"
+"PipeWireのQuantumとサンプルレートを変更するにはそれを使用してください。\n"
+"（GNOME Shellを使用している場合に推奨）\n"
+"まだパネルに表示されていない場合は、拡張機能マネージャーで\n"
+"見つけることができます。"
+
+#: usr/share/ubuntustudio-audio-config/main.py:149
+msgid ""
+"Select the Buffer Size and Sample Rate for PipeWire\n"
+"Quantum configuration.\n"
+"\n"
+"If you're not sure what to do here, it's best to leave\n"
+"the current settings in place.\n"
+"\n"
+"Note: Defaults are controlled via the\n"
+"ubuntustudio-pwjack-config terminal command"
+msgstr ""
+"PipeWire Quantum設定のバッファサイズとサンプルレートを\n"
+"選択してください。\n"
+"\n"
+"ここで何をすべきかわからない場合は、\n"
+"現在の設定のままにしておくのが最善です。\n"
+"\n"
+"注: デフォルト値はターミナルコマンド\n"
+"ubuntustudio-pwjack-configで制御されます"
+
+#: usr/share/ubuntustudio-audio-config/main.py:157
+msgid "Buffer Size"
+msgstr "バッファサイズ"
+
+#: usr/share/ubuntustudio-audio-config/main.py:162
+msgid "Sample Rate (Hz)"
+msgstr "サンプルレート (Hz)"
+
+#: usr/share/ubuntustudio-audio-config/main.py:167
+#: usr/share/ubuntustudio-audio-config/main.py:192
+msgid "Next"
+msgstr "次へ"
+
+#: usr/share/ubuntustudio-audio-config/main.py:168
+#: usr/share/ubuntustudio-audio-config/main.py:193
+#: usr/share/ubuntustudio-audio-config/main.py:216
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: usr/share/ubuntustudio-audio-config/main.py:190
+msgid "Select which JACK plugin options you would like"
+msgstr "使用したいJACKプラグインオプションを選択してください"
+
+#: usr/share/ubuntustudio-audio-config/main.py:213
+msgid ""
+"Select the self-connect mode. If you don't know what this is, leave it alone."
+msgstr ""
+"自己接続モードを選択してください。これが何かわからない場合は、そのままにして"
+"ください。"
+
+#: usr/share/ubuntustudio-audio-config/main.py:215
+msgid "Apply"
+msgstr "適用"
+
+#: usr/share/ubuntustudio-audio-config/main.py:243
+msgid ""
+"JACK configuration applied.\n"
+"\n"
+"Buffer and Sample Rate are managed by your\n"
+"desktop widget / extension."
+msgstr ""
+"JACK設定が適用されました。\n"
+"\n"
+"バッファサイズとサンプルレートはデスクトップの\n"
+"ウィジェット / 拡張機能によって管理されています。"
+
+#: usr/share/ubuntustudio-audio-config/main.py:250
+#, python-brace-format
+msgid ""
+"Configuration applied.\n"
+"\n"
+"Buffer Size: {buf}\n"
+"Sample Rate: {rate} Hz"
+msgstr ""
+"設定が適用されました。\n"
+"\n"
+"バッファサイズ: {buf}\n"
+"サンプルレート: {rate} Hz"
+
+#: usr/share/ubuntustudio-audio-config/main.py:289
+msgid ""
+"Select which kernel boot parameters you would like. Default is first three."
+msgstr ""
+"使用したいカーネルブートパラメータを選択してください。デフォルトは最初の3つで"
+"す。"
+
+#: usr/share/ubuntustudio-audio-config/main.py:291
+msgid "Apply (Password Required)"
+msgstr "適用（パスワードが必要です）"
+
+#: usr/share/ubuntustudio-audio-config/main.py:292
+msgid "Back"
+msgstr "戻る"
+
+#: usr/share/ubuntustudio-audio-config/main.py:306
+msgid "Applying boot parameters…"
+msgstr "ブートパラメータを適用中…"
+
+#: usr/share/ubuntustudio-audio-config/main.py:312
+#: usr/share/ubuntustudio-audio-config/main.py:416
+msgid "You must restart your computer for these changes to take effect."
+msgstr "これらの変更を有効にするには、コンピュータを再起動する必要があります。"
+
+#: usr/share/ubuntustudio-audio-config/main.py:317
+msgid "An error has occurred or action was cancelled."
+msgstr "エラーが発生したか、操作がキャンセルされました。"
+
+#: usr/share/ubuntustudio-audio-config/main.py:327
+msgid ""
+"Sometimes, you may wish to enable a dummy audio device for your system audio "
+"or an audio application so that you don't inadvertently feed that to your "
+"main output or draw from your main input. This can be useful when you wish "
+"to send a music application to your DAW or other mixer without sending to "
+"your main system output. There may be other workflow reasons as well.\n"
+"\n"
+"Do you wish to start a stereo dummy audio device?"
+msgstr ""
+"システムオーディオやオーディオアプリケーション用にダミーオーディオデバイスを"
+"有効にして、誤ってメイン出力に送信したりメイン入力から取得したりしないように"
+"したい場合があります。これは、音楽アプリケーションをメインシステム出力に送信"
+"せずにDAWや他のミキサーに送信したい場合に便利です。他のワークフロー上の理由も"
+"あるかもしれません。\n"
+"\n"
+"ステレオダミーオーディオデバイスを開始しますか？"
+
+#: usr/share/ubuntustudio-audio-config/main.py:335
+msgid "Yes"
+msgstr "はい"
+
+#: usr/share/ubuntustudio-audio-config/main.py:335
+msgid "Go Back"
+msgstr "戻る"
+
+#: usr/share/ubuntustudio-audio-config/main.py:339
+#: usr/share/ubuntustudio-audio-config/main.py:349
+msgid "Would you like the dummy audio device to start at login?"
+msgstr "ログイン時にダミーオーディオデバイスを自動起動しますか？"
+
+#: usr/share/ubuntustudio-audio-config/main.py:345
+msgid "Would you like to stop the dummy audio device?"
+msgstr "ダミーオーディオデバイスを停止しますか？"
+
+#: usr/share/ubuntustudio-audio-config/main.py:359
+#: usr/share/ubuntustudio-audio-config/main.py:383
+msgid "An error has occurred."
+msgstr "エラーが発生しました。"
+
+#: usr/share/ubuntustudio-audio-config/main.py:375
+msgid ""
+"Your system and/or user configuration is not optimally configured for audio "
+"production. In order to fix this, a system restart will be required."
+msgstr ""
+"システムやユーザー設定がオーディオ制作に最適に構成されていません。これを修正"
+"するには、システムの再起動が必要です。"
+
+#: usr/share/ubuntustudio-audio-config/main.py:409
+msgid ""
+"A default Ubuntu Studio audio configuration package could not be found. An "
+"audio configuration package will now be installed."
+msgstr ""
+"デフォルトのUbuntu Studioオーディオ設定パッケージが見つかりませんでした。オー"
+"ディオ設定パッケージをインストールします。"
+
+#: usr/share/ubuntustudio-audio-config/main.py:421
+msgid "DISABLE PipeWire-JACK (to use JACKd2 with QJackCtl, for Advanced Users)"
+msgstr "PipeWire-JACKを無効化（JACKd2とQJackCtlを使用、上級ユーザー向け）"
+
+#: usr/share/ubuntustudio-audio-config/main.py:423
+msgid "ENABLE PipeWire-JACK (Default Configuration)"
+msgstr "PipeWire-JACKを有効化（デフォルト設定）"
+
+#: usr/share/ubuntustudio-audio-config/main.py:426
+msgid "STOP Dummy Audio Device"
+msgstr "ダミーオーディオデバイスを停止"
+
+#: usr/share/ubuntustudio-audio-config/main.py:426
+msgid "START Dummy Audio Device"
+msgstr "ダミーオーディオデバイスを開始"
+
+#: usr/share/ubuntustudio-audio-config/main.py:431
+msgid "Configure Current Audio Configuration"
+msgstr "現在のオーディオ設定を構成"
+
+#: usr/share/ubuntustudio-audio-config/main.py:436
+msgid "Change Kernel Boot Parameters"
+msgstr "カーネルブートパラメータを変更"
+
+#: usr/share/ubuntustudio-audio-config/main.py:453
+msgid "What would you like to do?"
+msgstr "何をしますか？"
+
+#: usr/share/ubuntustudio-audio-config/main.py:455
+msgid "Continue"
+msgstr "続行"
+
+#: usr/share/ubuntustudio-audio-config/main.py:456
+msgid "Close"
+msgstr "閉じる"
+
+#: usr/share/ubuntustudio-audio-config/ui/gtk_ui.py:80
+msgid "OK"
+msgstr "OK"
 
 #, python-brace-format
 #~ msgid ""

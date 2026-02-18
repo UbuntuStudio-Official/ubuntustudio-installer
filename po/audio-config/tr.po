@@ -1,0 +1,329 @@
+# Turkish translation for ubuntustudio-audio-config.
+# Copyright (C) 2026 Ubuntu Studio Developers
+# This file is distributed under the same license as the ubuntustudio-installer package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ubuntustudio-installer 1.0\n"
+"Report-Msgid-Bugs-To: noreply@example.com\n"
+"POT-Creation-Date: 2026-02-17 14:45-0800\n"
+"PO-Revision-Date: 2026-02-17 14:45-0800\n"
+"Last-Translator: Ubuntu Studio Developers <ubuntu-studio-devel@lists.ubuntu."
+"com>\n"
+"Language-Team: Turkish <tr@li.org>\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:36
+msgid "Don't restrict self connect requests (default)"
+msgstr "Kendi kendine bağlantı isteklerini kısıtlama (varsayılan)"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:37
+msgid "Fail self connect requests to external ports only"
+msgstr "Yalnızca harici bağlantı noktalarına kendi kendine bağlantı isteklerini reddet"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:38
+msgid "Ignore self connect requests to external ports only"
+msgstr "Yalnızca harici bağlantı noktalarına kendi kendine bağlantı isteklerini yok say"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:39
+msgid "Fail all self connect requests"
+msgstr "Tüm kendi kendine bağlantı isteklerini reddet"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:40
+msgid "Ignore all self connect requests"
+msgstr "Tüm kendi kendine bağlantı isteklerini yok say"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:44
+msgid "Show the Monitor client and its ports."
+msgstr "Monitor istemcisini ve bağlantı noktalarını göster."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:45
+msgid ""
+"Exposes the capture ports and monitor ports on the same JACK device client."
+msgstr ""
+"Yakalama ve monitör bağlantı noktalarını aynı JACK aygıt istemcisinde "
+"kullanıma sunar."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:46
+msgid "Show the MIDI clients and their ports."
+msgstr "MIDI istemcilerini ve bağlantı noktalarını göster."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:47
+msgid "Use shorter names for the device client name."
+msgstr "Aygıt istemci adı için daha kısa adlar kullan."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:52
+#: usr/share/ubuntustudio-audio-config/ui/qt_ui.py:119
+msgid "Ubuntu Studio Audio Configuration"
+msgstr "Ubuntu Studio Ses Yapılandırması"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:110
+msgid "Makes the kernel fully-preemptible, best for lowlatency workloads"
+msgstr "Çekirdeği tamamen öncelikli yapar, düşük gecikme iş yükleri için idealdir"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:111
+msgid ""
+"Forces interrupt handlers to run in a threaded context, reducing buffer xruns"
+msgstr ""
+"Kesme işleyicilerini iş parçacıklı bağlamda çalışmaya zorlar, arabellek "
+"taşmalarını azaltır"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:112
+msgid ""
+"Offloads Read-Copy-Update (RCU) callbacks from all CPUs to dedicated kernel "
+"threads, improves real-time performance."
+msgstr ""
+"Read-Copy-Update (RCU) geri çağırmalarını tüm CPU'lardan özel çekirdek iş "
+"parçacıklarına aktarır, gerçek zamanlı performansı artırır."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:113
+msgid "Reduces noise in latency critical applications such as virtualization"
+msgstr ""
+"Sanallaştırma gibi gecikmeye duyarlı uygulamalarda gürültüyü azaltır"
+
+#: usr/share/ubuntustudio-audio-config/main.py:101
+msgid ""
+"ERROR: Neither GTK 4 (python3-gi + gir1.2-adw-1) nor PyQt6 (python3-pyqt6) "
+"is available."
+msgstr ""
+"HATA: Ne GTK 4 (python3-gi + gir1.2-adw-1) ne de PyQt6 (python3-pyqt6) "
+"kullanılabilir durumda."
+
+#: usr/share/ubuntustudio-audio-config/main.py:123
+msgid ""
+"You have the PipeWire Settings Plasma Widget installed.\n"
+"Use that to change the PipeWire Quantum & Sample Rate.\n"
+"(This is recommended if you are using KDE Plasma Desktop)\n"
+"You can find it in your system tray or add it to your panel."
+msgstr ""
+"PipeWire Settings Plasma Widget kurulu.\n"
+"PipeWire Quantum ve Örnekleme Hızını değiştirmek için onu kullanın.\n"
+"(KDE Plasma Masaüstü kullanıyorsanız bu önerilir)\n"
+"Sistem tepsisinde bulabilir veya panelinize ekleyebilirsiniz."
+
+#: usr/share/ubuntustudio-audio-config/main.py:132
+msgid ""
+"You have the PipeWire Settings GNOME Shell Extension installed.\n"
+"Use that to change the PipeWire Quantum & Sample Rate.\n"
+"(This is recommended if you are using GNOME Shell)\n"
+"You can find it in Extension Manager if it's not already\n"
+"on your panel."
+msgstr ""
+"PipeWire Settings GNOME Shell eklentisi kurulu.\n"
+"PipeWire Quantum ve Örnekleme Hızını değiştirmek için onu kullanın.\n"
+"(GNOME Shell kullanıyorsanız bu önerilir)\n"
+"Henüz panelinizde değilse Extension Manager içinde\n"
+"bulabilirsiniz."
+
+#: usr/share/ubuntustudio-audio-config/main.py:149
+msgid ""
+"Select the Buffer Size and Sample Rate for PipeWire\n"
+"Quantum configuration.\n"
+"\n"
+"If you're not sure what to do here, it's best to leave\n"
+"the current settings in place.\n"
+"\n"
+"Note: Defaults are controlled via the\n"
+"ubuntustudio-pwjack-config terminal command"
+msgstr ""
+"PipeWire Quantum yapılandırması için Arabellek Boyutunu\n"
+"ve Örnekleme Hızını seçin.\n"
+"\n"
+"Burada ne yapacağınızdan emin değilseniz, mevcut\n"
+"ayarları olduğu gibi bırakmanız en iyisidir.\n"
+"\n"
+"Not: Varsayılanlar ubuntustudio-pwjack-config\n"
+"terminal komutuyla kontrol edilir"
+
+#: usr/share/ubuntustudio-audio-config/main.py:157
+msgid "Buffer Size"
+msgstr "Arabellek Boyutu"
+
+#: usr/share/ubuntustudio-audio-config/main.py:162
+msgid "Sample Rate (Hz)"
+msgstr "Örnekleme Hızı (Hz)"
+
+#: usr/share/ubuntustudio-audio-config/main.py:167
+#: usr/share/ubuntustudio-audio-config/main.py:192
+msgid "Next"
+msgstr "İleri"
+
+#: usr/share/ubuntustudio-audio-config/main.py:168
+#: usr/share/ubuntustudio-audio-config/main.py:193
+#: usr/share/ubuntustudio-audio-config/main.py:216
+msgid "Cancel"
+msgstr "İptal"
+
+#: usr/share/ubuntustudio-audio-config/main.py:190
+msgid "Select which JACK plugin options you would like"
+msgstr "İstediğiniz JACK eklenti seçeneklerini belirleyin"
+
+#: usr/share/ubuntustudio-audio-config/main.py:213
+msgid ""
+"Select the self-connect mode. If you don't know what this is, leave it alone."
+msgstr ""
+"Kendi kendine bağlantı modunu seçin. Bunun ne olduğunu bilmiyorsanız "
+"olduğu gibi bırakın."
+
+#: usr/share/ubuntustudio-audio-config/main.py:215
+msgid "Apply"
+msgstr "Uygula"
+
+#: usr/share/ubuntustudio-audio-config/main.py:243
+msgid ""
+"JACK configuration applied.\n"
+"\n"
+"Buffer and Sample Rate are managed by your\n"
+"desktop widget / extension."
+msgstr ""
+"JACK yapılandırması uygulandı.\n"
+"\n"
+"Arabellek Boyutu ve Örnekleme Hızı masaüstü\n"
+"widget'ınız / eklentiniz tarafından yönetilmektedir."
+
+#: usr/share/ubuntustudio-audio-config/main.py:250
+#, python-brace-format
+msgid ""
+"Configuration applied.\n"
+"\n"
+"Buffer Size: {buf}\n"
+"Sample Rate: {rate} Hz"
+msgstr ""
+"Yapılandırma uygulandı.\n"
+"\n"
+"Arabellek Boyutu: {buf}\n"
+"Örnekleme Hızı: {rate} Hz"
+
+#: usr/share/ubuntustudio-audio-config/main.py:289
+msgid ""
+"Select which kernel boot parameters you would like. Default is first three."
+msgstr ""
+"İstediğiniz çekirdek önyükleme parametrelerini seçin. Varsayılan ilk "
+"üçüdür."
+
+#: usr/share/ubuntustudio-audio-config/main.py:291
+msgid "Apply (Password Required)"
+msgstr "Uygula (Parola Gerekli)"
+
+#: usr/share/ubuntustudio-audio-config/main.py:292
+msgid "Back"
+msgstr "Geri"
+
+#: usr/share/ubuntustudio-audio-config/main.py:306
+msgid "Applying boot parameters…"
+msgstr "Önyükleme parametreleri uygulanıyor…"
+
+#: usr/share/ubuntustudio-audio-config/main.py:312
+#: usr/share/ubuntustudio-audio-config/main.py:416
+msgid "You must restart your computer for these changes to take effect."
+msgstr ""
+"Bu değişikliklerin geçerli olması için bilgisayarınızı yeniden başlatmanız "
+"gerekir."
+
+#: usr/share/ubuntustudio-audio-config/main.py:317
+msgid "An error has occurred or action was cancelled."
+msgstr "Bir hata oluştu veya işlem iptal edildi."
+
+#: usr/share/ubuntustudio-audio-config/main.py:327
+msgid ""
+"Sometimes, you may wish to enable a dummy audio device for your system audio "
+"or an audio application so that you don't inadvertently feed that to your "
+"main output or draw from your main input. This can be useful when you wish "
+"to send a music application to your DAW or other mixer without sending to "
+"your main system output. There may be other workflow reasons as well.\n"
+"\n"
+"Do you wish to start a stereo dummy audio device?"
+msgstr ""
+"Bazen, ses sinyalini yanlışlıkla ana çıkışınıza göndermemek veya ana "
+"girişinizden almamak için sistem sesiniz ya da bir ses uygulaması için "
+"kukla bir ses aygıtı etkinleştirmek isteyebilirsiniz. Bu, bir müzik "
+"uygulamasını ana sistem çıkışına göndermeden DAW veya başka bir miksere "
+"yönlendirmek istediğinizde yararlı olabilir. Başka iş akışı nedenleri de "
+"olabilir.\n"
+"\n"
+"Stereo kukla ses aygıtını başlatmak ister misiniz?"
+
+#: usr/share/ubuntustudio-audio-config/main.py:335
+msgid "Yes"
+msgstr "Evet"
+
+#: usr/share/ubuntustudio-audio-config/main.py:335
+msgid "Go Back"
+msgstr "Geri Dön"
+
+#: usr/share/ubuntustudio-audio-config/main.py:339
+#: usr/share/ubuntustudio-audio-config/main.py:349
+msgid "Would you like the dummy audio device to start at login?"
+msgstr "Kukla ses aygıtının oturum açıldığında başlamasını ister misiniz?"
+
+#: usr/share/ubuntustudio-audio-config/main.py:345
+msgid "Would you like to stop the dummy audio device?"
+msgstr "Kukla ses aygıtını durdurmak ister misiniz?"
+
+#: usr/share/ubuntustudio-audio-config/main.py:359
+#: usr/share/ubuntustudio-audio-config/main.py:383
+msgid "An error has occurred."
+msgstr "Bir hata oluştu."
+
+#: usr/share/ubuntustudio-audio-config/main.py:375
+msgid ""
+"Your system and/or user configuration is not optimally configured for audio "
+"production. In order to fix this, a system restart will be required."
+msgstr ""
+"Sisteminiz ve/veya kullanıcı yapılandırmanız ses üretimi için en uygun "
+"şekilde yapılandırılmamış. Bunu düzeltmek için sistemin yeniden "
+"başlatılması gerekecektir."
+
+#: usr/share/ubuntustudio-audio-config/main.py:409
+msgid ""
+"A default Ubuntu Studio audio configuration package could not be found. An "
+"audio configuration package will now be installed."
+msgstr ""
+"Varsayılan bir Ubuntu Studio ses yapılandırma paketi bulunamadı. Şimdi bir "
+"ses yapılandırma paketi kurulacaktır."
+
+#: usr/share/ubuntustudio-audio-config/main.py:421
+msgid "DISABLE PipeWire-JACK (to use JACKd2 with QJackCtl, for Advanced Users)"
+msgstr ""
+"PipeWire-JACK'i DEVRE DIŞI BIRAK (JACKd2'yi QJackCtl ile kullanmak için, "
+"İleri Düzey Kullanıcılar)"
+
+#: usr/share/ubuntustudio-audio-config/main.py:423
+msgid "ENABLE PipeWire-JACK (Default Configuration)"
+msgstr "PipeWire-JACK'i ETKİNLEŞTİR (Varsayılan Yapılandırma)"
+
+#: usr/share/ubuntustudio-audio-config/main.py:426
+msgid "STOP Dummy Audio Device"
+msgstr "Kukla Ses Aygıtını DURDUR"
+
+#: usr/share/ubuntustudio-audio-config/main.py:426
+msgid "START Dummy Audio Device"
+msgstr "Kukla Ses Aygıtını BAŞLAT"
+
+#: usr/share/ubuntustudio-audio-config/main.py:431
+msgid "Configure Current Audio Configuration"
+msgstr "Geçerli Ses Yapılandırmasını Düzenle"
+
+#: usr/share/ubuntustudio-audio-config/main.py:436
+msgid "Change Kernel Boot Parameters"
+msgstr "Çekirdek Önyükleme Parametrelerini Değiştir"
+
+#: usr/share/ubuntustudio-audio-config/main.py:453
+msgid "What would you like to do?"
+msgstr "Ne yapmak istersiniz?"
+
+#: usr/share/ubuntustudio-audio-config/main.py:455
+msgid "Continue"
+msgstr "Devam"
+
+#: usr/share/ubuntustudio-audio-config/main.py:456
+msgid "Close"
+msgstr "Kapat"
+
+#: usr/share/ubuntustudio-audio-config/ui/gtk_ui.py:80
+msgid "OK"
+msgstr "Tamam"

@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ubuntustudio-installer 1.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-17 07:18-0800\n"
+"Report-Msgid-Bugs-To: noreply@example.com\n"
+"POT-Creation-Date: 2026-02-17 14:45-0800\n"
 "PO-Revision-Date: 2026-02-15 15:00-0800\n"
 "Last-Translator: Ubuntu Studio Team <ubuntu-studio-devel@lists.ubuntu.com>\n"
 "Language-Team: German <translation-team-de@lists.sourceforge.net>\n"
@@ -16,7 +16,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: usr/share/ubuntustudio-installer/main.py:74
+#: usr/share/ubuntustudio-installer/backend.py:23
+msgid "Ubuntu Studio Installer"
+msgstr "Ubuntu Studio Installationsprogramm"
+
+#: usr/share/ubuntustudio-installer/main.py:65
 msgid ""
 "ERROR: Neither GTK 4 (python3-gi + gir1.2-adw-1) nor PyQt6 (python3-pyqt6) "
 "is available."
@@ -24,37 +28,31 @@ msgstr ""
 "FEHLER: Weder GTK 4 (python3-gi + gir1.2-adw-1) noch PyQt6 (python3-pyqt6) "
 "ist verfügbar."
 
-#: usr/share/ubuntustudio-installer/main.py:93
+#: usr/share/ubuntustudio-installer/main.py:82
 msgid "Updating package cache…"
 msgstr "Paketcache wird aktualisiert…"
 
-#: usr/share/ubuntustudio-installer/main.py:105
+#: usr/share/ubuntustudio-installer/main.py:94
 msgid "Building Package Table…"
 msgstr "Pakettabelle wird erstellt…"
 
-#: usr/share/ubuntustudio-installer/main.py:110
+#: usr/share/ubuntustudio-installer/main.py:99
 msgid "Failed to build the package table."
 msgstr "Erstellung der Pakettabelle fehlgeschlagen."
 
-#: usr/share/ubuntustudio-installer/main.py:126
-msgid ""
-"Select or deselect package(s) to modify installation status.\n"
-"NOTE: Installing ubuntustudio-pulseaudio-config will remove the\n"
-"pipewire configuration and vice-versa."
-msgstr ""
-"Pakete an- oder abwählen, um den Installationsstatus zu ändern.\n"
-"HINWEIS: Die Installation von ubuntustudio-pulseaudio-config entfernt die\n"
-"Pipewire-Konfiguration und umgekehrt."
+#: usr/share/ubuntustudio-installer/main.py:115
+msgid "Select or deselect package(s) to modify installation status."
+msgstr "Pakete zum Ändern des Installationsstatus auswählen oder abwählen."
 
-#: usr/share/ubuntustudio-installer/main.py:130
+#: usr/share/ubuntustudio-installer/main.py:119
 msgid "Modify Installed Package Selection"
 msgstr "Installierte Paketauswahl ändern"
 
-#: usr/share/ubuntustudio-installer/main.py:131
+#: usr/share/ubuntustudio-installer/main.py:120
 msgid "Close"
 msgstr "Schließen"
 
-#: usr/share/ubuntustudio-installer/main.py:147
+#: usr/share/ubuntustudio-installer/main.py:136
 #, python-brace-format
 msgid ""
 "The following packages will be installed by this action:\n"
@@ -71,32 +69,32 @@ msgstr ""
 "Möglicherweise werden Sie mehrmals nach Ihrem Passwort gefragt.\n"
 "Möchten Sie fortfahren?"
 
-#: usr/share/ubuntustudio-installer/main.py:156
-#: usr/share/ubuntustudio-installer/main.py:212
+#: usr/share/ubuntustudio-installer/main.py:145
+#: usr/share/ubuntustudio-installer/main.py:203
 msgid "Continue"
 msgstr "Fortfahren"
 
-#: usr/share/ubuntustudio-installer/main.py:157
-#: usr/share/ubuntustudio-installer/main.py:213
+#: usr/share/ubuntustudio-installer/main.py:146
+#: usr/share/ubuntustudio-installer/main.py:204
 msgid "Skip/Go Back"
 msgstr "Überspringen/Zurück"
 
-#: usr/share/ubuntustudio-installer/main.py:166
+#: usr/share/ubuntustudio-installer/main.py:157
 msgid "Installing packages…"
 msgstr "Pakete werden installiert…"
 
-#: usr/share/ubuntustudio-installer/main.py:173
+#: usr/share/ubuntustudio-installer/main.py:164
 msgid "Package installation failed."
 msgstr "Die Paketinstallation ist fehlgeschlagen."
 
-#: usr/share/ubuntustudio-installer/main.py:181
+#: usr/share/ubuntustudio-installer/main.py:172
 msgid ""
 "Please log out and log in for proper audio configuration to take effect."
 msgstr ""
 "Bitte melden Sie sich ab und wieder an, damit die Audiokonfiguration wirksam "
 "wird."
 
-#: usr/share/ubuntustudio-installer/main.py:199
+#: usr/share/ubuntustudio-installer/main.py:190
 #, python-brace-format
 msgid ""
 "The following packages may be removed by this action:\n"
@@ -118,19 +116,24 @@ msgstr ""
 "werden und werden möglicherweise nicht deinstalliert; Teile dieser Liste "
 "treffen möglicherweise nicht auf Sie zu."
 
-#: usr/share/ubuntustudio-installer/main.py:217
+#: usr/share/ubuntustudio-installer/main.py:208
 msgid "Removing packages…"
 msgstr "Pakete werden entfernt…"
 
-#: usr/share/ubuntustudio-installer/backend.py:19
-msgid "Ubuntu Studio Installer"
-msgstr "Ubuntu Studio Installationsprogramm"
+#: usr/share/ubuntustudio-installer/ui/gtk_ui.py:80
+msgid "OK"
+msgstr "OK"
 
-#: usr/share/ubuntustudio-installer/ui/gtk_ui.py
-#: usr/share/ubuntustudio-installer/ui/qt_ui.py
+#: usr/share/ubuntustudio-installer/ui/gtk_ui.py:394
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:277
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:292
 msgid "Show Details"
 msgstr "Details anzeigen"
 
-#: usr/share/ubuntustudio-installer/ui/qt_ui.py
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:48
+msgid "Ubuntu Studio Audio Configuration"
+msgstr "Ubuntu Studio Audiokonfiguration"
+
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:296
 msgid "Hide Details"
 msgstr "Details ausblenden"

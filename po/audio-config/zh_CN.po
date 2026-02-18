@@ -1,0 +1,311 @@
+# Chinese (Simplified) translation for ubuntustudio-audio-config.
+# Copyright (C) 2026 Ubuntu Studio Developers
+# This file is distributed under the same license as the ubuntustudio-installer package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ubuntustudio-installer 1.0\n"
+"Report-Msgid-Bugs-To: noreply@example.com\n"
+"POT-Creation-Date: 2026-02-17 14:45-0800\n"
+"PO-Revision-Date: 2026-02-17 14:45-0800\n"
+"Last-Translator: Ubuntu Studio Developers <ubuntu-studio-devel@lists.ubuntu."
+"com>\n"
+"Language-Team: Chinese (Simplified) <zh_CN@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:36
+msgid "Don't restrict self connect requests (default)"
+msgstr "不限制自连接请求（默认）"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:37
+msgid "Fail self connect requests to external ports only"
+msgstr "仅拒绝到外部端口的自连接请求"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:38
+msgid "Ignore self connect requests to external ports only"
+msgstr "仅忽略到外部端口的自连接请求"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:39
+msgid "Fail all self connect requests"
+msgstr "拒绝所有自连接请求"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:40
+msgid "Ignore all self connect requests"
+msgstr "忽略所有自连接请求"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:44
+msgid "Show the Monitor client and its ports."
+msgstr "显示监听客户端及其端口。"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:45
+msgid ""
+"Exposes the capture ports and monitor ports on the same JACK device client."
+msgstr "在同一个 JACK 设备客户端上公开采集端口和监听端口。"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:46
+msgid "Show the MIDI clients and their ports."
+msgstr "显示 MIDI 客户端及其端口。"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:47
+msgid "Use shorter names for the device client name."
+msgstr "为设备客户端使用较短的名称。"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:52
+#: usr/share/ubuntustudio-audio-config/ui/qt_ui.py:119
+msgid "Ubuntu Studio Audio Configuration"
+msgstr "Ubuntu Studio 音频配置"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:110
+msgid "Makes the kernel fully-preemptible, best for lowlatency workloads"
+msgstr "使内核完全可抢占，最适合低延迟工作负载"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:111
+msgid ""
+"Forces interrupt handlers to run in a threaded context, reducing buffer xruns"
+msgstr "强制中断处理程序在线程上下文中运行，减少缓冲区溢出"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:112
+msgid ""
+"Offloads Read-Copy-Update (RCU) callbacks from all CPUs to dedicated kernel "
+"threads, improves real-time performance."
+msgstr ""
+"将 Read-Copy-Update (RCU) 回调从所有 CPU 卸载到专用内核线程，提高实时性能。"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:113
+msgid "Reduces noise in latency critical applications such as virtualization"
+msgstr "降低虚拟化等延迟敏感型应用中的噪声"
+
+#: usr/share/ubuntustudio-audio-config/main.py:101
+msgid ""
+"ERROR: Neither GTK 4 (python3-gi + gir1.2-adw-1) nor PyQt6 (python3-pyqt6) "
+"is available."
+msgstr ""
+"错误：GTK 4 (python3-gi + gir1.2-adw-1) 和 PyQt6 (python3-pyqt6) "
+"均不可用。"
+
+#: usr/share/ubuntustudio-audio-config/main.py:123
+msgid ""
+"You have the PipeWire Settings Plasma Widget installed.\n"
+"Use that to change the PipeWire Quantum & Sample Rate.\n"
+"(This is recommended if you are using KDE Plasma Desktop)\n"
+"You can find it in your system tray or add it to your panel."
+msgstr ""
+"您已安装 PipeWire Settings Plasma 小部件。\n"
+"请使用它来更改 PipeWire Quantum 和采样率。\n"
+"（如果您使用的是 KDE Plasma 桌面，推荐使用此方式）\n"
+"您可以在系统托盘中找到它，或将其添加到面板上。"
+
+#: usr/share/ubuntustudio-audio-config/main.py:132
+msgid ""
+"You have the PipeWire Settings GNOME Shell Extension installed.\n"
+"Use that to change the PipeWire Quantum & Sample Rate.\n"
+"(This is recommended if you are using GNOME Shell)\n"
+"You can find it in Extension Manager if it's not already\n"
+"on your panel."
+msgstr ""
+"您已安装 PipeWire Settings GNOME Shell 扩展。\n"
+"请使用它来更改 PipeWire Quantum 和采样率。\n"
+"（如果您使用的是 GNOME Shell，推荐使用此方式）\n"
+"如果它尚未出现在面板上，您可以在扩展管理器中\n"
+"找到它。"
+
+#: usr/share/ubuntustudio-audio-config/main.py:149
+msgid ""
+"Select the Buffer Size and Sample Rate for PipeWire\n"
+"Quantum configuration.\n"
+"\n"
+"If you're not sure what to do here, it's best to leave\n"
+"the current settings in place.\n"
+"\n"
+"Note: Defaults are controlled via the\n"
+"ubuntustudio-pwjack-config terminal command"
+msgstr ""
+"选择 PipeWire Quantum 配置的缓冲区大小\n"
+"和采样率。\n"
+"\n"
+"如果您不确定如何操作，最好保留\n"
+"当前设置不变。\n"
+"\n"
+"注意：默认值通过终端命令\n"
+"ubuntustudio-pwjack-config 控制"
+
+#: usr/share/ubuntustudio-audio-config/main.py:157
+msgid "Buffer Size"
+msgstr "缓冲区大小"
+
+#: usr/share/ubuntustudio-audio-config/main.py:162
+msgid "Sample Rate (Hz)"
+msgstr "采样率 (Hz)"
+
+#: usr/share/ubuntustudio-audio-config/main.py:167
+#: usr/share/ubuntustudio-audio-config/main.py:192
+msgid "Next"
+msgstr "下一步"
+
+#: usr/share/ubuntustudio-audio-config/main.py:168
+#: usr/share/ubuntustudio-audio-config/main.py:193
+#: usr/share/ubuntustudio-audio-config/main.py:216
+msgid "Cancel"
+msgstr "取消"
+
+#: usr/share/ubuntustudio-audio-config/main.py:190
+msgid "Select which JACK plugin options you would like"
+msgstr "选择您需要的 JACK 插件选项"
+
+#: usr/share/ubuntustudio-audio-config/main.py:213
+msgid ""
+"Select the self-connect mode. If you don't know what this is, leave it alone."
+msgstr "选择自连接模式。如果您不了解此选项，请保持默认设置。"
+
+#: usr/share/ubuntustudio-audio-config/main.py:215
+msgid "Apply"
+msgstr "应用"
+
+#: usr/share/ubuntustudio-audio-config/main.py:243
+msgid ""
+"JACK configuration applied.\n"
+"\n"
+"Buffer and Sample Rate are managed by your\n"
+"desktop widget / extension."
+msgstr ""
+"JACK 配置已应用。\n"
+"\n"
+"缓冲区大小和采样率由您的\n"
+"桌面小部件/扩展管理。"
+
+#: usr/share/ubuntustudio-audio-config/main.py:250
+#, python-brace-format
+msgid ""
+"Configuration applied.\n"
+"\n"
+"Buffer Size: {buf}\n"
+"Sample Rate: {rate} Hz"
+msgstr ""
+"配置已应用。\n"
+"\n"
+"缓冲区大小：{buf}\n"
+"采样率：{rate} Hz"
+
+#: usr/share/ubuntustudio-audio-config/main.py:289
+msgid ""
+"Select which kernel boot parameters you would like. Default is first three."
+msgstr "选择您需要的内核启动参数。默认为前三项。"
+
+#: usr/share/ubuntustudio-audio-config/main.py:291
+msgid "Apply (Password Required)"
+msgstr "应用（需要密码）"
+
+#: usr/share/ubuntustudio-audio-config/main.py:292
+msgid "Back"
+msgstr "返回"
+
+#: usr/share/ubuntustudio-audio-config/main.py:306
+msgid "Applying boot parameters…"
+msgstr "正在应用启动参数…"
+
+#: usr/share/ubuntustudio-audio-config/main.py:312
+#: usr/share/ubuntustudio-audio-config/main.py:416
+msgid "You must restart your computer for these changes to take effect."
+msgstr "您必须重新启动计算机才能使这些更改生效。"
+
+#: usr/share/ubuntustudio-audio-config/main.py:317
+msgid "An error has occurred or action was cancelled."
+msgstr "发生错误或操作已取消。"
+
+#: usr/share/ubuntustudio-audio-config/main.py:327
+msgid ""
+"Sometimes, you may wish to enable a dummy audio device for your system audio "
+"or an audio application so that you don't inadvertently feed that to your "
+"main output or draw from your main input. This can be useful when you wish "
+"to send a music application to your DAW or other mixer without sending to "
+"your main system output. There may be other workflow reasons as well.\n"
+"\n"
+"Do you wish to start a stereo dummy audio device?"
+msgstr ""
+"有时，您可能希望为系统音频或某个音频应用程序启用一个虚拟音频设备，以避免无意中"
+"将音频发送到主输出或从主输入接收音频。当您希望将音乐应用程序的音频发送到 DAW "
+"或其他混音器而不经过主系统输出时，这会很有用。此外还可能有其他工作流程方面的"
+"原因。\n"
+"\n"
+"您是否要启动一个立体声虚拟音频设备？"
+
+#: usr/share/ubuntustudio-audio-config/main.py:335
+msgid "Yes"
+msgstr "是"
+
+#: usr/share/ubuntustudio-audio-config/main.py:335
+msgid "Go Back"
+msgstr "返回"
+
+#: usr/share/ubuntustudio-audio-config/main.py:339
+#: usr/share/ubuntustudio-audio-config/main.py:349
+msgid "Would you like the dummy audio device to start at login?"
+msgstr "您是否希望虚拟音频设备在登录时自动启动？"
+
+#: usr/share/ubuntustudio-audio-config/main.py:345
+msgid "Would you like to stop the dummy audio device?"
+msgstr "您是否要停止虚拟音频设备？"
+
+#: usr/share/ubuntustudio-audio-config/main.py:359
+#: usr/share/ubuntustudio-audio-config/main.py:383
+msgid "An error has occurred."
+msgstr "发生错误。"
+
+#: usr/share/ubuntustudio-audio-config/main.py:375
+msgid ""
+"Your system and/or user configuration is not optimally configured for audio "
+"production. In order to fix this, a system restart will be required."
+msgstr ""
+"您的系统和/或用户配置未针对音频制作进行最佳配置。要修复此问题，需要重新启动"
+"系统。"
+
+#: usr/share/ubuntustudio-audio-config/main.py:409
+msgid ""
+"A default Ubuntu Studio audio configuration package could not be found. An "
+"audio configuration package will now be installed."
+msgstr ""
+"未找到默认的 Ubuntu Studio 音频配置包。现在将安装一个音频配置包。"
+
+#: usr/share/ubuntustudio-audio-config/main.py:421
+msgid "DISABLE PipeWire-JACK (to use JACKd2 with QJackCtl, for Advanced Users)"
+msgstr "禁用 PipeWire-JACK（使用 JACKd2 配合 QJackCtl，适用于高级用户）"
+
+#: usr/share/ubuntustudio-audio-config/main.py:423
+msgid "ENABLE PipeWire-JACK (Default Configuration)"
+msgstr "启用 PipeWire-JACK（默认配置）"
+
+#: usr/share/ubuntustudio-audio-config/main.py:426
+msgid "STOP Dummy Audio Device"
+msgstr "停止虚拟音频设备"
+
+#: usr/share/ubuntustudio-audio-config/main.py:426
+msgid "START Dummy Audio Device"
+msgstr "启动虚拟音频设备"
+
+#: usr/share/ubuntustudio-audio-config/main.py:431
+msgid "Configure Current Audio Configuration"
+msgstr "配置当前音频设置"
+
+#: usr/share/ubuntustudio-audio-config/main.py:436
+msgid "Change Kernel Boot Parameters"
+msgstr "更改内核启动参数"
+
+#: usr/share/ubuntustudio-audio-config/main.py:453
+msgid "What would you like to do?"
+msgstr "您想要执行什么操作？"
+
+#: usr/share/ubuntustudio-audio-config/main.py:455
+msgid "Continue"
+msgstr "继续"
+
+#: usr/share/ubuntustudio-audio-config/main.py:456
+msgid "Close"
+msgstr "关闭"
+
+#: usr/share/ubuntustudio-audio-config/ui/gtk_ui.py:80
+msgid "OK"
+msgstr "确定"

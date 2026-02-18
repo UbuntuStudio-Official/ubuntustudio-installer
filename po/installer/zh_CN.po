@@ -1,0 +1,133 @@
+# Simplified Chinese translation for ubuntustudio-installer
+# Copyright (C) 2026 Ubuntu Studio
+# This file is distributed under the same license as the ubuntustudio-installer package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ubuntustudio-installer 1.0\n"
+"Report-Msgid-Bugs-To: noreply@example.com\n"
+"POT-Creation-Date: 2026-02-17 14:45-0800\n"
+"PO-Revision-Date: 2026-02-17 16:00-0800\n"
+"Last-Translator: Ubuntu Studio Team <ubuntu-studio-devel@lists.ubuntu.com>\n"
+"Language-Team: Chinese (Simplified) <i18n-zh@googlegroups.com>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: usr/share/ubuntustudio-installer/backend.py:23
+msgid "Ubuntu Studio Installer"
+msgstr "Ubuntu Studio 安装程序"
+
+#: usr/share/ubuntustudio-installer/main.py:65
+msgid ""
+"ERROR: Neither GTK 4 (python3-gi + gir1.2-adw-1) nor PyQt6 (python3-pyqt6) "
+"is available."
+msgstr ""
+"错误：GTK 4（python3-gi + gir1.2-adw-1）和 PyQt6（python3-pyqt6）均不可用。"
+
+#: usr/share/ubuntustudio-installer/main.py:82
+msgid "Updating package cache…"
+msgstr "正在更新软件包缓存…"
+
+#: usr/share/ubuntustudio-installer/main.py:94
+msgid "Building Package Table…"
+msgstr "正在构建软件包列表…"
+
+#: usr/share/ubuntustudio-installer/main.py:99
+msgid "Failed to build the package table."
+msgstr "构建软件包列表失败。"
+
+#: usr/share/ubuntustudio-installer/main.py:115
+msgid "Select or deselect package(s) to modify installation status."
+msgstr "选择或取消选择软件包以修改安装状态。"
+
+#: usr/share/ubuntustudio-installer/main.py:119
+msgid "Modify Installed Package Selection"
+msgstr "修改已安装的软件包选择"
+
+#: usr/share/ubuntustudio-installer/main.py:120
+msgid "Close"
+msgstr "关闭"
+
+#: usr/share/ubuntustudio-installer/main.py:136
+#, python-brace-format
+msgid ""
+"The following packages will be installed by this action:\n"
+"\n"
+"{packages}\n"
+"\n"
+"You may be asked for your password more than once.\n"
+"Do you wish to continue?"
+msgstr ""
+"以下软件包将通过此操作进行安装：\n"
+"\n"
+"{packages}\n"
+"\n"
+"系统可能会多次要求您输入密码。\n"
+"是否继续？"
+
+#: usr/share/ubuntustudio-installer/main.py:145
+#: usr/share/ubuntustudio-installer/main.py:203
+msgid "Continue"
+msgstr "继续"
+
+#: usr/share/ubuntustudio-installer/main.py:146
+#: usr/share/ubuntustudio-installer/main.py:204
+msgid "Skip/Go Back"
+msgstr "跳过/返回"
+
+#: usr/share/ubuntustudio-installer/main.py:157
+msgid "Installing packages…"
+msgstr "正在安装软件包…"
+
+#: usr/share/ubuntustudio-installer/main.py:164
+msgid "Package installation failed."
+msgstr "软件包安装失败。"
+
+#: usr/share/ubuntustudio-installer/main.py:172
+msgid ""
+"Please log out and log in for proper audio configuration to take effect."
+msgstr "请注销并重新登录，以使音频配置生效。"
+
+#: usr/share/ubuntustudio-installer/main.py:190
+#, python-brace-format
+msgid ""
+"The following packages may be removed by this action:\n"
+"\n"
+"{dep_list}\n"
+"\n"
+"If you do not wish to have any one of these individual packages removed, "
+"simply reinstall them. No settings are being removed by uninstallation. "
+"Additionally, some of these packages may be required by other packages and "
+"may not be uninstalled, so parts of this list may not apply to you."
+msgstr ""
+"以下软件包可能会因此操作而被移除：\n"
+"\n"
+"{dep_list}\n"
+"\n"
+"如果您不希望移除其中某个软件包，只需重新安装即可。卸载操作不会删除任何设置。"
+"此外，部分软件包可能被其他软件包所依赖而无法卸载，因此此列表中的部分内容可能"
+"不适用于您。"
+
+#: usr/share/ubuntustudio-installer/main.py:208
+msgid "Removing packages…"
+msgstr "正在移除软件包…"
+
+#: usr/share/ubuntustudio-installer/ui/gtk_ui.py:80
+msgid "OK"
+msgstr "确定"
+
+#: usr/share/ubuntustudio-installer/ui/gtk_ui.py:394
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:277
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:292
+msgid "Show Details"
+msgstr "显示详情"
+
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:48
+msgid "Ubuntu Studio Audio Configuration"
+msgstr "Ubuntu Studio 音频配置"
+
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:296
+msgid "Hide Details"
+msgstr "隐藏详情"

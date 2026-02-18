@@ -1,0 +1,322 @@
+# Czech translation for ubuntustudio-audio-config.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the ubuntustudio-installer package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ubuntustudio-installer 1.0\n"
+"Report-Msgid-Bugs-To: noreply@example.com\n"
+"POT-Creation-Date: 2026-02-17 14:45-0800\n"
+"PO-Revision-Date: 2026-02-17 14:45-0800\n"
+"Last-Translator: \n"
+"Language-Team: Czech\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n>=2 && n<=4 ? 1 : 2);\n"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:36
+msgid "Don't restrict self connect requests (default)"
+msgstr "Neomezovat požadavky na vlastní připojení (výchozí)"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:37
+msgid "Fail self connect requests to external ports only"
+msgstr "Odmítnout požadavky na vlastní připojení pouze k externím portům"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:38
+msgid "Ignore self connect requests to external ports only"
+msgstr "Ignorovat požadavky na vlastní připojení pouze k externím portům"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:39
+msgid "Fail all self connect requests"
+msgstr "Odmítnout všechny požadavky na vlastní připojení"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:40
+msgid "Ignore all self connect requests"
+msgstr "Ignorovat všechny požadavky na vlastní připojení"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:44
+msgid "Show the Monitor client and its ports."
+msgstr "Zobrazit klienta Monitor a jeho porty."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:45
+msgid ""
+"Exposes the capture ports and monitor ports on the same JACK device client."
+msgstr ""
+"Zpřístupní porty pro záznam a monitorovací porty na stejném klientovi "
+"zařízení JACK."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:46
+msgid "Show the MIDI clients and their ports."
+msgstr "Zobrazit klienty MIDI a jejich porty."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:47
+msgid "Use shorter names for the device client name."
+msgstr "Použít kratší názvy pro název klienta zařízení."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:52
+#: usr/share/ubuntustudio-audio-config/ui/qt_ui.py:119
+msgid "Ubuntu Studio Audio Configuration"
+msgstr "Konfigurace zvuku Ubuntu Studio"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:110
+msgid "Makes the kernel fully-preemptible, best for lowlatency workloads"
+msgstr "Nastaví jádro jako plně preemptivní, nejlepší pro úlohy s nízkou latencí"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:111
+msgid ""
+"Forces interrupt handlers to run in a threaded context, reducing buffer xruns"
+msgstr ""
+"Vynutí běh obsluh přerušení ve vláknech, čímž se sníží počet výpadků "
+"vyrovnávací paměti (xruns)"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:112
+msgid ""
+"Offloads Read-Copy-Update (RCU) callbacks from all CPUs to dedicated kernel "
+"threads, improves real-time performance."
+msgstr ""
+"Přesune zpětná volání Read-Copy-Update (RCU) ze všech CPU do vyhrazených "
+"vláken jádra, zlepšuje výkon v reálném čase."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:113
+msgid "Reduces noise in latency critical applications such as virtualization"
+msgstr "Snižuje šum v aplikacích kritických na latenci, jako je virtualizace"
+
+#: usr/share/ubuntustudio-audio-config/main.py:101
+msgid ""
+"ERROR: Neither GTK 4 (python3-gi + gir1.2-adw-1) nor PyQt6 (python3-pyqt6) "
+"is available."
+msgstr ""
+"CHYBA: Není k dispozici ani GTK 4 (python3-gi + gir1.2-adw-1), ani PyQt6 "
+"(python3-pyqt6)."
+
+#: usr/share/ubuntustudio-audio-config/main.py:123
+msgid ""
+"You have the PipeWire Settings Plasma Widget installed.\n"
+"Use that to change the PipeWire Quantum & Sample Rate.\n"
+"(This is recommended if you are using KDE Plasma Desktop)\n"
+"You can find it in your system tray or add it to your panel."
+msgstr ""
+"Máte nainstalovaný widget PipeWire Settings pro Plasma.\n"
+"Použijte jej ke změně PipeWire Quantum a vzorkovací frekvence.\n"
+"(Toto je doporučeno, pokud používáte KDE Plasma Desktop)\n"
+"Najdete jej v systémové liště nebo jej můžete přidat na panel."
+
+#: usr/share/ubuntustudio-audio-config/main.py:132
+msgid ""
+"You have the PipeWire Settings GNOME Shell Extension installed.\n"
+"Use that to change the PipeWire Quantum & Sample Rate.\n"
+"(This is recommended if you are using GNOME Shell)\n"
+"You can find it in Extension Manager if it's not already\n"
+"on your panel."
+msgstr ""
+"Máte nainstalované rozšíření PipeWire Settings pro GNOME Shell.\n"
+"Použijte jej ke změně PipeWire Quantum a vzorkovací frekvence.\n"
+"(Toto je doporučeno, pokud používáte GNOME Shell)\n"
+"Najdete jej ve Správci rozšíření, pokud již není\n"
+"na vašem panelu."
+
+#: usr/share/ubuntustudio-audio-config/main.py:149
+msgid ""
+"Select the Buffer Size and Sample Rate for PipeWire\n"
+"Quantum configuration.\n"
+"\n"
+"If you're not sure what to do here, it's best to leave\n"
+"the current settings in place.\n"
+"\n"
+"Note: Defaults are controlled via the\n"
+"ubuntustudio-pwjack-config terminal command"
+msgstr ""
+"Vyberte velikost vyrovnávací paměti a vzorkovací frekvenci\n"
+"pro konfiguraci PipeWire Quantum.\n"
+"\n"
+"Pokud si nejste jisti, co zde nastavit, je nejlepší ponechat\n"
+"aktuální nastavení beze změny.\n"
+"\n"
+"Poznámka: Výchozí hodnoty se nastavují pomocí\n"
+"terminálového příkazu ubuntustudio-pwjack-config"
+
+#: usr/share/ubuntustudio-audio-config/main.py:157
+msgid "Buffer Size"
+msgstr "Velikost vyrovnávací paměti"
+
+#: usr/share/ubuntustudio-audio-config/main.py:162
+msgid "Sample Rate (Hz)"
+msgstr "Vzorkovací frekvence (Hz)"
+
+#: usr/share/ubuntustudio-audio-config/main.py:167
+#: usr/share/ubuntustudio-audio-config/main.py:192
+msgid "Next"
+msgstr "Další"
+
+#: usr/share/ubuntustudio-audio-config/main.py:168
+#: usr/share/ubuntustudio-audio-config/main.py:193
+#: usr/share/ubuntustudio-audio-config/main.py:216
+msgid "Cancel"
+msgstr "Zrušit"
+
+#: usr/share/ubuntustudio-audio-config/main.py:190
+msgid "Select which JACK plugin options you would like"
+msgstr "Vyberte, které volby zásuvného modulu JACK chcete"
+
+#: usr/share/ubuntustudio-audio-config/main.py:213
+msgid ""
+"Select the self-connect mode. If you don't know what this is, leave it alone."
+msgstr ""
+"Vyberte režim vlastního připojení. Pokud nevíte, co to je, ponechte "
+"beze změny."
+
+#: usr/share/ubuntustudio-audio-config/main.py:215
+msgid "Apply"
+msgstr "Použít"
+
+#: usr/share/ubuntustudio-audio-config/main.py:243
+msgid ""
+"JACK configuration applied.\n"
+"\n"
+"Buffer and Sample Rate are managed by your\n"
+"desktop widget / extension."
+msgstr ""
+"Konfigurace JACK byla použita.\n"
+"\n"
+"Vyrovnávací paměť a vzorkovací frekvence jsou spravovány\n"
+"vaším widgetem / rozšířením na ploše."
+
+#: usr/share/ubuntustudio-audio-config/main.py:250
+#, python-brace-format
+msgid ""
+"Configuration applied.\n"
+"\n"
+"Buffer Size: {buf}\n"
+"Sample Rate: {rate} Hz"
+msgstr ""
+"Konfigurace byla použita.\n"
+"\n"
+"Velikost vyrovnávací paměti: {buf}\n"
+"Vzorkovací frekvence: {rate} Hz"
+
+#: usr/share/ubuntustudio-audio-config/main.py:289
+msgid ""
+"Select which kernel boot parameters you would like. Default is first three."
+msgstr ""
+"Vyberte, které parametry spouštění jádra chcete. Výchozí jsou první tři."
+
+#: usr/share/ubuntustudio-audio-config/main.py:291
+msgid "Apply (Password Required)"
+msgstr "Použít (vyžadováno heslo)"
+
+#: usr/share/ubuntustudio-audio-config/main.py:292
+msgid "Back"
+msgstr "Zpět"
+
+#: usr/share/ubuntustudio-audio-config/main.py:306
+msgid "Applying boot parameters…"
+msgstr "Aplikují se parametry spouštění…"
+
+#: usr/share/ubuntustudio-audio-config/main.py:312
+#: usr/share/ubuntustudio-audio-config/main.py:416
+msgid "You must restart your computer for these changes to take effect."
+msgstr "Aby se změny projevily, musíte restartovat počítač."
+
+#: usr/share/ubuntustudio-audio-config/main.py:317
+msgid "An error has occurred or action was cancelled."
+msgstr "Došlo k chybě nebo byla akce zrušena."
+
+#: usr/share/ubuntustudio-audio-config/main.py:327
+msgid ""
+"Sometimes, you may wish to enable a dummy audio device for your system audio "
+"or an audio application so that you don't inadvertently feed that to your "
+"main output or draw from your main input. This can be useful when you wish "
+"to send a music application to your DAW or other mixer without sending to "
+"your main system output. There may be other workflow reasons as well.\n"
+"\n"
+"Do you wish to start a stereo dummy audio device?"
+msgstr ""
+"Někdy můžete chtít povolit fiktivní zvukové zařízení pro systémový zvuk "
+"nebo zvukovou aplikaci, abyste neúmyslně nepřivedli zvuk na hlavní výstup "
+"nebo neodebírali z hlavního vstupu. To může být užitečné, když chcete "
+"odeslat hudební aplikaci do vašeho DAW nebo jiného mixéru bez odesílání "
+"na hlavní systémový výstup. Mohou existovat i další důvody pracovního "
+"postupu.\n"
+"\n"
+"Chcete spustit stereofonní fiktivní zvukové zařízení?"
+
+#: usr/share/ubuntustudio-audio-config/main.py:335
+msgid "Yes"
+msgstr "Ano"
+
+#: usr/share/ubuntustudio-audio-config/main.py:335
+msgid "Go Back"
+msgstr "Přejít zpět"
+
+#: usr/share/ubuntustudio-audio-config/main.py:339
+#: usr/share/ubuntustudio-audio-config/main.py:349
+msgid "Would you like the dummy audio device to start at login?"
+msgstr "Chcete, aby se fiktivní zvukové zařízení spouštělo při přihlášení?"
+
+#: usr/share/ubuntustudio-audio-config/main.py:345
+msgid "Would you like to stop the dummy audio device?"
+msgstr "Chcete zastavit fiktivní zvukové zařízení?"
+
+#: usr/share/ubuntustudio-audio-config/main.py:359
+#: usr/share/ubuntustudio-audio-config/main.py:383
+msgid "An error has occurred."
+msgstr "Došlo k chybě."
+
+#: usr/share/ubuntustudio-audio-config/main.py:375
+msgid ""
+"Your system and/or user configuration is not optimally configured for audio "
+"production. In order to fix this, a system restart will be required."
+msgstr ""
+"Váš systém a/nebo uživatelská konfigurace není optimálně nastavena pro "
+"produkci zvuku. K nápravě bude nutný restart systému."
+
+#: usr/share/ubuntustudio-audio-config/main.py:409
+msgid ""
+"A default Ubuntu Studio audio configuration package could not be found. An "
+"audio configuration package will now be installed."
+msgstr ""
+"Výchozí balíček konfigurace zvuku Ubuntu Studio nebyl nalezen. Nyní bude "
+"nainstalován balíček pro konfiguraci zvuku."
+
+#: usr/share/ubuntustudio-audio-config/main.py:421
+msgid "DISABLE PipeWire-JACK (to use JACKd2 with QJackCtl, for Advanced Users)"
+msgstr "ZAKÁZAT PipeWire-JACK (pro použití JACKd2 s QJackCtl, pro pokročilé uživatele)"
+
+#: usr/share/ubuntustudio-audio-config/main.py:423
+msgid "ENABLE PipeWire-JACK (Default Configuration)"
+msgstr "POVOLIT PipeWire-JACK (výchozí konfigurace)"
+
+#: usr/share/ubuntustudio-audio-config/main.py:426
+msgid "STOP Dummy Audio Device"
+msgstr "ZASTAVIT fiktivní zvukové zařízení"
+
+#: usr/share/ubuntustudio-audio-config/main.py:426
+msgid "START Dummy Audio Device"
+msgstr "SPUSTIT fiktivní zvukové zařízení"
+
+#: usr/share/ubuntustudio-audio-config/main.py:431
+msgid "Configure Current Audio Configuration"
+msgstr "Konfigurovat aktuální nastavení zvuku"
+
+#: usr/share/ubuntustudio-audio-config/main.py:436
+msgid "Change Kernel Boot Parameters"
+msgstr "Změnit parametry spouštění jádra"
+
+#: usr/share/ubuntustudio-audio-config/main.py:453
+msgid "What would you like to do?"
+msgstr "Co chcete udělat?"
+
+#: usr/share/ubuntustudio-audio-config/main.py:455
+msgid "Continue"
+msgstr "Pokračovat"
+
+#: usr/share/ubuntustudio-audio-config/main.py:456
+msgid "Close"
+msgstr "Zavřít"
+
+#: usr/share/ubuntustudio-audio-config/ui/gtk_ui.py:80
+msgid "OK"
+msgstr "OK"

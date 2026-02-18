@@ -7,8 +7,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ubuntustudio-installer 1.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-17 07:18-0800\n"
+"Report-Msgid-Bugs-To: noreply@example.com\n"
+"POT-Creation-Date: 2026-02-17 14:45-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,40 +17,41 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: usr/share/ubuntustudio-installer/main.py:74
+#: usr/share/ubuntustudio-installer/backend.py:23
+msgid "Ubuntu Studio Installer"
+msgstr ""
+
+#: usr/share/ubuntustudio-installer/main.py:65
 msgid ""
 "ERROR: Neither GTK 4 (python3-gi + gir1.2-adw-1) nor PyQt6 (python3-pyqt6) "
 "is available."
 msgstr ""
 
-#: usr/share/ubuntustudio-installer/main.py:93
+#: usr/share/ubuntustudio-installer/main.py:82
 msgid "Updating package cache…"
 msgstr ""
 
-#: usr/share/ubuntustudio-installer/main.py:105
+#: usr/share/ubuntustudio-installer/main.py:94
 msgid "Building Package Table…"
 msgstr ""
 
-#: usr/share/ubuntustudio-installer/main.py:110
+#: usr/share/ubuntustudio-installer/main.py:99
 msgid "Failed to build the package table."
 msgstr ""
 
-#: usr/share/ubuntustudio-installer/main.py:126
-msgid ""
-"Select or deselect package(s) to modify installation status.\n"
-"NOTE: Installing ubuntustudio-pulseaudio-config will remove the\n"
-"pipewire configuration and vice-versa."
+#: usr/share/ubuntustudio-installer/main.py:115
+msgid "Select or deselect package(s) to modify installation status."
 msgstr ""
 
-#: usr/share/ubuntustudio-installer/main.py:130
+#: usr/share/ubuntustudio-installer/main.py:119
 msgid "Modify Installed Package Selection"
 msgstr ""
 
-#: usr/share/ubuntustudio-installer/main.py:131
+#: usr/share/ubuntustudio-installer/main.py:120
 msgid "Close"
 msgstr ""
 
-#: usr/share/ubuntustudio-installer/main.py:147
+#: usr/share/ubuntustudio-installer/main.py:136
 #, python-brace-format
 msgid ""
 "The following packages will be installed by this action:\n"
@@ -61,30 +62,30 @@ msgid ""
 "Do you wish to continue?"
 msgstr ""
 
-#: usr/share/ubuntustudio-installer/main.py:156
-#: usr/share/ubuntustudio-installer/main.py:212
+#: usr/share/ubuntustudio-installer/main.py:145
+#: usr/share/ubuntustudio-installer/main.py:203
 msgid "Continue"
 msgstr ""
 
-#: usr/share/ubuntustudio-installer/main.py:157
-#: usr/share/ubuntustudio-installer/main.py:213
+#: usr/share/ubuntustudio-installer/main.py:146
+#: usr/share/ubuntustudio-installer/main.py:204
 msgid "Skip/Go Back"
 msgstr ""
 
-#: usr/share/ubuntustudio-installer/main.py:166
+#: usr/share/ubuntustudio-installer/main.py:157
 msgid "Installing packages…"
 msgstr ""
 
-#: usr/share/ubuntustudio-installer/main.py:173
+#: usr/share/ubuntustudio-installer/main.py:164
 msgid "Package installation failed."
 msgstr ""
 
-#: usr/share/ubuntustudio-installer/main.py:181
+#: usr/share/ubuntustudio-installer/main.py:172
 msgid ""
 "Please log out and log in for proper audio configuration to take effect."
 msgstr ""
 
-#: usr/share/ubuntustudio-installer/main.py:199
+#: usr/share/ubuntustudio-installer/main.py:190
 #, python-brace-format
 msgid ""
 "The following packages may be removed by this action:\n"
@@ -97,19 +98,24 @@ msgid ""
 "may not be uninstalled, so parts of this list may not apply to you."
 msgstr ""
 
-#: usr/share/ubuntustudio-installer/main.py:217
+#: usr/share/ubuntustudio-installer/main.py:208
 msgid "Removing packages…"
 msgstr ""
 
-#: usr/share/ubuntustudio-installer/backend.py:19
-msgid "Ubuntu Studio Installer"
+#: usr/share/ubuntustudio-installer/ui/gtk_ui.py:80
+msgid "OK"
 msgstr ""
 
-#: usr/share/ubuntustudio-installer/ui/gtk_ui.py
-#: usr/share/ubuntustudio-installer/ui/qt_ui.py
+#: usr/share/ubuntustudio-installer/ui/gtk_ui.py:394
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:277
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:292
 msgid "Show Details"
 msgstr ""
 
-#: usr/share/ubuntustudio-installer/ui/qt_ui.py
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:48
+msgid "Ubuntu Studio Audio Configuration"
+msgstr ""
+
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:296
 msgid "Hide Details"
 msgstr ""

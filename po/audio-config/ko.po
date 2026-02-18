@@ -1,0 +1,319 @@
+# Korean translation for ubuntustudio-audio-config.
+# Copyright (C) 2026 Ubuntu Studio Developers
+# This file is distributed under the same license as the ubuntustudio-installer package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ubuntustudio-installer 1.0\n"
+"Report-Msgid-Bugs-To: noreply@example.com\n"
+"POT-Creation-Date: 2026-02-17 14:45-0800\n"
+"PO-Revision-Date: 2026-02-17 14:45-0800\n"
+"Last-Translator: Ubuntu Studio Developers <ubuntu-studio-devel@lists.ubuntu."
+"com>\n"
+"Language-Team: Korean <ko@li.org>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:36
+msgid "Don't restrict self connect requests (default)"
+msgstr "자체 연결 요청을 제한하지 않음 (기본값)"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:37
+msgid "Fail self connect requests to external ports only"
+msgstr "외부 포트에 대한 자체 연결 요청만 실패 처리"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:38
+msgid "Ignore self connect requests to external ports only"
+msgstr "외부 포트에 대한 자체 연결 요청만 무시"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:39
+msgid "Fail all self connect requests"
+msgstr "모든 자체 연결 요청 실패 처리"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:40
+msgid "Ignore all self connect requests"
+msgstr "모든 자체 연결 요청 무시"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:44
+msgid "Show the Monitor client and its ports."
+msgstr "Monitor 클라이언트와 해당 포트를 표시합니다."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:45
+msgid ""
+"Exposes the capture ports and monitor ports on the same JACK device client."
+msgstr ""
+"동일한 JACK 장치 클라이언트에서 캡처 포트와 모니터 포트를 노출합니다."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:46
+msgid "Show the MIDI clients and their ports."
+msgstr "MIDI 클라이언트와 해당 포트를 표시합니다."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:47
+msgid "Use shorter names for the device client name."
+msgstr "장치 클라이언트 이름에 짧은 이름을 사용합니다."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:52
+#: usr/share/ubuntustudio-audio-config/ui/qt_ui.py:119
+msgid "Ubuntu Studio Audio Configuration"
+msgstr "Ubuntu Studio 오디오 설정"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:110
+msgid "Makes the kernel fully-preemptible, best for lowlatency workloads"
+msgstr "커널을 완전 선점형으로 만들어 저지연 작업에 최적화합니다"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:111
+msgid ""
+"Forces interrupt handlers to run in a threaded context, reducing buffer xruns"
+msgstr ""
+"인터럽트 핸들러를 스레드 컨텍스트에서 실행하여 버퍼 xrun을 줄입니다"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:112
+msgid ""
+"Offloads Read-Copy-Update (RCU) callbacks from all CPUs to dedicated kernel "
+"threads, improves real-time performance."
+msgstr ""
+"모든 CPU에서 Read-Copy-Update (RCU) 콜백을 전용 커널 스레드로 오프로드하여 "
+"실시간 성능을 향상시킵니다."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:113
+msgid "Reduces noise in latency critical applications such as virtualization"
+msgstr "가상화 등 지연 시간에 민감한 애플리케이션에서 노이즈를 줄입니다"
+
+#: usr/share/ubuntustudio-audio-config/main.py:101
+msgid ""
+"ERROR: Neither GTK 4 (python3-gi + gir1.2-adw-1) nor PyQt6 (python3-pyqt6) "
+"is available."
+msgstr ""
+"오류: GTK 4 (python3-gi + gir1.2-adw-1) 및 PyQt6 (python3-pyqt6) 모두 "
+"사용할 수 없습니다."
+
+#: usr/share/ubuntustudio-audio-config/main.py:123
+msgid ""
+"You have the PipeWire Settings Plasma Widget installed.\n"
+"Use that to change the PipeWire Quantum & Sample Rate.\n"
+"(This is recommended if you are using KDE Plasma Desktop)\n"
+"You can find it in your system tray or add it to your panel."
+msgstr ""
+"PipeWire Settings Plasma 위젯이 설치되어 있습니다.\n"
+"이를 사용하여 PipeWire Quantum 및 샘플레이트를 변경하세요.\n"
+"(KDE Plasma 데스크톱을 사용하는 경우 권장됩니다)\n"
+"시스템 트레이에서 찾거나 패널에 추가할 수 있습니다."
+
+#: usr/share/ubuntustudio-audio-config/main.py:132
+msgid ""
+"You have the PipeWire Settings GNOME Shell Extension installed.\n"
+"Use that to change the PipeWire Quantum & Sample Rate.\n"
+"(This is recommended if you are using GNOME Shell)\n"
+"You can find it in Extension Manager if it's not already\n"
+"on your panel."
+msgstr ""
+"PipeWire Settings GNOME Shell 확장이 설치되어 있습니다.\n"
+"이를 사용하여 PipeWire Quantum 및 샘플레이트를 변경하세요.\n"
+"(GNOME Shell을 사용하는 경우 권장됩니다)\n"
+"패널에 아직 없다면 Extension Manager에서\n"
+"찾을 수 있습니다."
+
+#: usr/share/ubuntustudio-audio-config/main.py:149
+msgid ""
+"Select the Buffer Size and Sample Rate for PipeWire\n"
+"Quantum configuration.\n"
+"\n"
+"If you're not sure what to do here, it's best to leave\n"
+"the current settings in place.\n"
+"\n"
+"Note: Defaults are controlled via the\n"
+"ubuntustudio-pwjack-config terminal command"
+msgstr ""
+"PipeWire Quantum 설정을 위한 버퍼 크기와\n"
+"샘플레이트를 선택하세요.\n"
+"\n"
+"여기서 무엇을 해야 할지 모르겠다면 현재\n"
+"설정을 그대로 두는 것이 좋습니다.\n"
+"\n"
+"참고: 기본값은 터미널 명령어\n"
+"ubuntustudio-pwjack-config를 통해 제어됩니다"
+
+#: usr/share/ubuntustudio-audio-config/main.py:157
+msgid "Buffer Size"
+msgstr "버퍼 크기"
+
+#: usr/share/ubuntustudio-audio-config/main.py:162
+msgid "Sample Rate (Hz)"
+msgstr "샘플레이트 (Hz)"
+
+#: usr/share/ubuntustudio-audio-config/main.py:167
+#: usr/share/ubuntustudio-audio-config/main.py:192
+msgid "Next"
+msgstr "다음"
+
+#: usr/share/ubuntustudio-audio-config/main.py:168
+#: usr/share/ubuntustudio-audio-config/main.py:193
+#: usr/share/ubuntustudio-audio-config/main.py:216
+msgid "Cancel"
+msgstr "취소"
+
+#: usr/share/ubuntustudio-audio-config/main.py:190
+msgid "Select which JACK plugin options you would like"
+msgstr "원하는 JACK 플러그인 옵션을 선택하세요"
+
+#: usr/share/ubuntustudio-audio-config/main.py:213
+msgid ""
+"Select the self-connect mode. If you don't know what this is, leave it alone."
+msgstr ""
+"자체 연결 모드를 선택하세요. 이것이 무엇인지 모르면 그대로 두세요."
+
+#: usr/share/ubuntustudio-audio-config/main.py:215
+msgid "Apply"
+msgstr "적용"
+
+#: usr/share/ubuntustudio-audio-config/main.py:243
+msgid ""
+"JACK configuration applied.\n"
+"\n"
+"Buffer and Sample Rate are managed by your\n"
+"desktop widget / extension."
+msgstr ""
+"JACK 설정이 적용되었습니다.\n"
+"\n"
+"버퍼 크기와 샘플레이트는 데스크톱\n"
+"위젯 / 확장으로 관리됩니다."
+
+#: usr/share/ubuntustudio-audio-config/main.py:250
+#, python-brace-format
+msgid ""
+"Configuration applied.\n"
+"\n"
+"Buffer Size: {buf}\n"
+"Sample Rate: {rate} Hz"
+msgstr ""
+"설정이 적용되었습니다.\n"
+"\n"
+"버퍼 크기: {buf}\n"
+"샘플레이트: {rate} Hz"
+
+#: usr/share/ubuntustudio-audio-config/main.py:289
+msgid ""
+"Select which kernel boot parameters you would like. Default is first three."
+msgstr ""
+"원하는 커널 부팅 매개변수를 선택하세요. 기본값은 처음 세 개입니다."
+
+#: usr/share/ubuntustudio-audio-config/main.py:291
+msgid "Apply (Password Required)"
+msgstr "적용 (비밀번호 필요)"
+
+#: usr/share/ubuntustudio-audio-config/main.py:292
+msgid "Back"
+msgstr "뒤로"
+
+#: usr/share/ubuntustudio-audio-config/main.py:306
+msgid "Applying boot parameters…"
+msgstr "부팅 매개변수 적용 중…"
+
+#: usr/share/ubuntustudio-audio-config/main.py:312
+#: usr/share/ubuntustudio-audio-config/main.py:416
+msgid "You must restart your computer for these changes to take effect."
+msgstr "변경 사항을 적용하려면 컴퓨터를 다시 시작해야 합니다."
+
+#: usr/share/ubuntustudio-audio-config/main.py:317
+msgid "An error has occurred or action was cancelled."
+msgstr "오류가 발생했거나 작업이 취소되었습니다."
+
+#: usr/share/ubuntustudio-audio-config/main.py:327
+msgid ""
+"Sometimes, you may wish to enable a dummy audio device for your system audio "
+"or an audio application so that you don't inadvertently feed that to your "
+"main output or draw from your main input. This can be useful when you wish "
+"to send a music application to your DAW or other mixer without sending to "
+"your main system output. There may be other workflow reasons as well.\n"
+"\n"
+"Do you wish to start a stereo dummy audio device?"
+msgstr ""
+"시스템 오디오나 오디오 애플리케이션을 위해 더미 오디오 장치를 활성화하여 "
+"실수로 메인 출력에 전송하거나 메인 입력에서 수신하는 것을 방지할 수 "
+"있습니다. 이는 음악 애플리케이션의 출력을 메인 시스템 출력 대신 DAW나 다른 "
+"믹서로 보내고 싶을 때 유용합니다. 다른 워크플로우 상의 이유도 있을 수 "
+"있습니다.\n"
+"\n"
+"스테레오 더미 오디오 장치를 시작하시겠습니까?"
+
+#: usr/share/ubuntustudio-audio-config/main.py:335
+msgid "Yes"
+msgstr "예"
+
+#: usr/share/ubuntustudio-audio-config/main.py:335
+msgid "Go Back"
+msgstr "뒤로 가기"
+
+#: usr/share/ubuntustudio-audio-config/main.py:339
+#: usr/share/ubuntustudio-audio-config/main.py:349
+msgid "Would you like the dummy audio device to start at login?"
+msgstr "로그인 시 더미 오디오 장치를 시작하시겠습니까?"
+
+#: usr/share/ubuntustudio-audio-config/main.py:345
+msgid "Would you like to stop the dummy audio device?"
+msgstr "더미 오디오 장치를 중지하시겠습니까?"
+
+#: usr/share/ubuntustudio-audio-config/main.py:359
+#: usr/share/ubuntustudio-audio-config/main.py:383
+msgid "An error has occurred."
+msgstr "오류가 발생했습니다."
+
+#: usr/share/ubuntustudio-audio-config/main.py:375
+msgid ""
+"Your system and/or user configuration is not optimally configured for audio "
+"production. In order to fix this, a system restart will be required."
+msgstr ""
+"시스템 및/또는 사용자 설정이 오디오 제작에 최적화되어 있지 않습니다. "
+"이를 수정하려면 시스템을 다시 시작해야 합니다."
+
+#: usr/share/ubuntustudio-audio-config/main.py:409
+msgid ""
+"A default Ubuntu Studio audio configuration package could not be found. An "
+"audio configuration package will now be installed."
+msgstr ""
+"기본 Ubuntu Studio 오디오 설정 패키지를 찾을 수 없습니다. "
+"오디오 설정 패키지가 지금 설치됩니다."
+
+#: usr/share/ubuntustudio-audio-config/main.py:421
+msgid "DISABLE PipeWire-JACK (to use JACKd2 with QJackCtl, for Advanced Users)"
+msgstr ""
+"PipeWire-JACK 비활성화 (JACKd2와 QJackCtl 사용, 고급 사용자용)"
+
+#: usr/share/ubuntustudio-audio-config/main.py:423
+msgid "ENABLE PipeWire-JACK (Default Configuration)"
+msgstr "PipeWire-JACK 활성화 (기본 설정)"
+
+#: usr/share/ubuntustudio-audio-config/main.py:426
+msgid "STOP Dummy Audio Device"
+msgstr "더미 오디오 장치 중지"
+
+#: usr/share/ubuntustudio-audio-config/main.py:426
+msgid "START Dummy Audio Device"
+msgstr "더미 오디오 장치 시작"
+
+#: usr/share/ubuntustudio-audio-config/main.py:431
+msgid "Configure Current Audio Configuration"
+msgstr "현재 오디오 설정 구성"
+
+#: usr/share/ubuntustudio-audio-config/main.py:436
+msgid "Change Kernel Boot Parameters"
+msgstr "커널 부팅 매개변수 변경"
+
+#: usr/share/ubuntustudio-audio-config/main.py:453
+msgid "What would you like to do?"
+msgstr "무엇을 하시겠습니까?"
+
+#: usr/share/ubuntustudio-audio-config/main.py:455
+msgid "Continue"
+msgstr "계속"
+
+#: usr/share/ubuntustudio-audio-config/main.py:456
+msgid "Close"
+msgstr "닫기"
+
+#: usr/share/ubuntustudio-audio-config/ui/gtk_ui.py:80
+msgid "OK"
+msgstr "확인"

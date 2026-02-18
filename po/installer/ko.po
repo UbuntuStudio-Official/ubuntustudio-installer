@@ -1,0 +1,137 @@
+# Korean translation for ubuntustudio-installer
+# Copyright (C) 2026 Ubuntu Studio
+# This file is distributed under the same license as the ubuntustudio-installer package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ubuntustudio-installer 1.0\n"
+"Report-Msgid-Bugs-To: noreply@example.com\n"
+"POT-Creation-Date: 2026-02-17 14:45-0800\n"
+"PO-Revision-Date: 2026-02-17 16:00-0800\n"
+"Last-Translator: Ubuntu Studio Team <ubuntu-studio-devel@lists.ubuntu.com>\n"
+"Language-Team: Korean <translation-team-ko@lists.sourceforge.net>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/share/ubuntustudio-installer/backend.py:23
+msgid "Ubuntu Studio Installer"
+msgstr "Ubuntu Studio 설치 프로그램"
+
+#: usr/share/ubuntustudio-installer/main.py:65
+msgid ""
+"ERROR: Neither GTK 4 (python3-gi + gir1.2-adw-1) nor PyQt6 (python3-pyqt6) "
+"is available."
+msgstr ""
+"오류: GTK 4 (python3-gi + gir1.2-adw-1) 및 PyQt6 (python3-pyqt6) 모두 "
+"사용할 수 없습니다."
+
+#: usr/share/ubuntustudio-installer/main.py:82
+msgid "Updating package cache…"
+msgstr "패키지 캐시를 업데이트하는 중…"
+
+#: usr/share/ubuntustudio-installer/main.py:94
+msgid "Building Package Table…"
+msgstr "패키지 목록을 작성하는 중…"
+
+#: usr/share/ubuntustudio-installer/main.py:99
+msgid "Failed to build the package table."
+msgstr "패키지 목록을 작성하지 못했습니다."
+
+#: usr/share/ubuntustudio-installer/main.py:115
+msgid "Select or deselect package(s) to modify installation status."
+msgstr "패키지를 선택하거나 선택 해제하여 설치 상태를 변경합니다."
+
+#: usr/share/ubuntustudio-installer/main.py:119
+msgid "Modify Installed Package Selection"
+msgstr "설치된 패키지 선택 변경"
+
+#: usr/share/ubuntustudio-installer/main.py:120
+msgid "Close"
+msgstr "닫기"
+
+#: usr/share/ubuntustudio-installer/main.py:136
+#, python-brace-format
+msgid ""
+"The following packages will be installed by this action:\n"
+"\n"
+"{packages}\n"
+"\n"
+"You may be asked for your password more than once.\n"
+"Do you wish to continue?"
+msgstr ""
+"이 작업으로 다음 패키지가 설치됩니다:\n"
+"\n"
+"{packages}\n"
+"\n"
+"비밀번호를 여러 번 입력해야 할 수 있습니다.\n"
+"계속하시겠습니까?"
+
+#: usr/share/ubuntustudio-installer/main.py:145
+#: usr/share/ubuntustudio-installer/main.py:203
+msgid "Continue"
+msgstr "계속"
+
+#: usr/share/ubuntustudio-installer/main.py:146
+#: usr/share/ubuntustudio-installer/main.py:204
+msgid "Skip/Go Back"
+msgstr "건너뛰기/돌아가기"
+
+#: usr/share/ubuntustudio-installer/main.py:157
+msgid "Installing packages…"
+msgstr "패키지를 설치하는 중…"
+
+#: usr/share/ubuntustudio-installer/main.py:164
+msgid "Package installation failed."
+msgstr "패키지 설치에 실패했습니다."
+
+#: usr/share/ubuntustudio-installer/main.py:172
+msgid ""
+"Please log out and log in for proper audio configuration to take effect."
+msgstr ""
+"올바른 오디오 구성을 적용하려면 로그아웃한 후 다시 로그인하십시오."
+
+#: usr/share/ubuntustudio-installer/main.py:190
+#, python-brace-format
+msgid ""
+"The following packages may be removed by this action:\n"
+"\n"
+"{dep_list}\n"
+"\n"
+"If you do not wish to have any one of these individual packages removed, "
+"simply reinstall them. No settings are being removed by uninstallation. "
+"Additionally, some of these packages may be required by other packages and "
+"may not be uninstalled, so parts of this list may not apply to you."
+msgstr ""
+"이 작업으로 다음 패키지가 제거될 수 있습니다:\n"
+"\n"
+"{dep_list}\n"
+"\n"
+"이 중 특정 패키지가 제거되는 것을 원하지 않으시면 해당 패키지를 다시 "
+"설치하십시오. 제거 시 설정은 삭제되지 않습니다. 또한 이 패키지 중 일부는 "
+"다른 패키지에서 필요로 하여 제거되지 않을 수 있으므로 이 목록의 일부 항목은 "
+"해당되지 않을 수 있습니다."
+
+#: usr/share/ubuntustudio-installer/main.py:208
+msgid "Removing packages…"
+msgstr "패키지를 제거하는 중…"
+
+#: usr/share/ubuntustudio-installer/ui/gtk_ui.py:80
+msgid "OK"
+msgstr "확인"
+
+#: usr/share/ubuntustudio-installer/ui/gtk_ui.py:394
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:277
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:292
+msgid "Show Details"
+msgstr "세부 정보 표시"
+
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:48
+msgid "Ubuntu Studio Audio Configuration"
+msgstr "Ubuntu Studio 오디오 구성"
+
+#: usr/share/ubuntustudio-installer/ui/qt_ui.py:296
+msgid "Hide Details"
+msgstr "세부 정보 숨기기"

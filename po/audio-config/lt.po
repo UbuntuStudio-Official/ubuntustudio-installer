@@ -1,0 +1,326 @@
+# Lithuanian translation for ubuntustudio-audio-config.
+# Copyright (C) 2026 Ubuntu Studio Developers
+# This file is distributed under the same license as the ubuntustudio-installer package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ubuntustudio-installer 1.0\n"
+"Report-Msgid-Bugs-To: noreply@example.com\n"
+"POT-Creation-Date: 2026-02-17 14:45-0800\n"
+"PO-Revision-Date: 2026-02-17 08:00-0800\n"
+"Last-Translator: Ubuntu Studio Developers <ubuntu-studio-devel@lists.ubuntu."
+"com>\n"
+"Language-Team: Lithuanian\n"
+"Language: lt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:36
+msgid "Don't restrict self connect requests (default)"
+msgstr "Neriboti savijungos užklausų (numatytasis)"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:37
+msgid "Fail self connect requests to external ports only"
+msgstr "Atmesti savijungos užklausas tik į išorinius prievadus"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:38
+msgid "Ignore self connect requests to external ports only"
+msgstr "Ignoruoti savijungos užklausas tik į išorinius prievadus"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:39
+msgid "Fail all self connect requests"
+msgstr "Atmesti visas savijungos užklausas"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:40
+msgid "Ignore all self connect requests"
+msgstr "Ignoruoti visas savijungos užklausas"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:44
+msgid "Show the Monitor client and its ports."
+msgstr "Rodyti monitoriaus klientą ir jo prievadus."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:45
+msgid ""
+"Exposes the capture ports and monitor ports on the same JACK device client."
+msgstr ""
+"Atskleidžia įrašymo ir monitoriaus prievadus tame pačiame JACK įrenginio "
+"kliente."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:46
+msgid "Show the MIDI clients and their ports."
+msgstr "Rodyti MIDI klientus ir jų prievadus."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:47
+msgid "Use shorter names for the device client name."
+msgstr "Naudoti trumpesnius įrenginio kliento pavadinimus."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:52
+#: usr/share/ubuntustudio-audio-config/ui/qt_ui.py:119
+msgid "Ubuntu Studio Audio Configuration"
+msgstr "„Ubuntu Studio“ garso konfigūracija"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:110
+msgid "Makes the kernel fully-preemptible, best for lowlatency workloads"
+msgstr ""
+"Padaro branduolį visiškai pertraukiamą, geriausiai tinka mažo vėlinimo "
+"darbo krūviams"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:111
+msgid ""
+"Forces interrupt handlers to run in a threaded context, reducing buffer xruns"
+msgstr ""
+"Priverčia pertraukimų tvarkykles veikti gijų kontekste, sumažinant buferio "
+"xruns"
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:112
+msgid ""
+"Offloads Read-Copy-Update (RCU) callbacks from all CPUs to dedicated kernel "
+"threads, improves real-time performance."
+msgstr ""
+"Perkelia Read-Copy-Update (RCU) atgalinius iškvietimus iš visų procesorių į "
+"tam skirtas branduolio gijas, pagerina realaus laiko našumą."
+
+#: usr/share/ubuntustudio-audio-config/backend/audio_config.py:113
+msgid "Reduces noise in latency critical applications such as virtualization"
+msgstr "Sumažina triukšmą vėlinimui jautriose programose, tokiose kaip virtualizacija"
+
+#: usr/share/ubuntustudio-audio-config/main.py:101
+msgid ""
+"ERROR: Neither GTK 4 (python3-gi + gir1.2-adw-1) nor PyQt6 (python3-pyqt6) "
+"is available."
+msgstr ""
+"KLAIDA: Nei GTK 4 (python3-gi + gir1.2-adw-1), nei PyQt6 (python3-pyqt6) "
+"nėra prieinami."
+
+#: usr/share/ubuntustudio-audio-config/main.py:123
+msgid ""
+"You have the PipeWire Settings Plasma Widget installed.\n"
+"Use that to change the PipeWire Quantum & Sample Rate.\n"
+"(This is recommended if you are using KDE Plasma Desktop)\n"
+"You can find it in your system tray or add it to your panel."
+msgstr ""
+"Turite įdiegtą „PipeWire“ nustatymų „Plasma“ valdiklį.\n"
+"Naudokite jį „PipeWire“ kvanto ir diskretizavimo dažnio keitimui.\n"
+"(Tai rekomenduojama, jei naudojate KDE Plasma darbalaukį)\n"
+"Jį rasite sistemos dėkle arba galite pridėti prie savo skydelio."
+
+#: usr/share/ubuntustudio-audio-config/main.py:132
+msgid ""
+"You have the PipeWire Settings GNOME Shell Extension installed.\n"
+"Use that to change the PipeWire Quantum & Sample Rate.\n"
+"(This is recommended if you are using GNOME Shell)\n"
+"You can find it in Extension Manager if it's not already\n"
+"on your panel."
+msgstr ""
+"Turite įdiegtą „PipeWire“ nustatymų GNOME Shell plėtinį.\n"
+"Naudokite jį „PipeWire“ kvanto ir diskretizavimo dažnio keitimui.\n"
+"(Tai rekomenduojama, jei naudojate GNOME Shell)\n"
+"Jį rasite plėtinių tvarkytuvėje, jei jo dar nėra\n"
+"jūsų skydelyje."
+
+#: usr/share/ubuntustudio-audio-config/main.py:149
+msgid ""
+"Select the Buffer Size and Sample Rate for PipeWire\n"
+"Quantum configuration.\n"
+"\n"
+"If you're not sure what to do here, it's best to leave\n"
+"the current settings in place.\n"
+"\n"
+"Note: Defaults are controlled via the\n"
+"ubuntustudio-pwjack-config terminal command"
+msgstr ""
+"Pasirinkite buferio dydį ir diskretizavimo dažnį\n"
+"„PipeWire“ kvanto konfigūracijai.\n"
+"\n"
+"Jei nesate tikri, ką čia daryti, geriausia palikti\n"
+"dabartinius nustatymus.\n"
+"\n"
+"Pastaba: numatytosios reikšmės valdomos per terminalo\n"
+"komandą ubuntustudio-pwjack-config"
+
+#: usr/share/ubuntustudio-audio-config/main.py:157
+msgid "Buffer Size"
+msgstr "Buferio dydis"
+
+#: usr/share/ubuntustudio-audio-config/main.py:162
+msgid "Sample Rate (Hz)"
+msgstr "Diskretizavimo dažnis (Hz)"
+
+#: usr/share/ubuntustudio-audio-config/main.py:167
+#: usr/share/ubuntustudio-audio-config/main.py:192
+msgid "Next"
+msgstr "Toliau"
+
+#: usr/share/ubuntustudio-audio-config/main.py:168
+#: usr/share/ubuntustudio-audio-config/main.py:193
+#: usr/share/ubuntustudio-audio-config/main.py:216
+msgid "Cancel"
+msgstr "Atšaukti"
+
+#: usr/share/ubuntustudio-audio-config/main.py:190
+msgid "Select which JACK plugin options you would like"
+msgstr "Pasirinkite norimas JACK papildinio parinktis"
+
+#: usr/share/ubuntustudio-audio-config/main.py:213
+msgid ""
+"Select the self-connect mode. If you don't know what this is, leave it alone."
+msgstr ""
+"Pasirinkite savijungos režimą. Jei nežinote, kas tai yra, palikite nepakeistą."
+
+#: usr/share/ubuntustudio-audio-config/main.py:215
+msgid "Apply"
+msgstr "Taikyti"
+
+#: usr/share/ubuntustudio-audio-config/main.py:243
+msgid ""
+"JACK configuration applied.\n"
+"\n"
+"Buffer and Sample Rate are managed by your\n"
+"desktop widget / extension."
+msgstr ""
+"JACK konfigūracija pritaikyta.\n"
+"\n"
+"Buferio dydį ir diskretizavimo dažnį valdo jūsų\n"
+"darbalaukio valdiklis / plėtinys."
+
+#: usr/share/ubuntustudio-audio-config/main.py:250
+#, python-brace-format
+msgid ""
+"Configuration applied.\n"
+"\n"
+"Buffer Size: {buf}\n"
+"Sample Rate: {rate} Hz"
+msgstr ""
+"Konfigūracija pritaikyta.\n"
+"\n"
+"Buferio dydis: {buf}\n"
+"Diskretizavimo dažnis: {rate} Hz"
+
+#: usr/share/ubuntustudio-audio-config/main.py:289
+msgid ""
+"Select which kernel boot parameters you would like. Default is first three."
+msgstr ""
+"Pasirinkite norimus branduolio paleidimo parametrus. Numatytieji yra pirmi "
+"trys."
+
+#: usr/share/ubuntustudio-audio-config/main.py:291
+msgid "Apply (Password Required)"
+msgstr "Taikyti (reikalingas slaptažodis)"
+
+#: usr/share/ubuntustudio-audio-config/main.py:292
+msgid "Back"
+msgstr "Atgal"
+
+#: usr/share/ubuntustudio-audio-config/main.py:306
+msgid "Applying boot parameters…"
+msgstr "Taikomi paleidimo parametrai…"
+
+#: usr/share/ubuntustudio-audio-config/main.py:312
+#: usr/share/ubuntustudio-audio-config/main.py:416
+msgid "You must restart your computer for these changes to take effect."
+msgstr ""
+"Turite iš naujo paleisti kompiuterį, kad šie pakeitimai įsigaliotų."
+
+#: usr/share/ubuntustudio-audio-config/main.py:317
+msgid "An error has occurred or action was cancelled."
+msgstr "Įvyko klaida arba veiksmas buvo atšauktas."
+
+#: usr/share/ubuntustudio-audio-config/main.py:327
+msgid ""
+"Sometimes, you may wish to enable a dummy audio device for your system audio "
+"or an audio application so that you don't inadvertently feed that to your "
+"main output or draw from your main input. This can be useful when you wish "
+"to send a music application to your DAW or other mixer without sending to "
+"your main system output. There may be other workflow reasons as well.\n"
+"\n"
+"Do you wish to start a stereo dummy audio device?"
+msgstr ""
+"Kartais gali prireikti įjungti fiktyvų garso įrenginį sistemos garsui ar "
+"garso programai, kad netyčia nesiųstumėte garso į pagrindinę išvestį arba "
+"neimtumėte iš pagrindinės įvesties. Tai gali būti naudinga, kai norite "
+"siųsti muzikos programą į savo DAW ar kitą mikserį nesiunčiant į pagrindinę "
+"sistemos išvestį. Gali būti ir kitų darbo eigos priežasčių.\n"
+"\n"
+"Ar norite paleisti stereofoninį fiktyvų garso įrenginį?"
+
+#: usr/share/ubuntustudio-audio-config/main.py:335
+msgid "Yes"
+msgstr "Taip"
+
+#: usr/share/ubuntustudio-audio-config/main.py:335
+msgid "Go Back"
+msgstr "Grįžti atgal"
+
+#: usr/share/ubuntustudio-audio-config/main.py:339
+#: usr/share/ubuntustudio-audio-config/main.py:349
+msgid "Would you like the dummy audio device to start at login?"
+msgstr "Ar norite, kad fiktyvus garso įrenginys būtų paleistas prisijungiant?"
+
+#: usr/share/ubuntustudio-audio-config/main.py:345
+msgid "Would you like to stop the dummy audio device?"
+msgstr "Ar norite sustabdyti fiktyvų garso įrenginį?"
+
+#: usr/share/ubuntustudio-audio-config/main.py:359
+#: usr/share/ubuntustudio-audio-config/main.py:383
+msgid "An error has occurred."
+msgstr "Įvyko klaida."
+
+#: usr/share/ubuntustudio-audio-config/main.py:375
+msgid ""
+"Your system and/or user configuration is not optimally configured for audio "
+"production. In order to fix this, a system restart will be required."
+msgstr ""
+"Jūsų sistemos ir (arba) naudotojo konfigūracija nėra optimaliai "
+"sukonfigūruota garso gamybai. Norint tai ištaisyti, reikės iš naujo "
+"paleisti sistemą."
+
+#: usr/share/ubuntustudio-audio-config/main.py:409
+msgid ""
+"A default Ubuntu Studio audio configuration package could not be found. An "
+"audio configuration package will now be installed."
+msgstr ""
+"Nepavyko rasti numatytojo „Ubuntu Studio“ garso konfigūracijos paketo. "
+"Garso konfigūracijos paketas bus įdiegtas dabar."
+
+#: usr/share/ubuntustudio-audio-config/main.py:421
+msgid "DISABLE PipeWire-JACK (to use JACKd2 with QJackCtl, for Advanced Users)"
+msgstr ""
+"IŠJUNGTI PipeWire-JACK (naudoti JACKd2 su QJackCtl, patyrusiems naudotojams)"
+
+#: usr/share/ubuntustudio-audio-config/main.py:423
+msgid "ENABLE PipeWire-JACK (Default Configuration)"
+msgstr "ĮJUNGTI PipeWire-JACK (numatytoji konfigūracija)"
+
+#: usr/share/ubuntustudio-audio-config/main.py:426
+msgid "STOP Dummy Audio Device"
+msgstr "SUSTABDYTI fiktyvų garso įrenginį"
+
+#: usr/share/ubuntustudio-audio-config/main.py:426
+msgid "START Dummy Audio Device"
+msgstr "PALEISTI fiktyvų garso įrenginį"
+
+#: usr/share/ubuntustudio-audio-config/main.py:431
+msgid "Configure Current Audio Configuration"
+msgstr "Konfigūruoti dabartinę garso konfigūraciją"
+
+#: usr/share/ubuntustudio-audio-config/main.py:436
+msgid "Change Kernel Boot Parameters"
+msgstr "Keisti branduolio paleidimo parametrus"
+
+#: usr/share/ubuntustudio-audio-config/main.py:453
+msgid "What would you like to do?"
+msgstr "Ką norėtumėte padaryti?"
+
+#: usr/share/ubuntustudio-audio-config/main.py:455
+msgid "Continue"
+msgstr "Tęsti"
+
+#: usr/share/ubuntustudio-audio-config/main.py:456
+msgid "Close"
+msgstr "Uždaryti"
+
+#: usr/share/ubuntustudio-audio-config/ui/gtk_ui.py:80
+msgid "OK"
+msgstr "Gerai"
