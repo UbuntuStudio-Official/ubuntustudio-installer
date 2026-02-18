@@ -20,6 +20,6 @@ Description: Installer and audio configuration tools for Ubuntu Studio
  Provides GUI tools for installing Ubuntu Studio on Ubuntu and official
  Ubuntu flavours. Includes a metapackage selection interface for choosing
  creative application sets, an audio configuration utility for setting
- buffer sizes and sample rates, backend audio configuration (PipeWire /
- PulseAudio), polkit policy, and related systemd user services.
+ buffer sizes and sample rates, backend audio configuration (PipeWire),
+ polkit policy, and related systemd user services.
 
